@@ -1,6 +1,6 @@
 # SwissWeather Home Assistant Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Latest release](https://img.shields.io/github/v/release/dmoo500/ha-swissweather-card)](https://github.com/dmoo500/ha-swissweather-card/releases)
 [![License](https://img.shields.io/github/license/dmoo500/ha-swissweather-card)](LICENSE)
 [![Issues](https://img.shields.io/github/issues-raw/dmoo500/ha-swissweather-card)](https://github.com/dmoo500/ha-swissweather-card/issues)
@@ -84,18 +84,20 @@ Recommended integration: [hass-swissweather](https://github.com/izacus/hass-swis
 
 ## Installation
 
-### HACS
+### Home Assistant Marketplace
 
-[![Open the repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dmoo500&repository=ha-swissweather-card&category=frontend)
+For Home Assistant 2026.11 and newer:
 
-1. Open the repository using the button above, or add `https://github.com/dmoo500/ha-swissweather-card` under **HACS → Custom repositories** as a dashboard/Lovelace repository.
-2. Find **SwissWeather Card** and download the desired release.
-3. Reload your browser. A Home Assistant restart is normally not needed for a dashboard resource.
-4. If the resource was not added automatically, add it under **Settings → Dashboards → Resources**:
-   - URL: `/hacsfiles/ha-swissweather-card/swissweather-card.js`
+1. Open **Settings → Marketplace** and search for **SwissWeather Card**.
+2. If the repository is not in the catalog, select **Add from link** and enter `https://github.com/dmoo500/ha-swissweather-card`. Adding custom repositories requires a GitHub connection.
+3. Install the card and reload your browser.
+4. If you manage dashboard resources in YAML or the resource was not added automatically, add it under **Settings → Dashboards → Resources** or in your YAML configuration:
+   - URL: `/local/community/ha-swissweather-card/swissweather-card.js`
    - Type: **JavaScript module**
 
 Resource management may require advanced mode in your Home Assistant profile.
+
+On Home Assistant versions before 2026.11, use [HACS](https://hacs.xyz/) instead. Add the repository under **HACS → Custom repositories** as a dashboard/Lovelace repository and install it. The HACS resource URL is `/hacsfiles/ha-swissweather-card/swissweather-card.js`.
 
 ### Manual installation
 
@@ -106,7 +108,7 @@ Resource management may require advanced mode in your Home Assistant profile.
    - Type: **JavaScript module**
 4. Reload the browser, then add a card.
 
-Use either the HACS resource or the manual resource, not both.
+Use either the Marketplace/HACS resource or the manual resource, not both.
 
 ## Quick start
 
@@ -269,9 +271,9 @@ They share one tooltip controller and display readings in a consistent top-left 
 ## Updating and beta releases
 
 - **Updating to 2.0.0:** existing card type names are unchanged. Development now requires Node.js 22.18.0+, but using the card in Home Assistant does not require Node.js.
-- Update through HACS, or replace the JavaScript file for a manual installation.
+- Update through Marketplace (or HACS on older Home Assistant versions), or replace the JavaScript file for a manual installation.
 - Reload the dashboard; if an older version remains visible, hard-refresh the browser or clear the frontend cache.
-- To test a beta, enable pre-release versions in the repository's HACS download/version selection. Beta releases may contain regressions.
+- To test a beta in Marketplace, enable the repository's **Pre-release** entity and turn on its switch under **Settings → Devices & services → Marketplace**. In HACS, enable pre-release versions in the repository's download/version selection. Beta releases may contain regressions.
 - Read [CHANGELOG.md](CHANGELOG.md) and the selected [release notes](https://github.com/dmoo500/ha-swissweather-card/releases) before updating, especially when migrating older 1.x configurations.
 
 ## Troubleshooting

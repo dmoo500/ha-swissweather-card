@@ -1,33 +1,19 @@
-# HACS Installation & Configuration
+# Marketplace and HACS Installation & Configuration
 
-## 📦 Installation via HACS
+## 📦 Installation via Home Assistant Marketplace
 
 ### Prerequisites
-- Home Assistant 2025.8+
-- HACS already installed and configured
+- Home Assistant 2026.11+ for the built-in Marketplace
+- A GitHub connection if adding a custom repository
 
 ### Step-by-Step Installation
 
-1. **Open HACS**
-   - Go to HACS in the sidebar
-   - Select "Frontend"
+1. Open **Settings → Marketplace** and search for **SwissWeather Card**.
+2. If the card is not in the catalog, select **Add from link** and enter `https://github.com/dmoo500/ha-swissweather-card`.
+3. Install the card and reload your browser. The Marketplace adds the dashboard resource automatically unless resources are managed in YAML.
+4. If you manage resources in YAML, add `/local/community/ha-swissweather-card/swissweather-card.js` as a JavaScript module.
 
-2. **Add Repository**
-   - Click on the three dots (⋮)
-   - Select "Custom repositories"
-   - Enter URL: `https://github.com/dmoo500/ha-swissweather-card`
-   - Category: "Lovelace"
-   - Click "Add"
-
-3. **Install Card**
-   - Search for "SwissWeather Card"
-   - Click "Download"
-   - Select the latest version
-   - Confirm the installation
-
-4. **Restart Home Assistant**
-   - Go to Settings > System > Restart
-   - Wait until HA is fully loaded
+On Home Assistant versions before 2026.11, use [HACS](https://hacs.xyz/): add the repository under **HACS → Custom repositories** as a dashboard/Lovelace repository and install it. Its resource URL is `/hacsfiles/ha-swissweather-card/swissweather-card.js`.
 
 ## ⚙️ Configuration
 
@@ -94,27 +80,24 @@ grid_options:
 compact_mode: false
 ```
 
-## 🔧 HACS Management
+## 🔧 Marketplace Management
 
 ### Update Card
 1. **Check for Updates**
-   - Go to HACS → Frontend
-   - Look for update badge on SwissWeather Card
-   - Click on the card
+   - Go to Settings → Updates or Settings → Marketplace
+   - Look for an update for SwissWeather Card
 
 2. **Install Update**
-   - Click "Update"
-   - Select version to install
-   - Confirm update
+   - Install the update
 
 3. **Clear Browser Cache**
    - Clear browser cache after update
    - Or use Ctrl+F5 to force refresh
 
 ### Uninstall Card
-1. **Remove from HACS**
-   - HACS → Frontend → SwissWeather Card
-   - Click three dots (⋮) → Remove
+1. **Remove from Marketplace**
+   - Open the installed SwissWeather Card in Settings → Marketplace
+   - Use the repository page's uninstall action
 
 2. **Remove from Lovelace**
    - Remove card configurations from dashboard
@@ -127,7 +110,7 @@ compact_mode: false
 ## 🔍 Verification Steps
 
 ### Check Installation
-1. **HACS Frontend**
+1. **Marketplace**
    - Card appears in installed list
    - Status shows "Installed"
    - Version number visible
@@ -135,12 +118,11 @@ compact_mode: false
 2. **File System Check**
    ```bash
    # File should exist at:
-   /config/www/community/swissweather-card/swissweather-card.js
+   /config/www/community/ha-swissweather-card/swissweather-card.js
    ```
 
 3. **Lovelace Resources**
-   - Resources automatically registered by HACS
-   - No manual resource configuration needed
+   - Resources automatically registered by Marketplace unless managed in YAML
 
 ### Test Card
 1. **Add to Dashboard**
@@ -155,15 +137,14 @@ compact_mode: false
 
 ## 🚨 Troubleshooting
 
-### Common HACS Issues
+### Common Marketplace Issues
 
 #### Repository Not Found
-**Problem:** Cannot find repository in HACS
+**Problem:** Cannot find repository in Marketplace
 **Solution:**
 1. Verify URL is correct
 2. Check repository is public
-3. Ensure HACS is updated
-4. Try adding as custom repository
+3. Try adding it via **Add from link** and connect GitHub when prompted
 
 #### Download Failed
 **Problem:** Installation fails during download
@@ -171,14 +152,14 @@ compact_mode: false
 1. Check internet connection
 2. Verify GitHub access from HA
 3. Try different version
-4. Restart HACS
+4. Check the Home Assistant logs for Marketplace errors
 
 #### Card Not Available
 **Problem:** Card doesn't appear in card selector
 **Solution:**
 1. Restart Home Assistant after installation
 2. Clear browser cache (Ctrl+F5)  
-3. Check HACS resources are loaded
+3. Check Marketplace resources are loaded
 4. Verify no conflicting custom cards
 
 ### Browser Issues
@@ -230,14 +211,14 @@ compact_mode: false
 - Configure automations for warnings
 
 ### Maintenance
-- Keep HACS updated regularly
+- Keep Home Assistant updated regularly
 - Monitor card updates for new features
 - Backup configurations before major updates
 
 ## 📞 Getting Help
 
 ### Before Reporting Issues
-1. Check HACS installation status
+1. Check Marketplace or HACS installation status
 2. Verify HA version compatibility  
 3. Test with basic configuration
 4. Clear browser cache
@@ -250,7 +231,7 @@ compact_mode: false
 
 ### Information to Include
 1. Home Assistant version
-2. HACS version
+2. Installation method (Marketplace or HACS)
 3. Browser and version
 4. Card configuration (YAML)
 5. Browser console errors

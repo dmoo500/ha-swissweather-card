@@ -68,7 +68,7 @@ entity: weather.your_weather_entity
 #### Problem 2: "Resource not found"
 **Cause:** Wrong file path or file not accessible
 **Solutions:**
-1. HACS installation: File should be automatically placed
+1. Marketplace or HACS installation: File should be automatically placed
 2. Manual installation: Place file in `/config/www/`
 3. Verify file permissions
 4. Check Home Assistant logs
@@ -156,7 +156,7 @@ If all steps fail, create a [GitHub Issue](https://github.com/dmoo500/ha-swisswe
 
 1. **Browser Console Output** (complete error messages)
 2. **Home Assistant Version**
-3. **Installation Method** (HACS/Manual)
+3. **Installation Method** (Marketplace/HACS/Manual)
 4. **Card Configuration** (YAML)
 5. **Entity Names** used
 6. **Network Tab Screenshots** (if loading issues)

@@ -456,4 +456,4 @@ grid_options:
 
 ---
 
-For more detailed setup instructions, see the [Installation Guide](./installation-guide.md) or [HACS Installation](./hacs-installation.md).
+For more detailed setup instructions, see the [Installation Guide](./installation-guide.md) or [Marketplace and HACS Installation](./hacs-installation.md).
