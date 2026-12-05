@@ -1,5 +1,16 @@
 # Release Notes
 
+## [2.1.4] - 2026-12-05
+
+### Changed
+- Search for entities in the visual editors using Home Assistant's selector, with separate suggestions for likely matching sensors.
+- Updated installation guidance for Home Assistant Marketplace; HACS remains supported on older Home Assistant versions.
+
+## [2.1.4b1] - 2026-12-05
+
+### Changed
+- Search for entities in the visual editors using Home Assistant's selector, with separate suggestions for likely matching sensors.
+
 ## [2.1.3] - 2026-11-25
 
 ### Changed

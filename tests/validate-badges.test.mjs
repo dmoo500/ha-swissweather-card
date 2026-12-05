@@ -22,7 +22,7 @@ test('badge checks reject outdated TypeScript versions and incorrect repository 
     /Missing or outdated README badge: github\/stars/
   );
   assert.throws(
-    () => validateBadges(readme.replace('[![HACS]', '[HACS]'), manifest),
-    /Missing or outdated README badge: badge\/HACS/
+    () => validateBadges(readme.replace('[![Home Assistant Marketplace]', '[Home Assistant Marketplace]'), manifest),
+    /Missing or outdated README badge: badge\/Home%20Assistant-Marketplace/
   );
 });

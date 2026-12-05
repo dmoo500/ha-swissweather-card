@@ -8,7 +8,7 @@ export function validateBadges(readme, manifest) {
   const major = manifest.devDependencies.typescript.match(/^\^?(\d+)\./)?.[1];
   assert.ok(major, 'Cannot determine the TypeScript major version from package.json');
   const badges = [
-    ['badge/HACS-Custom-orange.svg', 'https://github.com/hacs/integration'],
+    ['badge/Home%20Assistant-Marketplace-blue.svg', 'https://www.home-assistant.io/integrations/marketplace/'],
     [`github/v/release/${slug}`, `${repository}/releases`],
     [`github/license/${slug}`, 'LICENSE'],
     [`github/issues-raw/${slug}`, `${repository}/issues`],

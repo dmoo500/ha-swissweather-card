@@ -1,5 +1,10 @@
 {
   "config": {
+    "entity_suggestions": "Suggested sensors",
+    "entity_selector_loading": "Loading entity selector…",
+    "entity_selector_error": "The Home Assistant entity selector could not be loaded. The basic selector is available instead.",
+    "entity_selector_retry": "Retry",
+    "entity_selection_error": "The entity selection could not be applied. Please try again.",
     "entity": "Weather Entity *",
     "location": "Location",
     "show_location": "Show Location",

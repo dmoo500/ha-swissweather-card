@@ -1,8 +1,11 @@
 import { LitElement, html, css, type TemplateResult } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
+import { loadHaComponents } from '@kipk/load-ha-components';
 import type { HomeAssistant } from '../types/home-assistant';
+import { getTranslations } from '../translations';
 import {
   getEntityChoices,
+  matchesEntityTerms,
   prioritizeEntityChoices,
   suggestedEntityTerms,
   type EntityChoice,
@@ -29,6 +32,10 @@ export class SwissWeatherEditorForm extends LitElement {
   @property({ attribute: false }) schema: Array<EditorField | undefined> = [];
   @property({ attribute: false }) computeLabel = (field: EditorField): string => field.name;
   @property({ attribute: false }) computeHelper = (_field: EditorField): string => '';
+  @state() private _selectorStatus: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
+  @state() private _selectionError = false;
+  @state() private _openSuggestions = new Set<string>();
+  private readonly _selectors = new Map<string, { entity: { filter?: { domain: string[] }[] } }>();
   private readonly _entityTemplates = new Map<
     string,
     {
@@ -39,28 +46,114 @@ export class SwissWeatherEditorForm extends LitElement {
     }
   >();
 
-  private _entityOptions(field: EditorField, value: unknown): TemplateResult[] {
+  private _entityOptions(
+    field: EditorField,
+    value: unknown,
+    suggestionsOnly = false
+  ): TemplateResult[] {
     if (!this.hass) return [];
     const options = getEntityChoices(this.hass.states, field.selector.entity?.domain);
     const terms = field.suggested || suggestedEntityTerms(field.name);
     const suggestions = JSON.stringify(terms);
-    const cached = this._entityTemplates.get(field.name);
+    const cacheKey = `${field.name}:${suggestionsOnly}`;
+    const cached = this._entityTemplates.get(cacheKey);
     if (cached?.options === options && cached.value === value && cached.suggestions === suggestions)
       return cached.templates;
     const renderedOptions =
-      typeof value === 'string' && value && !options.some(option => option.value === value)
+      !suggestionsOnly &&
+      typeof value === 'string' &&
+      value &&
+      !options.some(option => option.value === value)
         ? [...options, { value, label: `${value} (${value})` }].sort((a, b) =>
             a.value.localeCompare(b.value)
           )
         : options;
-    const templates = prioritizeEntityChoices(renderedOptions, terms).map(
+    const choices = suggestionsOnly
+      ? renderedOptions.filter(option => matchesEntityTerms(option, terms))
+      : prioritizeEntityChoices(renderedOptions, terms);
+    const templates = choices.map(
       option =>
         html`<option value=${option.value} .selected=${value === option.value}>
           ${option.label}
         </option>`
     );
-    this._entityTemplates.set(field.name, { options, value, suggestions, templates });
+    this._entityTemplates.set(cacheKey, { options, value, suggestions, templates });
     return templates;
+  }
+
+  protected updated(): void {
+    if (
+      this.hass &&
+      this._selectorStatus === 'idle' &&
+      this.schema.some(field => field?.selector.entity)
+    ) {
+      void this._loadEntitySelector();
+    }
+  }
+
+  private async _loadEntitySelector(): Promise<void> {
+    this._selectorStatus = 'loading';
+    try {
+      await loadHaComponents(['ha-selector']);
+      this._selectorStatus = 'ready';
+    } catch (error) {
+      console.error('[SwissWeather] Unable to load the Home Assistant entity selector', error);
+      this._selectorStatus = 'error';
+    }
+  }
+
+  private _entitySelector(field: EditorField): { entity: { filter?: { domain: string[] }[] } } {
+    const domain = field.selector.entity?.domain;
+    const domains = domain ? (Array.isArray(domain) ? domain : [domain]) : [];
+    const key = JSON.stringify(domains);
+    let selector = this._selectors.get(key);
+    if (!selector) {
+      selector = { entity: domains.length ? { filter: [{ domain: domains }] } : {} };
+      this._selectors.set(key, selector);
+    }
+    return selector;
+  }
+
+  private _setFieldValue(field: EditorField, value: unknown): void {
+    this.data = { ...this.data, [field.name]: value };
+    this.dispatchEvent(
+      new CustomEvent('value-changed', {
+        detail: { value: this.data },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }
+
+  private _entityChanged(field: EditorField, event: Event): void {
+    event.stopPropagation();
+    if (
+      !('detail' in event) ||
+      typeof event.detail !== 'object' ||
+      event.detail === null ||
+      !('value' in event.detail) ||
+      (typeof event.detail.value !== 'string' && event.detail.value !== undefined)
+    ) {
+      console.error('[SwissWeather] Invalid Home Assistant entity selector event', event);
+      this._selectionError = true;
+      return;
+    }
+    this._selectionError = false;
+    const value = event.detail.value || undefined;
+    if (this.data[field.name] !== value) this._setFieldValue(field, value);
+  }
+
+  private _toggleSuggestions(field: EditorField, event: Event): void {
+    const details = event.currentTarget;
+    if (!(details instanceof HTMLElement) || details.tagName !== 'DETAILS') return;
+    const open = new Set(this._openSuggestions);
+    if (details.hasAttribute('open')) open.add(field.name);
+    else open.delete(field.name);
+    this._openSuggestions = open;
+  }
+
+  private _text(key: string): string {
+    return getTranslations(this.hass?.selectedLanguage || this.hass?.language).config[key];
   }
 
   static styles = css`
@@ -106,6 +199,17 @@ export class SwissWeatherEditorForm extends LitElement {
       font-size: 12px;
       color: var(--secondary-text-color, #666);
     }
+    ha-selector {
+      display: block;
+      min-width: 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--secondary-text-color, #666);
+    }
+    details select {
+      margin-top: 6px;
+    }
     input:focus-visible,
     select:focus-visible {
       outline: 2px solid var(--primary-color, #03a9f4);
@@ -125,14 +229,7 @@ export class SwissWeatherEditorForm extends LitElement {
     } else if (field.selector.select?.multiple && input instanceof HTMLSelectElement) {
       value = Array.from(input.selectedOptions, option => option.value);
     }
-    this.data = { ...this.data, [field.name]: value };
-    this.dispatchEvent(
-      new CustomEvent('value-changed', {
-        detail: { value: this.data },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this._setFieldValue(field, value);
   }
 
   private _field(field: EditorField): TemplateResult {
@@ -148,6 +245,51 @@ export class SwissWeatherEditorForm extends LitElement {
         aria-describedby=${helper ? `${name}-help` : ''}
         .checked=${value === true}
         @change=${change}
+      />`;
+    } else if (selector.entity && this._selectorStatus === 'ready') {
+      const terms = field.suggested || suggestedEntityTerms(name);
+      const hasSuggestions =
+        !!this.hass &&
+        terms.length > 0 &&
+        getEntityChoices(this.hass.states, selector.entity.domain).some(option =>
+          matchesEntityTerms(option, terms)
+        );
+      control = html`
+        <ha-selector
+          .hass=${this.hass}
+          .selector=${this._entitySelector(field)}
+          .value=${typeof value === 'string' && value ? value : undefined}
+          .label=${this.computeLabel(field)}
+          .helper=${helper}
+          .required=${required ?? false}
+          @value-changed=${(event: Event) => this._entityChanged(field, event)}
+        ></ha-selector>
+        ${
+          hasSuggestions
+            ? html`<details @toggle=${(event: Event) => this._toggleSuggestions(field, event)}>
+                <summary>${this._text('entity_suggestions')}</summary>
+                ${
+                  this._openSuggestions.has(name)
+                    ? html`<select
+                        aria-label=${`${this.computeLabel(field)}: ${this._text('entity_suggestions')}`}
+                        ?required=${required}
+                        @change=${change}
+                      >
+                        <option value="" .selected=${!value}>—</option>
+                        ${this._entityOptions(field, value, true)}
+                      </select>`
+                    : ''
+                }
+              </details>`
+            : ''
+        }
+      `;
+    } else if (selector.entity && this._selectorStatus !== 'error') {
+      control = html`<input
+        id=${name}
+        .value=${typeof value === 'string' ? value : ''}
+        aria-describedby=${helper ? `${name}-help` : ''}
+        disabled
       />`;
     } else if (selector.entity || selector.select) {
       const options =
@@ -191,13 +333,33 @@ export class SwissWeatherEditorForm extends LitElement {
     } else {
       throw new Error(`Unsupported editor selector: ${name}`);
     }
+    const nativeSelector = selector.entity && this._selectorStatus === 'ready';
     return html`<div class="field ${selector.boolean ? 'boolean' : ''}">
-      <label for=${name}>${this.computeLabel(field)}</label>${control}
-      ${helper ? html`<div class="helper" id=${`${name}-help`}>${helper}</div>` : ''}
+      ${nativeSelector ? '' : html`<label for=${name}>${this.computeLabel(field)}</label>`}${control}
+      ${helper && !nativeSelector ? html`<div class="helper" id=${`${name}-help`}>${helper}</div>` : ''}
     </div>`;
   }
 
   protected render(): TemplateResult {
-    return html`${this.schema.filter((field): field is EditorField => !!field).map(field => this._field(field))}`;
+    const hasEntity = this.schema.some(field => field?.selector.entity);
+    return html`
+      ${
+        hasEntity && (this._selectorStatus === 'idle' || this._selectorStatus === 'loading')
+          ? html`<div role="status">${this._text('entity_selector_loading')}</div>`
+          : ''
+      }
+      ${
+        hasEntity && this._selectorStatus === 'error'
+          ? html`<div role="alert">
+              ${this._text('entity_selector_error')}
+              <button @click=${this._loadEntitySelector}>
+                ${this._text('entity_selector_retry')}
+              </button>
+            </div>`
+          : ''
+      }
+      ${this._selectionError ? html`<div role="alert">${this._text('entity_selection_error')}</div>` : ''}
+      ${this.schema.filter((field): field is EditorField => !!field).map(field => this._field(field))}
+    `;
   }
 }

@@ -2,25 +2,13 @@
 
 ## 🎯 Step-by-Step Installation
 
-### Option 1: HACS Installation (Recommended)
+### Option 1: Home Assistant Marketplace (Recommended)
 
-1. **Open HACS**
-   - Home Assistant → HACS → Frontend
+For Home Assistant 2026.11 and newer, open **Settings → Marketplace**, search for **SwissWeather Card**, and install it. If it is not in the catalog, select **Add from link** and enter `https://github.com/dmoo500/ha-swissweather-card`; custom repositories require a GitHub connection. Reload your browser after installation.
 
-2. **Add Custom Repository**
-   - Menu → Custom repositories
-   - URL: `https://github.com/dmoo500/ha-swissweather-card`
-   - Category: "plugin"
-   - Click "Add"
+The Marketplace adds the resource automatically unless resources are managed in YAML. In that case, add `/local/community/ha-swissweather-card/swissweather-card.js` as a JavaScript module.
 
-3. **Install Card**
-   - Search for "SwissWeather Card"
-   - Click "Download"
-   - Restart Home Assistant
-
-4. **Resource Automatically Registered**
-   - HACS registers the resource automatically
-   - No manual configuration needed
+On earlier Home Assistant versions, install the card using HACS. See the [Marketplace and HACS guide](./hacs-installation.md) for details.
 
 ### Option 2: Manual Installation
 
@@ -246,7 +234,7 @@ After installation, you should see:
 
 **If you have issues:** Open a [GitHub Issue](https://github.com/dmoo500/ha-swissweather-card/issues) with:
 
-1. Installation method (HACS/Manual)
+1. Installation method (Marketplace/HACS/Manual)
 2. Home Assistant version
 3. Browser console errors
 4. Card configuration (YAML)

@@ -1,5 +1,10 @@
 {
   "config": {
+    "entity_suggestions": "Sensori suggeriti",
+    "entity_selector_loading": "Caricamento del selettore di entità…",
+    "entity_selector_error": "Impossibile caricare il selettore di entità di Home Assistant. È disponibile il selettore semplice.",
+    "entity_selector_retry": "Riprova",
+    "entity_selection_error": "Impossibile applicare la selezione dell'entità. Riprova.",
     "entity": "Entità meteo *",
     "location": "Località",
     "show_location": "Mostra località",

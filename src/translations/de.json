@@ -1,5 +1,10 @@
 {
   "config": {
+    "entity_suggestions": "Passende Sensoren",
+    "entity_selector_loading": "Entity-Auswahl wird geladen…",
+    "entity_selector_error": "Die Home-Assistant-Entity-Auswahl konnte nicht geladen werden. Stattdessen steht die einfache Auswahl zur Verfügung.",
+    "entity_selector_retry": "Erneut versuchen",
+    "entity_selection_error": "Die Entity-Auswahl konnte nicht übernommen werden. Bitte versuche es erneut.",
     "entity": "Wetter Entity *",
     "location": "Standort",
     "show_location": "Standort anzeigen",
