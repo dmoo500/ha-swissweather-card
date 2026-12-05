@@ -4,9 +4,9 @@
 
 The SwissWeather Card Visual Editor provides user-friendly configuration directly in the Home Assistant Lovelace UI. No YAML knowledge required!
 
-From 2.1.0, editors use bundled native controls rather than Home Assistant's internal forms. Entity lists are filtered by domain and retain a configured entity even when it is missing. Optional selections can be cleared; numeric fields enforce their displayed limits. Use YAML to configure an entity that has not yet been created.
+The editors use Home Assistant's searchable entity selector and bundled controls for other fields. Entity lists are filtered by domain and retain a configured entity even when it is missing. Optional selections can be cleared; numeric fields enforce their displayed limits. Use YAML to configure an entity that has not yet been created. If the Home Assistant selector cannot be loaded, the editor reports the problem and offers a basic selector and a retry button.
 
-Sensor fields place likely matching types first based on entity IDs and names (UV, wind, sunshine, warnings, and the respective pollen type). All sensors in the allowed domain remain available; the ordering is a suggestion, not a guarantee of matching data or an automatic selection.
+Sensor fields offer likely matches separately under **Suggested sensors**, based on entity IDs and names (UV, wind, sunshine, warnings, and the respective pollen type). All sensors in the allowed domain remain available in the searchable selector; suggestions do not guarantee matching data or select a sensor automatically.
 
 ### UV Index
 

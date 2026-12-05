@@ -27,10 +27,14 @@ export function prioritizeEntityChoices(options: EntityChoice[], terms: string[]
   const preferred: EntityChoice[] = [];
   const other: EntityChoice[] = [];
   for (const option of options) {
-    const text = `${option.value} ${option.label}`.toLowerCase();
-    (terms.some(term => text.includes(term.toLowerCase())) ? preferred : other).push(option);
+    (matchesEntityTerms(option, terms) ? preferred : other).push(option);
   }
   return [...preferred, ...other];
+}
+
+export function matchesEntityTerms(option: EntityChoice, terms: string[]): boolean {
+  const text = `${option.value} ${option.label}`.toLowerCase();
+  return terms.some(term => text.includes(term.toLowerCase()));
 }
 
 let lastStates: HomeAssistant['states'] | undefined;

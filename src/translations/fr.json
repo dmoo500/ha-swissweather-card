@@ -1,5 +1,10 @@
 {
   "config": {
+    "entity_suggestions": "Capteurs suggérés",
+    "entity_selector_loading": "Chargement du sélecteur d'entités…",
+    "entity_selector_error": "Impossible de charger le sélecteur d'entités Home Assistant. Le sélecteur simple reste disponible.",
+    "entity_selector_retry": "Réessayer",
+    "entity_selection_error": "Impossible d'appliquer la sélection d'entité. Veuillez réessayer.",
     "entity": "Entité météo *",
     "location": "Localisation",
     "show_location": "Afficher la localisation",

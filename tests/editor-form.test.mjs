@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 import {
   getEntityChoices,
+  matchesEntityTerms,
   prioritizeEntityChoices,
   suggestedEntityTerms,
 } from '../src/components/entity-options.ts';
@@ -21,10 +22,11 @@ function optionProbe() {
   const probe = new Function(
     'getEntityChoices',
     'prioritizeEntityChoices',
+    'matchesEntityTerms',
     'suggestedEntityTerms',
     'html',
     `${outputText}; return new Probe();`
-  )(getEntityChoices, prioritizeEntityChoices, suggestedEntityTerms, (...args) => {
+  )(getEntityChoices, prioritizeEntityChoices, matchesEntityTerms, suggestedEntityTerms, (...args) => {
     created++;
     return html(...args);
   });
@@ -56,6 +58,12 @@ test('matching sensor types appear first without hiding alternatives or changing
     'sensor.a_temperature'
   );
   assert.equal(changed[0].values[0], 'sensor.a_temperature');
+  const suggestions = probe._entityOptions(field, 'sensor.a_temperature', true);
+  assert.deepEqual(
+    suggestions.map(option => option.values[0]),
+    ['sensor.other', 'sensor.z_uv'],
+    'suggestions remain separate and do not select an unrelated sensor'
+  );
   for (const name of [
     'uv_entity',
     'uv_max_entity',
@@ -162,8 +170,10 @@ test('dropdown options bind live selection properties for parent configuration u
 
 test('bundled form emits booleans, numeric values, cleared optionals and preserves unrelated data', () => {
   const card = parsed.statements.find(ts.isClassDeclaration);
-  const method = card.members.find(member => member.name?.getText(parsed) === '_change');
-  const { outputText } = ts.transpileModule(`class Probe { ${method.getText(parsed)} }`, {
+  const methods = card.members.filter(member =>
+    ['_change', '_setFieldValue'].includes(member.name?.getText(parsed))
+  );
+  const { outputText } = ts.transpileModule(`class Probe { ${methods.map(m => m.getText(parsed)).join('\n')} }`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022 },
   });
   class Input {
@@ -203,6 +213,80 @@ test('bundled form emits booleans, numeric values, cleared optionals and preserv
     { currentTarget: new Input('100', false, false) }
   );
   assert.equal(events.length, 3, 'invalid numbers do not emit success-shaped config changes');
+});
+
+test('Home Assistant entity events update and clear the correct field without leaking nested events', () => {
+  const card = parsed.statements.find(ts.isClassDeclaration);
+  const methods = card.members.filter(member =>
+    ['_entityChanged', '_setFieldValue'].includes(member.name?.getText(parsed))
+  );
+  const { outputText } = ts.transpileModule(
+    `class Probe { ${methods.map(method => method.getText(parsed)).join('\n')} }`,
+    { compilerOptions: { target: ts.ScriptTarget.ES2022 } }
+  );
+  const probe = new Function(`${outputText}; return new Probe();`)();
+  probe.data = { entity: 'weather.old', custom_option: 'keep' };
+  const events = [];
+  probe.dispatchEvent = event => events.push(event);
+  const field = { name: 'entity', selector: { entity: { domain: 'weather' } } };
+  const source = Object.assign(new Event('value-changed', { bubbles: true }), {
+    detail: { value: 'weather.new' },
+  });
+  let stopped = false;
+  source.stopPropagation = () => { stopped = true; };
+  probe._entityChanged(field, source);
+  assert.equal(stopped, true);
+  assert.equal(events.at(-1).detail.value.entity, 'weather.new');
+  assert.equal(events.at(-1).detail.value.custom_option, 'keep');
+  assert.equal(events.at(-1).composed, true);
+  probe._entityChanged(
+    field,
+    new CustomEvent('value-changed', { detail: { value: undefined } })
+  );
+  assert.equal(events.at(-1).detail.value.entity, undefined);
+});
+
+test('entity selector filters domains and retains a stable filter across state updates', () => {
+  const card = parsed.statements.find(ts.isClassDeclaration);
+  const method = card.members.find(member => member.name?.getText(parsed) === '_entitySelector');
+  const { outputText } = ts.transpileModule(`class Probe { ${method.getText(parsed)} }`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  });
+  const probe = new Function(`${outputText}; return new Probe();`)();
+  probe._selectors = new Map();
+  const field = { name: 'entity', selector: { entity: { domain: 'weather' } } };
+  const selector = probe._entitySelector(field);
+  assert.deepEqual(selector, { entity: { filter: [{ domain: ['weather'] }] } });
+  assert.equal(probe._entitySelector(field), selector);
+  assert.deepEqual(
+    probe._entitySelector({ name: 'all', selector: { entity: {} } }),
+    { entity: {} }
+  );
+});
+
+test('selector loading failures remain visible and retry can recover', async () => {
+  const card = parsed.statements.find(ts.isClassDeclaration);
+  const method = card.members.find(member => member.name?.getText(parsed) === '_loadEntitySelector');
+  const { outputText } = ts.transpileModule(`class Probe { ${method.getText(parsed)} }`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  });
+  let attempts = 0;
+  const errors = [];
+  const probe = new Function(
+    'loadHaComponents',
+    'console',
+    `${outputText}; return new Probe();`
+  )(
+    async () => {
+      if (++attempts === 1) throw new Error('unavailable');
+    },
+    { error: (...args) => errors.push(args) }
+  );
+  await probe._loadEntitySelector();
+  assert.equal(probe._selectorStatus, 'error');
+  assert.equal(errors.length, 1);
+  await probe._loadEntitySelector();
+  assert.equal(probe._selectorStatus, 'ready');
 });
 
 test('all existing visual editors use the bundled form rather than internal HA controls', async () => {
