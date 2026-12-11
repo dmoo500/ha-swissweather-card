@@ -1,5 +1,10 @@
 # Release Notes
 
+## [2.1.6] - 2026-12-11
+
+### Changed
+- Updated the build and release checks. No configuration changes are required.
+
 ## [2.1.4] - 2026-12-05
 
 ### Changed
