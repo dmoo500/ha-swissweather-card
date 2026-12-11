@@ -1658,7 +1658,7 @@ __metadata:
     lint-staged: "npm:^17.6.3"
     lit: "npm:^3.3.3"
     lit-translate: "npm:^2.0.1"
-    marked: "npm:^18.2.1"
+    marked: "npm:^18.4.1"
     prettier: "npm:^3.10.2"
     tslib: "npm:^2.9.1"
     typescript: "npm:^6.0.3"
@@ -2403,12 +2403,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^18.2.1":
-  version: 18.2.1
-  resolution: "marked@npm:18.2.1"
+"marked@npm:^18.4.1":
+  version: 18.4.1
+  resolution: "marked@npm:18.4.1"
   bin:
     marked: bin/marked.js
-  checksum: 10c0/6b266b2b20b2cc7e4275087f6c32f8a1b7f9ce5e73e233a4f46614a59617b7afc8d613bbcb57bacaea5da8f6ad5a830fe10384564106d2d1afb354ba1b0bb9e0
+  checksum: 10c0/83952c7edf1c3673e314cecdada4f63953053afcc50fee1f55cddb1afabb03f73b8d4b5ae61dbbc19c40fd80023abdb78d6a22a1565fc87432356c0928d19c1a
   languageName: node
   linkType: hard
 
