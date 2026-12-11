@@ -1,8 +1,5 @@
 name: HACS Action
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   push:
   pull_request:
@@ -14,7 +11,7 @@ jobs:
     name: HACS Action
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: hacs/action@main
         with:
           category: plugin
