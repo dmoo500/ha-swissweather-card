@@ -29,11 +29,11 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, g = h.trustedTypes, ee = g ? g.emptyScript : "", te = h.reactiveElementPolyfillSupport, _ = (e, t) => e, ne = {
+})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, g = h.trustedTypes, _ = g ? g.emptyScript : "", ee = h.reactiveElementPolyfillSupport, v = (e, t) => e, te = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? ee : null;
+				e = e ? _ : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, re = (e, t) => !l(e, t), ie = {
+}, ne = (e, t) => !l(e, t), re = {
 	attribute: !0,
 	type: String,
-	converter: ne,
+	converter: te,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: re
+	hasChanged: ne
 };
 Symbol.metadata ??= Symbol("metadata"), h.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var ae = class extends HTMLElement {
+var ie = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = ie) {
+	static createProperty(e, t = re) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,16 +100,16 @@ var ae = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? ie;
+		return this.elementProperties.get(e) ?? re;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(_("elementProperties"))) return;
+		if (this.hasOwnProperty(v("elementProperties"))) return;
 		let e = m(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(_("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(_("properties"))) {
+		if (this.hasOwnProperty(v("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(v("properties"))) {
 			let e = this.properties, t = [...f(e), ...p(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
@@ -171,14 +171,14 @@ var ae = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? ne : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? te : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? ne : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? te : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +187,7 @@ var ae = class extends HTMLElement {
 	requestUpdate(e, t, n) {
 		if (e !== void 0) {
 			let r = this.constructor, i = this[e];
-			if (n ??= r.getPropertyOptions(e), !((n.hasChanged ?? re)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(r._$Eu(e, n)))) return;
+			if (n ??= r.getPropertyOptions(e), !((n.hasChanged ?? ne)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(r._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -223,7 +223,7 @@ var ae = class extends HTMLElement {
 		}
 		let e = !1, t = this._$AL;
 		try {
-			e = this.shouldUpdate(t), e ? (this.willUpdate(t), this._$EO?.forEach(((e) => e.hostUpdate?.())), this.update(t)) : this._$EM();
+			(e = this.shouldUpdate(t)) ? (this.willUpdate(t), this._$EO?.forEach(((e) => e.hostUpdate?.())), this.update(t)) : this._$EM();
 		} catch (t) {
 			throw e = !1, this._$EM(), t;
 		}
@@ -251,88 +251,89 @@ var ae = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-ae.elementStyles = [], ae.shadowRootOptions = { mode: "open" }, ae[_("elementProperties")] = /* @__PURE__ */ new Map(), ae[_("finalized")] = /* @__PURE__ */ new Map(), te?.({ ReactiveElement: ae }), (h.reactiveElementVersions ??= []).push("2.1.1");
+ie.elementStyles = [], ie.shadowRootOptions = { mode: "open" }, ie[v("elementProperties")] = /* @__PURE__ */ new Map(), ie[v("finalized")] = /* @__PURE__ */ new Map(), ee?.({ ReactiveElement: ie }), (h.reactiveElementVersions ??= []).push("2.1.1");
 // node_modules/lit/node_modules/lit-html/lit-html.js
-var oe = globalThis, v = oe.trustedTypes, se = v ? v.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ce = "$lit$", le = `lit$${Math.random().toFixed(9).slice(2)}$`, ue = "?" + le, de = `<${ue}>`, y = document, fe = () => y.createComment(""), pe = (e) => e === null || typeof e != "object" && typeof e != "function", me = Array.isArray, he = (e) => me(e) || typeof e?.[Symbol.iterator] == "function", ge = "[ 	\n\f\r]", b = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _e = /-->/g, ve = />/g, ye = RegExp(`>|${ge}(?:([^\\s"'>=/]+)(${ge}*=${ge}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), be = /'/g, xe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ce = (e) => (t, ...n) => ({
+var ae = globalThis, y = ae.trustedTypes, oe = y ? y.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, se = "$lit$", ce = `lit$${Math.random().toFixed(9).slice(2)}$`, le = "?" + ce, ue = `<${le}>`, b = document, de = () => b.createComment(""), fe = (e) => e === null || typeof e != "object" && typeof e != "function", pe = Array.isArray, me = (e) => pe(e) || typeof e?.[Symbol.iterator] == "function", x = "[ 	\n\f\r]", S = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, he = /-->/g, ge = />/g, _e = RegExp(`>|${x}(?:([^\\s"'>=/]+)(${x}*=${x}*(?:[^ 	
+\r"'\`<>=]|("|')|))|$)`, "g"), et = /'/g, tt = /"/g, nt = /^(?:script|style|textarea|title)$/i, rt = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), x = Ce(1), S = Ce(2), we = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), Te = /* @__PURE__ */ new WeakMap(), Ee = y.createTreeWalker(y, 129);
-function De(e, t) {
-	if (!me(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return se === void 0 ? t : se.createHTML(t);
+}), C = rt(1), w = rt(2), it = Symbol.for("lit-noChange"), T = Symbol.for("lit-nothing"), at = /* @__PURE__ */ new WeakMap(), ot = b.createTreeWalker(b, 129);
+function st(e, t) {
+	if (!pe(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return oe === void 0 ? t : oe.createHTML(t);
 }
-var Oe = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = b;
+var ct = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = S;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === b ? c[1] === "!--" ? o = _e : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = ye) : (Se.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = ye) : o = ve : o === ye ? c[0] === ">" ? (o = i ?? b, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? ye : c[3] === "\"" ? xe : be) : o === xe || o === be ? o = ye : o === _e || o === ve ? o = b : (o = ye, i = void 0);
-		let d = o === ye && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === b ? n + de : l >= 0 ? (r.push(s), n.slice(0, l) + ce + n.slice(l) + le + d) : n + le + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === S ? c[1] === "!--" ? o = he : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = _e) : (nt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = _e) : o = ge : o === _e ? c[0] === ">" ? (o = i ?? S, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? _e : c[3] === "\"" ? tt : et) : o === tt || o === et ? o = _e : o === he || o === ge ? o = S : (o = _e, i = void 0);
+		let d = o === _e && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === S ? n + ue : l >= 0 ? (r.push(s), n.slice(0, l) + se + n.slice(l) + ce + d) : n + ce + (l === -2 ? t : d);
 	}
-	return [De(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, ke = class e {
+	return [st(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, lt = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Oe(t, n);
-		if (this.el = e.createElement(l, r), Ee.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = ct(t, n);
+		if (this.el = e.createElement(l, r), ot.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = Ee.nextNode()) !== null && c.length < s;) {
+		for (; (i = ot.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ce)) {
-					let t = u[o++], n = i.getAttribute(e).split(le), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(se)) {
+					let t = u[o++], n = i.getAttribute(e).split(ce), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Pe : r[1] === "?" ? Fe : r[1] === "@" ? Ie : Ne
+						ctor: r[1] === "." ? mt : r[1] === "?" ? ht : r[1] === "@" ? gt : pt
 					}), i.removeAttribute(e);
-				} else e.startsWith(le) && (c.push({
+				} else e.startsWith(ce) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (Se.test(i.tagName)) {
-					let e = i.textContent.split(le), t = e.length - 1;
+				if (nt.test(i.tagName)) {
+					let e = i.textContent.split(ce), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = v ? v.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], fe()), Ee.nextNode(), c.push({
+						i.textContent = y ? y.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], de()), ot.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], fe());
+						i.append(e[t], de());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === ue) c.push({
+				if (i.data === le) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(le, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(ce, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += le.length - 1;
+					}), e += ce.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = y.createElement("template");
+		let n = b.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function Ae(e, t, n = e, r) {
-	if (t === we) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = pe(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = Ae(e, i._$AS(e, t.values), i, r)), t;
+function ut(e, t, n = e, r) {
+	if (t === it) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = fe(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = ut(e, i._$AS(e, t.values), i, r)), t;
 }
-var je = class {
+var dt = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +344,28 @@ var je = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? y).importNode(t, !0);
-		Ee.currentNode = r;
-		let i = Ee.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? b).importNode(t, !0);
+		ot.currentNode = r;
+		let i = ot.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Me(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Le(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new ft(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new _t(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = Ee.nextNode(), a++);
+			a !== s?.index && (i = ot.nextNode(), a++);
 		}
-		return Ee.currentNode = y, r;
+		return ot.currentNode = b, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Me = class e {
+}, ft = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = C, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = T, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +378,7 @@ var je = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = Ae(this, e, t), pe(e) ? e === C || e == null || e === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : e !== this._$AH && e !== we && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? he(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = ut(this, e, t), fe(e) ? e === T || e == null || e === "" ? (this._$AH !== T && this._$AR(), this._$AH = T) : e !== this._$AH && e !== it && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? me(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,24 +387,24 @@ var je = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== C && pe(this._$AH) ? this._$AA.nextSibling.data = e : this.T(y.createTextNode(e)), this._$AH = e;
+		this._$AH !== T && fe(this._$AH) ? this._$AA.nextSibling.data = e : this.T(b.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ke.createElement(De(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = lt.createElement(st(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new je(r, this), n = e.u(this.options);
+			let e = new dt(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Te.get(e.strings);
-		return t === void 0 && Te.set(e.strings, t = new ke(e)), t;
+		let t = at.get(e.strings);
+		return t === void 0 && at.set(e.strings, t = new lt(e)), t;
 	}
 	k(t) {
-		me(this._$AH) || (this._$AH = [], this._$AR());
+		pe(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(fe()), this.O(fe()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(de()), this.O(de()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -415,7 +416,7 @@ var je = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, Ne = class {
+}, pt = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +424,47 @@ var je = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = C, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = C;
+		this.type = 1, this._$AH = T, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = T;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = Ae(this, e, t, 0), a = !pe(e) || e !== this._$AH && e !== we, a && (this._$AH = e);
+		if (i === void 0) e = ut(this, e, t, 0), (a = !fe(e) || e !== this._$AH && e !== it) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = Ae(this, r[n + o], t, o), s === we && (s = this._$AH[o]), a ||= !pe(s) || s !== this._$AH[o], s === C ? e = C : e !== C && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = ut(this, r[n + o], t, o)) === it && (s = this._$AH[o]), a ||= !fe(s) || s !== this._$AH[o], s === T ? e = T : e !== T && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === C ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === T ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Pe = class extends Ne {
+}, mt = class extends pt {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === C ? void 0 : e;
+		this.element[this.name] = e === T ? void 0 : e;
 	}
-}, Fe = class extends Ne {
+}, ht = class extends pt {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== C);
+		this.element.toggleAttribute(this.name, !!e && e !== T);
 	}
-}, Ie = class extends Ne {
+}, gt = class extends pt {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = Ae(this, e, t, 0) ?? C) === we) return;
-		let n = this._$AH, r = e === C && n !== C || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== C && (n === C || r);
+		if ((e = ut(this, e, t, 0) ?? T) === it) return;
+		let n = this._$AH, r = e === T && n !== T || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== T && (n === T || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Le = class {
+}, _t = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +472,18 @@ var je = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		Ae(this, e);
+		ut(this, e);
 	}
-}, Re = oe.litHtmlPolyfillSupport;
-Re?.(ke, Me), (oe.litHtmlVersions ??= []).push("3.3.1");
-var ze = (e, t, n) => {
+};
+(0, ae.litHtmlPolyfillSupport)?.(lt, ft), (ae.litHtmlVersions ??= []).push("3.3.1");
+var en = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Me(t.insertBefore(fe(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new ft(t.insertBefore(de(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Be = globalThis, w = class extends ae {
+}, tn = globalThis, E = class extends ie {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +493,7 @@ var ze = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ze(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = en(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,24 +502,22 @@ var ze = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return we;
+		return it;
 	}
 };
-w._$litElement$ = !0, w.finalized = !0, Be.litElementHydrateSupport?.({ LitElement: w });
-var Ve = Be.litElementPolyfillSupport;
-Ve?.({ LitElement: w }), (Be.litElementVersions ??= []).push("4.2.1");
+E._$litElement$ = !0, E.finalized = !0, tn.litElementHydrateSupport?.({ LitElement: E }), (0, tn.litElementPolyfillSupport)?.({ LitElement: E }), (tn.litElementVersions ??= []).push("4.2.1");
 // node_modules/lit/node_modules/@lit/reactive-element/decorators/custom-element.js
-var T = (e) => (t, n) => {
+var D = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer((() => {
 		customElements.define(e, t);
 	}));
-}, He = {
+}, nn = {
 	attribute: !0,
 	type: String,
-	converter: ne,
+	converter: te,
 	reflect: !1,
-	hasChanged: re
-}, Ue = (e = He, t, n) => {
+	hasChanged: ne
+}, rn = (e = nn, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -541,22 +540,22 @@ var T = (e) => (t, n) => {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function E(e) {
-	return (t, n) => typeof n == "object" ? Ue(e, t, n) : ((e, t, n) => {
+function O(e) {
+	return (t, n) => typeof n == "object" ? rn(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/lit/node_modules/@lit/reactive-element/decorators/state.js
-function D(e) {
-	return E({
+function k(e) {
+	return O({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // src/utils/forecast-temperature.ts
-function We(e, t, n) {
+function an(e, t, n) {
 	let r = [{
 		kind: "high",
 		value: e
@@ -566,19 +565,19 @@ function We(e, t, n) {
 	}];
 	return n === "low_high" ? r.reverse() : r;
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorateMetadata.js
-function O(e, t) {
+// \0@oxc-project+runtime@0.163.0/helpers/esm/decorateMetadata.js
+function A(e, t) {
 	if (typeof Reflect == "object" && typeof Reflect.metadata == "function") return Reflect.metadata(e, t);
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorate.js
-function k(e, t, n, r) {
+// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
+function j(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/charts/daily-forecast-chart.ts
-var A = class extends w {
+var M = class extends E {
 	constructor(...e) {
 		super(...e), this.forecast = [], this.forecastLoading = !1, this.show_forecast = !0, this.config = {}, this.compact = !1, this.startTomorrow = !1, this.maxDays = 7, this.alignRight = !1;
 	}
@@ -729,7 +728,7 @@ var A = class extends w {
 			}
 		})), typeof this.maxDays == "number" && this.maxDays > 0 && (t = t.slice(0, this.maxDays));
 		let n = ["forecast-section", this.compact ? "compact" : ""].filter(Boolean).join(" "), r = ["forecast-grid", this.compact ? "compact" : ""].filter(Boolean).join(" ");
-		return this.config.show_forecast === !1 ? x`` : this.forecastLoading && this.forecast.length === 0 ? x`
+		return this.config.show_forecast === !1 ? C`` : this.forecastLoading && this.forecast.length === 0 ? C`
             <div class="${n}">
               <div class="section-title">
                 <ha-icon icon="mdi:calendar"></ha-icon>
@@ -746,10 +745,10 @@ var A = class extends w {
                 <small>Service: weather.get_forecasts</small>
               </div>
             </div>
-          ` : t.length > 0 ? x`
+          ` : t.length > 0 ? C`
               <div class="wrapper ${this.alignRight ? "align-right" : ""}">
                 <div class="${n}">
-                  ${this.compact ? x`` : x`
+                  ${this.compact ? C`` : C`
                           <div class="section-title">
                             <ha-icon icon="mdi:calendar"></ha-icon>
                             ${t.length === 7 ? this._t("hourly_charts.7d_forecast") : this._t("hourly_charts.xd_forecast", { days: t.length })}
@@ -761,7 +760,7 @@ var A = class extends w {
                           </div>
                         `}
                   <div class="${r}">
-                    ${t.map((e) => x`
+                    ${t.map((e) => C`
                         <div class="forecast-day ${this.compact ? "compact" : ""}">
                           <div class="forecast-date ${this.compact ? "compact" : ""}">
                             ${this.formatDate(e.datetime ?? e.date)}
@@ -770,7 +769,7 @@ var A = class extends w {
                             ${this.getWeatherIcon(e.condition, this.config.enable_animate_weather_icons ? "animated" : "mdi", this.compact ? "20px" : "24px", !0)}
                           </div>
                           <div class="forecast-temps ${this.compact ? "compact" : ""}">
-                            ${We(Math.round(e.temperature), Math.round(e.templow ?? e.temperature - 5), this.config.temperature_order).map((e) => x`<span class="temp-${e.kind}"
+                            ${an(Math.round(e.temperature), Math.round(e.templow ?? e.temperature - 5), this.config.temperature_order).map((e) => C`<span class="temp-${e.kind}"
                                   >${e.value}°</span
                                 >`)}
                           </div>
@@ -779,7 +778,7 @@ var A = class extends w {
                   </div>
                 </div>
               </div>
-            ` : x`
+            ` : C`
               <div class="${n}">
                 <div class="section-title">
                   <ha-icon icon="mdi:calendar"></ha-icon>
@@ -798,9 +797,9 @@ var A = class extends w {
             `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], A.prototype, "forecast", void 0), k([E({ type: Boolean }), O("design:type", Object)], A.prototype, "forecastLoading", void 0), k([E({ type: Boolean }), O("design:type", Object)], A.prototype, "show_forecast", void 0), k([E({ type: Object }), O("design:type", Object)], A.prototype, "config", void 0), k([E({ type: Function }), O("design:type", Function)], A.prototype, "_t", void 0), k([E({ type: Function }), O("design:type", Function)], A.prototype, "getWeatherIcon", void 0), k([E({ type: Function }), O("design:type", Function)], A.prototype, "formatDate", void 0), k([E({ type: Boolean }), O("design:type", Boolean)], A.prototype, "compact", void 0), k([E({ type: Boolean }), O("design:type", Boolean)], A.prototype, "startTomorrow", void 0), k([E({ type: Number }), O("design:type", Number)], A.prototype, "maxDays", void 0), k([E({ type: Boolean }), O("design:type", Boolean)], A.prototype, "alignRight", void 0), A = k([T("daily-forecast-chart")], A);
+j([O({ type: Array }), A("design:type", Array)], M.prototype, "forecast", void 0), j([O({ type: Boolean }), A("design:type", Object)], M.prototype, "forecastLoading", void 0), j([O({ type: Boolean }), A("design:type", Object)], M.prototype, "show_forecast", void 0), j([O({ type: Object }), A("design:type", Object)], M.prototype, "config", void 0), j([O({ type: Function }), A("design:type", Function)], M.prototype, "_t", void 0), j([O({ type: Function }), A("design:type", Function)], M.prototype, "getWeatherIcon", void 0), j([O({ type: Function }), A("design:type", Function)], M.prototype, "formatDate", void 0), j([O({ type: Boolean }), A("design:type", Boolean)], M.prototype, "compact", void 0), j([O({ type: Boolean }), A("design:type", Boolean)], M.prototype, "startTomorrow", void 0), j([O({ type: Number }), A("design:type", Number)], M.prototype, "maxDays", void 0), j([O({ type: Boolean }), A("design:type", Boolean)], M.prototype, "alignRight", void 0), M = j([D("daily-forecast-chart")], M);
 // src/charts/element-size-controller.ts
-var Ge = class {
+var on = class {
 	constructor(e, t) {
 		this._width = 0, this._height = 0, this.host = e, this.getElement = t, e.addController(this);
 	}
@@ -823,7 +822,7 @@ var Ge = class {
 	hostDisconnected() {
 		this._observer?.disconnect(), this._observer = void 0, this._observedElement = void 0;
 	}
-}, Ke = o`
+}, sn = o`
   .chart-tooltip-target.is-active {
     fill: var(--primary-color, #03a9f4);
     fill-opacity: 0.16;
@@ -852,7 +851,7 @@ var Ge = class {
     font-size: 12px;
     pointer-events: auto;
   }
-`, qe = class {
+`, cn = class {
 	constructor(e) {
 		this._focusDismissed = !1, this._documentKeydown = (e) => {
 			this._label && "key" in e && e.key === "Escape" && (e.preventDefault(), this.dismiss());
@@ -894,7 +893,7 @@ var Ge = class {
 		this._escapeDocument?.removeEventListener("keydown", this._documentKeydown, !0), this._escapeDocument = void 0;
 	}
 	target(e, t, n, r, i, a) {
-		return S`<rect
+		return w`<rect
       class=${this._label === i && this._activeTarget === a ? "chart-tooltip-target is-active" : "chart-tooltip-target"}
       x=${e} y=${t} width=${n} height=${r}
       fill="transparent" pointer-events="all"
@@ -903,7 +902,7 @@ var Ge = class {
     />`;
 	}
 	render(e, t = "chart-svg-area") {
-		return x`<div
+		return C`<div
       class=${t}
       @pointerover=${this.show}
       @pointerleave=${this.pointerLeave}
@@ -925,7 +924,7 @@ var Ge = class {
       </div>
     </div>`;
 	}
-}, Je = o`
+}, ln = o`
   :host {
     display: block;
     width: 100%;
@@ -971,18 +970,18 @@ var Ge = class {
     min-height: var(--chart-svg-min-height, 100px);
   }
 
-  ${Ke}
-`, Ye = class extends w {
+  ${sn}
+`, un = class extends E {
 	constructor(...e) {
-		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_temperature = !0, this._chartSize = new Ge(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new qe(this);
+		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_temperature = !0, this._chartSize = new on(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new cn(this);
 	}
 	static {
-		this.styles = Je;
+		this.styles = ln;
 	}
 	render() {
-		if (this.show_temperature === !1) return x``;
+		if (this.show_temperature === !1) return C``;
 		let e = this.hourlyForecast.slice(0, this.forecastHours), t = e.map((e) => typeof e.temperature == "number" && !isNaN(e.temperature) ? e.temperature : null), n = t.filter((e) => e !== null);
-		return x`
+		return C`
       <div class="chart">
         <div class="section-title">
           <ha-icon icon="mdi:thermometer"></ha-icon>
@@ -992,13 +991,13 @@ var Ge = class {
           >
         </div>
         ${this._tooltip.render((() => {
-			if (n.length < 2) return x``;
+			if (n.length < 2) return C``;
 			let r = t.length, i = this._chartSize.width > 0 ? this._chartSize.width : 600, a = this._chartSize.height > 0 ? this._chartSize.height : 100, o = i - 28 - 6, s = a - 8 - 18, c = Math.floor(Math.min(...n) / 5) * 5, l = Math.ceil(Math.max(...n) / 5) * 5;
 			c === l && (c -= 5, l += 5);
 			let u = l - c, d = o / (r - 1), f = (e) => 28 + e * d, p = (e) => 8 + s - (e - c) / u * s, m = [];
 			for (let e = c; e <= l; e += 5) {
 				let t = p(e), n = e % 10 == 0;
-				m.push(S`
+				m.push(w`
                 <line x1="${28}" y1="${t}" x2="${i - 6}" y2="${t}"
                   stroke="#888" stroke-width="${n ? 1 : .6}"
                   stroke-dasharray="${n ? "4,3" : "2,3"}" opacity="0.6"/>
@@ -1009,7 +1008,7 @@ var Ge = class {
 			let h = [];
 			for (let e = 0; e < r; e++) {
 				let t = f(e), n = this.hourlyForecast[e], i = n?.datetime ? new Date(n.datetime) : null;
-				(i && i.getHours() % 3 == 0 || r <= 8) && h.push(S`
+				(i && i.getHours() % 3 == 0 || r <= 8) && h.push(w`
                   <line x1="${t}" y1="${8}" x2="${t}" y2="${8 + s}"
                     stroke="#888" stroke-width="0.4" stroke-dasharray="2,3" opacity="0.3"/>
                   <text x="${t}" y="${a - 2}" text-anchor="middle"
@@ -1018,7 +1017,7 @@ var Ge = class {
                   </text>
                 `);
 			}
-			return S`<svg width="100%" height="100%" viewBox="0 0 ${i} ${a}" style="display:block;">
+			return w`<svg width="100%" height="100%" viewBox="0 0 ${i} ${a}" style="display:block;">
               ${m}
               ${h}
               <polyline points="${t.map((e, t) => e === null ? "" : `${f(t)},${p(e)}`).filter(Boolean).join(" ")}" fill="none" stroke="#db4a34" stroke-width="2.5"
@@ -1030,30 +1029,30 @@ var Ge = class {
     `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], Ye.prototype, "hourlyForecast", void 0), k([E({ type: Number }), O("design:type", Object)], Ye.prototype, "forecastHours", void 0), k([E({ type: Boolean }), O("design:type", Object)], Ye.prototype, "show_temperature", void 0), k([E({ type: Function }), O("design:type", Function)], Ye.prototype, "_t", void 0), Ye = k([T("forecast-temperature-chart")], Ye);
+j([O({ type: Array }), A("design:type", Array)], un.prototype, "hourlyForecast", void 0), j([O({ type: Number }), A("design:type", Object)], un.prototype, "forecastHours", void 0), j([O({ type: Boolean }), A("design:type", Object)], un.prototype, "show_temperature", void 0), j([O({ type: Function }), A("design:type", Function)], un.prototype, "_t", void 0), un = j([D("forecast-temperature-chart")], un);
 // src/charts/precipitation-values.ts
-function Xe(e) {
+function dn(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : void 0;
 }
-function Ze(e) {
-	let t = Xe(e.precipitation) ?? Xe(e.rain), n = Xe(e.pop), r = Xe(e.precipitation_probability) ?? Xe(e.probability_of_precipitation) ?? (n === void 0 ? void 0 : n <= 1 ? n * 100 : n);
+function fn(e) {
+	let t = dn(e.precipitation) ?? dn(e.rain), n = dn(e.pop), r = dn(e.precipitation_probability) ?? dn(e.probability_of_precipitation) ?? (n === void 0 ? void 0 : n <= 1 ? n * 100 : n);
 	return {
 		amount: t,
 		probability: r === void 0 ? void 0 : Math.max(0, Math.min(100, r))
 	};
 }
 // src/charts/precipitation-chart.ts
-var Qe = class extends w {
+var pn = class extends E {
 	constructor(...e) {
-		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_precipitation = !0, this._chartSize = new Ge(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new qe(this);
+		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_precipitation = !0, this._chartSize = new on(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new cn(this);
 	}
 	static {
-		this.styles = Je;
+		this.styles = ln;
 	}
 	render() {
-		if (this.show_precipitation === !1) return x``;
-		let e = this.hourlyForecast.slice(0, this.forecastHours), t = e.map(Ze), n = t.some((e) => e.amount !== void 0 || e.probability !== void 0);
-		return this.hourlyForecast.length === 0 || !n ? x`
+		if (this.show_precipitation === !1) return C``;
+		let e = this.hourlyForecast.slice(0, this.forecastHours), t = e.map(fn), n = t.some((e) => e.amount !== void 0 || e.probability !== void 0);
+		return this.hourlyForecast.length === 0 || !n ? C`
         <div class="chart">
           <div class="section-title">
             <ha-icon icon="mdi:weather-pouring"></ha-icon>
@@ -1063,7 +1062,7 @@ var Qe = class extends w {
             ${this._t("hourly_charts.no_precipitation_data")}
           </div>
         </div>
-      ` : x`
+      ` : C`
       <div class="chart">
         <div class="section-title">
           <ha-icon icon="mdi:weather-pouring"></ha-icon>
@@ -1074,7 +1073,7 @@ var Qe = class extends w {
         </div>
         ${this._tooltip.render((() => {
 			let n = e.length;
-			if (n === 0) return x``;
+			if (n === 0) return C``;
 			let r = this._chartSize.width > 0 ? this._chartSize.width : 600, i = this._chartSize.height > 0 ? this._chartSize.height : 100, a = r - 28 - 6, o = i - 8 - 18, s = t.map((e) => e.amount ?? 0), c = Math.max(5, Math.ceil(Math.max(...s))), l = c, u = (e) => 8 + o - e / l * o, d = a / n, f = (e) => 28 + e * d + d / 2, p = [
 				1,
 				2,
@@ -1089,7 +1088,7 @@ var Qe = class extends w {
 			let m = [];
 			for (let e of p) {
 				let t = u(e), n = e % 5 == 0;
-				m.push(S`
+				m.push(w`
                 <line x1="${28}" y1="${t}" x2="${r - 6}" y2="${t}"
                   stroke="#888" stroke-width="${n ? 1 : .6}"
                   stroke-dasharray="${n ? "4,3" : "2,3"}" opacity="0.6"/>
@@ -1097,7 +1096,7 @@ var Qe = class extends w {
                   font-size="8" fill="#888" opacity="0.8">${e}</text>
               `);
 			}
-			m.push(S`
+			m.push(w`
               <line x1="${28}" y1="${u(0)}" x2="${r - 6}" y2="${u(0)}"
                 stroke="#888" stroke-width="1" opacity="0.5"/>
               <text x="${25}" y="${u(0)}" text-anchor="end" dominant-baseline="middle"
@@ -1106,7 +1105,7 @@ var Qe = class extends w {
 			let h = [];
 			for (let t = 0; t < n; t++) {
 				let r = f(t), a = e[t]?.datetime ? new Date(e[t].datetime) : null;
-				(a ? a.getHours() % 3 == 0 : n <= 8) && h.push(S`
+				(a ? a.getHours() % 3 == 0 : n <= 8) && h.push(w`
                   <line x1="${r}" y1="${8}" x2="${r}" y2="${8 + o}"
                     stroke="#888" stroke-width="0.4" stroke-dasharray="2,3" opacity="0.3"/>
                   <text x="${r}" y="${i - 2}" text-anchor="middle"
@@ -1115,23 +1114,23 @@ var Qe = class extends w {
                   </text>
                 `);
 			}
-			let g = [], ee = [], te = [], _ = Math.max(2, d * .55);
+			let g = [], _ = [], ee = [], v = Math.max(2, d * .55);
 			for (let r = 0; r < n; r++) {
-				let n = e[r], i = f(r) - _ / 2, a = t[r], s = a.probability ?? 0, c = a.amount ?? 0, p = s / 100 * 5 / l * o;
-				if (s > 0 && g.push(S`
-                  <rect x="${i}" y="${u(0) - p}" width="${_}" height="${p}"
+				let n = e[r], i = f(r) - v / 2, a = t[r], s = a.probability ?? 0, c = a.amount ?? 0, p = s / 100 * 5 / l * o;
+				if (s > 0 && g.push(w`
+                  <rect x="${i}" y="${u(0) - p}" width="${v}" height="${p}"
                     fill="#87898e" opacity="0.35" rx="1.5"/>
                 `), c > 0) {
 					let e = c / l * o;
-					ee.push(S`
-                  <rect x="${i}" y="${u(0) - e}" width="${_}" height="${e}"
+					_.push(w`
+                  <rect x="${i}" y="${u(0) - e}" width="${v}" height="${e}"
                     fill="url(#precip-grad)" opacity="1" rx="1.5"/>
                 `);
 				}
 				let m = [];
-				a.amount !== void 0 && m.push(`${a.amount} mm`), a.probability !== void 0 && m.push(`${a.probability}%`), m.length > 0 && te.push(this._tooltip.target(28 + r * d, 8, d, o, `${new Date(n.datetime).toLocaleString()}: ${m.join(" · ")}`, n.datetime));
+				a.amount !== void 0 && m.push(`${a.amount} mm`), a.probability !== void 0 && m.push(`${a.probability}%`), m.length > 0 && ee.push(this._tooltip.target(28 + r * d, 8, d, o, `${new Date(n.datetime).toLocaleString()}: ${m.join(" · ")}`, n.datetime));
 			}
-			return S`<svg width="100%" height="100%" viewBox="0 0 ${r} ${i}" style="display:block;">
+			return w`<svg width="100%" height="100%" viewBox="0 0 ${r} ${i}" style="display:block;">
               <defs>
                 <linearGradient id="precip-grad" x1="0" y1="1" x2="0" y2="0">
                   <stop offset="0%" stop-color="#3498db"/>
@@ -1141,17 +1140,17 @@ var Qe = class extends w {
               ${m}
               ${h}
               ${g}
+              ${_}
               ${ee}
-              ${te}
             </svg>`;
 		})())}
       </div>
     `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], Qe.prototype, "hourlyForecast", void 0), k([E({ type: Number }), O("design:type", Object)], Qe.prototype, "forecastHours", void 0), k([E({ type: Boolean }), O("design:type", Object)], Qe.prototype, "show_precipitation", void 0), k([E({ type: Function }), O("design:type", Function)], Qe.prototype, "_t", void 0), Qe = k([T("precipitation-chart")], Qe);
+j([O({ type: Array }), A("design:type", Array)], pn.prototype, "hourlyForecast", void 0), j([O({ type: Number }), A("design:type", Object)], pn.prototype, "forecastHours", void 0), j([O({ type: Boolean }), A("design:type", Object)], pn.prototype, "show_precipitation", void 0), j([O({ type: Function }), A("design:type", Function)], pn.prototype, "_t", void 0), pn = j([D("precipitation-chart")], pn);
 // src/charts/sunshine-chart.ts
-var $e = class extends w {
+var mn = class extends E {
 	constructor(...e) {
 		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_sunshine = !0;
 	}
@@ -1250,10 +1249,10 @@ var $e = class extends w {
   `;
 	}
 	render() {
-		return this.show_sunshine === !1 ? x`` : this.hourlyForecast.length > 0 && this.hourlyForecast.slice(0, this.forecastHours).some((e) => {
+		return this.show_sunshine === !1 ? C`` : this.hourlyForecast.length > 0 && this.hourlyForecast.slice(0, this.forecastHours).some((e) => {
 			let t = e;
 			return typeof t.sunshine == "number" && !isNaN(t.sunshine) || typeof t.sunshine_duration == "number" && !isNaN(t.sunshine_duration);
-		}) ? x`
+		}) ? C`
             <div class="chart-sunshine" style="position:relative;">
               <div class="section-title">
                 <ha-icon icon="mdi:white-balance-sunny"></ha-icon>
@@ -1266,8 +1265,8 @@ var $e = class extends w {
               <div class="chart-bars" style="position:relative;">
                 ${(() => {
 			let e = this.weatherEntity?.attributes?.sunrise ? new Date(this.weatherEntity.attributes.sunrise) : this.sun_entity?.attributes?.next_rising ? new Date((this.sun_entity?.attributes).next_rising) : null, t = this.weatherEntity?.attributes?.sunset ? new Date(this.weatherEntity.attributes.sunset) : this.sun_entity?.attributes?.next_setting ? new Date((this.sun_entity?.attributes).next_setting) : null, n = this.hourlyForecast[0]?.datetime ? new Date(this.hourlyForecast[0].datetime) : null, r = -1, i = -1;
-			return e && n && (r = Math.round((e.getTime() - n.getTime()) / 36e5)), t && n && (i = Math.round((t.getTime() - n.getTime()) / 36e5)), x`
-                    ${r >= 0 && r < this.forecastHours ? x`
+			return e && n && (r = Math.round((e.getTime() - n.getTime()) / 36e5)), t && n && (i = Math.round((t.getTime() - n.getTime()) / 36e5)), C`
+                    ${r >= 0 && r < this.forecastHours ? C`
                             <div
                               style="position:absolute;left:calc(${r / this.forecastHours * 100}% - 10px);top:0;height:100%;width:20px;pointer-events:none;z-index:2;display:flex;flex-direction:column;align-items:center;"
                             >
@@ -1283,7 +1282,7 @@ var $e = class extends w {
                               >
                             </div>
                           ` : ""}
-                    ${i >= 0 && i < this.forecastHours ? x`
+                    ${i >= 0 && i < this.forecastHours ? C`
                             <div
                               style="position:absolute;left:calc(${i / this.forecastHours * 100}% - 10px);top:0;height:100%;width:20px;pointer-events:none;z-index:2;display:flex;flex-direction:column;align-items:center;"
                             >
@@ -1303,7 +1302,7 @@ var $e = class extends w {
 		})()}
                 ${this.hourlyForecast.slice(0, this.forecastHours).map((e) => {
 			let t = e, n = typeof t.sunshine == "number" && !isNaN(t.sunshine) ? t.sunshine : typeof t.sunshine_duration == "number" && !isNaN(t.sunshine_duration) ? t.sunshine_duration : null, r = n === null ? 2 : Math.round(n);
-			return x`
+			return C`
                     <div
                       style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;"
                     >
@@ -1322,13 +1321,13 @@ var $e = class extends w {
               >
                 ${this.hourlyForecast.slice(0, this.forecastHours).map((e) => {
 			let t = e.datetime ? new Date(e.datetime) : null;
-			return x`<div style="flex:1; text-align:center; overflow:hidden;">
+			return C`<div style="flex:1; text-align:center; overflow:hidden;">
                     ${t && t.getHours() % 3 == 0 && t ? t.getHours() + "h" : ""}
                   </div>`;
 		})}
               </div>
             </div>
-          ` : x`
+          ` : C`
             <div class="chart">
               <div class="section-title">
                 <ha-icon icon="mdi:white-balance-sunny"></ha-icon>
@@ -1341,23 +1340,23 @@ var $e = class extends w {
           `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], $e.prototype, "hourlyForecast", void 0), k([E({ type: Number }), O("design:type", Object)], $e.prototype, "forecastHours", void 0), k([E({ type: Boolean }), O("design:type", Object)], $e.prototype, "show_sunshine", void 0), k([E({ type: Object }), O("design:type", Object)], $e.prototype, "weatherEntity", void 0), k([E({ type: Object }), O("design:type", Object)], $e.prototype, "sun_entity", void 0), k([E({ type: Function }), O("design:type", Function)], $e.prototype, "_t", void 0), $e = k([T("sunshine-chart")], $e);
+j([O({ type: Array }), A("design:type", Array)], mn.prototype, "hourlyForecast", void 0), j([O({ type: Number }), A("design:type", Object)], mn.prototype, "forecastHours", void 0), j([O({ type: Boolean }), A("design:type", Object)], mn.prototype, "show_sunshine", void 0), j([O({ type: Object }), A("design:type", Object)], mn.prototype, "weatherEntity", void 0), j([O({ type: Object }), A("design:type", Object)], mn.prototype, "sun_entity", void 0), j([O({ type: Function }), A("design:type", Function)], mn.prototype, "_t", void 0), mn = j([D("sunshine-chart")], mn);
 // src/charts/wind-chart.ts
-var et = class extends w {
+var hn = class extends E {
 	constructor(...e) {
-		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_wind = !0, this._chartSize = new Ge(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new qe(this);
+		super(...e), this.hourlyForecast = [], this.forecastHours = 12, this.show_wind = !0, this._chartSize = new on(this, () => this.renderRoot.querySelector(".chart-svg-area")), this._tooltip = new cn(this);
 	}
 	static {
-		this.styles = [Je, o`
+		this.styles = [ln, o`
       :host {
         --chart-svg-min-height: 122px;
       }
     `];
 	}
 	render() {
-		if (this.show_wind === !1) return x``;
+		if (this.show_wind === !1) return C``;
 		let e = this.hourlyForecast.slice(0, this.forecastHours), t = e.some((e) => typeof e.wind_speed == "number" && !isNaN(e.wind_speed));
-		return e.length === 0 || !t ? x`` : x`
+		return e.length === 0 || !t ? C`` : C`
       <div class="chart">
         <div class="section-title">
           <ha-icon icon="mdi:weather-windy"></ha-icon>
@@ -1368,11 +1367,11 @@ var et = class extends w {
         </div>
         ${this._tooltip.render((() => {
 			let t = e.length;
-			if (t < 2) return x``;
+			if (t < 2) return C``;
 			let n = this._chartSize.width > 0 ? this._chartSize.width : 600, r = this._chartSize.height > 0 ? this._chartSize.height : 122, i = n - 28 - 6, a = r - 8 - 40, o = e.map((e) => typeof e.wind_speed == "number" && !isNaN(e.wind_speed) ? e.wind_speed : null), s = o.filter((e) => e !== null), c = Math.max(10, Math.ceil(Math.max(...s) / 5) * 5), l = c, u = (e) => 8 + a - e / l * a, d = i / (t - 1), f = (e) => 28 + e * d, p = [];
 			for (let e = 0; e <= c; e += 5) {
 				let t = u(e), r = e % 10 == 0;
-				p.push(S`
+				p.push(w`
                 <line x1="${28}" y1="${t}" x2="${n - 6}" y2="${t}"
                   stroke="#888" stroke-width="${r ? 1 : .6}"
                   stroke-dasharray="${r ? "4,3" : "2,3"}" opacity="0.6"/>
@@ -1383,7 +1382,7 @@ var et = class extends w {
 			let m = [];
 			for (let n = 0; n < t; n++) {
 				let i = f(n), o = e[n]?.datetime ? new Date(e[n].datetime) : null;
-				(o ? o.getHours() % 3 == 0 : t <= 8) && m.push(S`
+				(o ? o.getHours() % 3 == 0 : t <= 8) && m.push(w`
                   <line x1="${i}" y1="${8}" x2="${i}" y2="${8 + a}"
                     stroke="#888" stroke-width="0.4" stroke-dasharray="2,3" opacity="0.3"/>
                   <text x="${i}" y="${r - 22 - 2}" text-anchor="middle"
@@ -1392,8 +1391,8 @@ var et = class extends w {
                   </text>
                 `);
 			}
-			let h = o.map((e, t) => e === null ? "" : `${f(t)},${u(e)}`).filter(Boolean).join(" "), g = o.map((n, r) => n === null ? null : this._tooltip.target(Math.max(28, f(r) - d / 2), 8, r === 0 || r === t - 1 ? d / 2 : d, a, `${new Date(e[r].datetime).toLocaleString()}: ${n} km/h${typeof e[r].wind_bearing == "number" ? ` · ${e[r].wind_bearing}°` : ""}`, e[r].datetime)), ee = r - 11 + 2;
-			return S`<svg width="100%" height="100%" viewBox="0 0 ${n} ${r}" style="display:block;">
+			let h = o.map((e, t) => e === null ? "" : `${f(t)},${u(e)}`).filter(Boolean).join(" "), g = o.map((n, r) => n === null ? null : this._tooltip.target(Math.max(28, f(r) - d / 2), 8, r === 0 || r === t - 1 ? d / 2 : d, a, `${new Date(e[r].datetime).toLocaleString()}: ${n} km/h${typeof e[r].wind_bearing == "number" ? ` · ${e[r].wind_bearing}°` : ""}`, e[r].datetime)), _ = r - 11 + 2;
+			return w`<svg width="100%" height="100%" viewBox="0 0 ${n} ${r}" style="display:block;">
               ${p}
               ${m}
               <polyline points="${h}" fill="none" stroke="#44739e" stroke-width="2.5"
@@ -1402,8 +1401,8 @@ var et = class extends w {
               ${e.map((e, t) => {
 				let n = typeof e.wind_bearing == "number" && !isNaN(e.wind_bearing) ? e.wind_bearing : null;
 				if (n === null) return null;
-				let r = f(t), i = ee;
-				return S`
+				let r = f(t), i = _;
+				return w`
                 <circle cx="${r}" cy="${i}" r="${7}" fill="none" stroke="#44739e" stroke-width="0.8" opacity="0.5"/>
                 <g transform="translate(${r} ${i}) rotate(${n})" fill="#44739e">
                   <path d="M 0 -6 L 3.5 0 L -3.5 0 Z"/>
@@ -1418,20 +1417,20 @@ var et = class extends w {
     `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], et.prototype, "hourlyForecast", void 0), k([E({ type: Number }), O("design:type", Object)], et.prototype, "forecastHours", void 0), k([E({ type: Boolean }), O("design:type", Object)], et.prototype, "show_wind", void 0), k([E({ type: Function }), O("design:type", Function)], et.prototype, "_t", void 0), et = k([T("wind-chart")], et);
+j([O({ type: Array }), A("design:type", Array)], hn.prototype, "hourlyForecast", void 0), j([O({ type: Number }), A("design:type", Object)], hn.prototype, "forecastHours", void 0), j([O({ type: Boolean }), A("design:type", Object)], hn.prototype, "show_wind", void 0), j([O({ type: Function }), A("design:type", Function)], hn.prototype, "_t", void 0), hn = j([D("wind-chart")], hn);
 // src/charts/forecast-date.ts
-function tt(e) {
+function gn(e) {
 	let t = new Date(e);
 	if (!Number.isNaN(t.getTime())) return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 }
-function nt(e, t) {
+function _n(e, t) {
 	let n = new Set(t);
 	return e.filter((e) => {
-		let t = tt(e.datetime);
+		let t = gn(e.datetime);
 		return t !== void 0 && n.has(t);
 	});
 }
-var rt = {
+var er = {
 	config: {
 		entity_suggestions: "Passende Sensoren",
 		entity_selector_loading: "Entity-Auswahl wird geladen…",
@@ -1698,7 +1697,7 @@ var rt = {
 			very_strong: "Sehr stark"
 		}
 	}
-}, it = {
+}, tr = {
 	config: {
 		entity_suggestions: "Suggested sensors",
 		entity_selector_loading: "Loading entity selector…",
@@ -1965,9 +1964,9 @@ var rt = {
 			very_strong: "Very strong"
 		}
 	}
-}, at = {
-	de: rt,
-	en: it,
+}, nr = {
+	de: er,
+	en: tr,
 	fr: {
 		config: {
 			entity_suggestions: "Capteurs suggérés",
@@ -2505,22 +2504,17 @@ var rt = {
 		}
 	}
 };
-function j(e) {
-	return at[typeof e == "string" ? e.toLowerCase().replace(/_/g, "-").split("-")[0] : "en"] ?? at.en;
-}
-function ot(e) {
-	let t = it;
-	for (let n of e.split(".")) t = typeof t == "object" && t ? Reflect.get(t, n) : void 0;
-	return typeof t == "string" && t.length > 0 ? t : (console.warn(`[SwissWeather] Missing English translation: ${e}`), `[${e}]`);
+function N(e) {
+	return nr[typeof e == "string" ? e.toLowerCase().replace(/_/g, "-").split("-")[0] : "en"] ?? nr.en;
 }
 // src/charts/daily-forecast-diagram.ts
-var st = class extends w {
+var rr = class extends E {
 	constructor(...e) {
-		super(...e), this.forecast = [], this.hourlyForecast = [], this.standalone = !1, this.language = "en", this._tooltip = new qe(this), this._chartSize = new Ge(this, () => this);
+		super(...e), this.forecast = [], this.hourlyForecast = [], this.standalone = !1, this.language = "en", this._tooltip = new cn(this), this._chartSize = new on(this, () => this);
 	}
 	static {
 		this.styles = o`
-    ${Ke}
+    ${sn}
     :host {
       display: block;
       width: 100%;
@@ -2570,65 +2564,63 @@ var st = class extends w {
   `;
 	}
 	render() {
-		let e = j(this.language).hourly_charts, t = this.forecast.slice(0, 7), n = /* @__PURE__ */ new Map();
+		let e = N(this.language).hourly_charts, t = this.forecast.slice(0, 7), n = /* @__PURE__ */ new Map();
 		t.forEach((e, t) => {
-			let r = tt(e.datetime);
+			let r = gn(e.datetime);
 			r && n.set(r, t);
 		});
-		let r = nt(this.hourlyForecast, n.keys());
-		if (!r.length) return x`<div>No hourly forecast available</div>`;
+		let r = _n(this.hourlyForecast, n.keys());
+		if (!r.length) return C`<div>No hourly forecast available</div>`;
 		let i = t.length, a = (this.standalone ? this.config.grid_options?.rows || 3 : 2) * 64 - 8, o = this.standalone ? this._chartSize.height > 0 ? this._chartSize.height : a : 200, s = this._chartSize.width;
 		if (!s) {
 			let e = this.getBoundingClientRect?.();
 			s = e?.width ? Math.floor(e.width) : 400;
 		}
-		let c = s, l = o, u = l - 32, d = c - 16 - 0, f = Math.max(0, d - 16) / i, p = Math.min(120, Math.max(80, u * .35)), m = Math.max(10, u * .05), h = u - p - m, g = Math.min(f * .7, p * .4), ee = Math.max(9, Math.round(p * .075)), te = Math.max(11, Math.round(p * .11)), _ = this.config?.diagram_labels ?? "compact", ne = Math.max(8, Math.min(10, Math.round(h * .05))), re = 26 + ee, ie = re + 10, ae = ie + g + 10, oe = 16 + p + m, v = f / 24, se = r.map((e) => typeof e.temperature == "number" ? e.temperature : null), ce = Math.min(...se.filter((e) => e !== null)), le = Math.max(...se.filter((e) => e !== null)), ue = (e) => {
+		let c = s, l = o, u = l - 32, d = c - 16, f = Math.max(0, d - 16) / i, p = Math.min(120, Math.max(80, u * .35)), m = Math.max(10, u * .05), h = u - p - m, g = Math.min(f * .7, p * .4), _ = Math.max(9, Math.round(p * .075)), ee = Math.max(11, Math.round(p * .11)), v = this.config?.diagram_labels ?? "compact", te = Math.max(8, Math.min(10, Math.round(h * .05))), ne = 26 + _, re = ne + 10, ie = re + g + 10, ae = 16 + p + m, y = f / 24, oe = r.map((e) => typeof e.temperature == "number" ? e.temperature : null), se = Math.min(...oe.filter((e) => e !== null)), ce = Math.max(...oe.filter((e) => e !== null)), le = (e) => {
 			let t = r[e]?.datetime;
 			return t ? new Date(t).toLocaleString(void 0, {
 				weekday: "short",
 				hour: "2-digit",
 				minute: "2-digit"
 			}) : "";
-		}, de = oe, y = oe + h, fe = r.map(Ze), pe = fe.map((e) => e.amount ?? 0), me = fe.map((e) => e.probability ?? 0);
-		function he(e) {
-			let t = tt(e.toISOString()), r = t ? n.get(t) : void 0, i = e.getHours();
-			return {
-				dayIdx: r === void 0 ? -1 : r,
-				hourInDay: i >= 0 && i < 24 ? i : -1
-			};
-		}
-		let ge = {};
+		}, ue = ae, b = ae + h, de = r.map(fn), fe = de.map((e) => e.amount ?? 0), pe = de.map((e) => e.probability ?? 0), me = {};
 		for (let e = 0; e < i; e++) for (let t = 0; t < 24; t++) {
 			let n = `${e}-${t}`;
-			ge[n] = null;
+			me[n] = null;
 		}
 		r.forEach((e, t) => {
-			if (e.datetime && se[t] !== null) {
-				let { dayIdx: n, hourInDay: r } = he(new Date(e.datetime)), a = `${n}-${r}`;
-				n >= 0 && n < i && r >= 0 && r < 24 && (ge[a] = {
-					temp: se[t],
-					precip: pe[t],
-					precipProb: me[t],
+			if (e.datetime && oe[t] !== null) {
+				let { dayIdx: r, hourInDay: a } = function(e) {
+					let t = gn(e.toISOString()), r = t ? n.get(t) : void 0, i = e.getHours();
+					return {
+						dayIdx: r === void 0 ? -1 : r,
+						hourInDay: i >= 0 && i < 24 ? i : -1
+					};
+				}(new Date(e.datetime)), o = `${r}-${a}`;
+				r >= 0 && r < i && a >= 0 && a < 24 && (me[o] = {
+					temp: oe[t],
+					precip: fe[t],
+					precipProb: pe[t],
 					originalIndex: t
 				});
 			}
 		});
-		let b = Math.floor(ce / 5) * 5, _e = Math.ceil(le / 5) * 5;
-		b > 0 && (b = 0), _e < 0 && (_e = 0);
-		let ve = _e - b, ye = [], be = [];
+		let x = Math.floor(se / 5) * 5, S = Math.ceil(ce / 5) * 5;
+		x > 0 && (x = 0), S < 0 && (S = 0);
+		let he = S - x, ge = [], _e = [];
 		for (let e = 0; e < i; e++) for (let t = 0; t < 24; t++) {
-			let n = ge[`${e}-${t}`];
+			let n = me[`${e}-${t}`];
 			if (n && n.temp !== null) {
-				let r = 16 + e * f + t * v + v / 2, i = y - (n.temp - b) / ve * (y - de);
-				be.push(`${r},${i}`);
+				let r = 16 + e * f + t * y + y / 2, i = b - (n.temp - x) / he * (b - ue);
+				_e.push(`${r},${i}`);
 			}
 		}
-		be.length > 0 && ye.push(S`
+		_e.length > 0 && ge.push(w`
           <!-- Main temperature line -->
-          <polyline points="${be.join(" ")}" fill="none" stroke="#e74c3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
+          <polyline points="${_e.join(" ")}" fill="none" stroke="#e74c3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
         `);
-		let xe = Math.max(3, Math.floor(v) - 2), Se = y, Ce = 5 / ve * (y - de) / 5;
-		function we(e) {
+		let et = Math.max(3, Math.floor(y) - 2), tt = b, nt = 5 / he * (b - ue) / 5;
+		function rt(e) {
 			if (e <= 0) return "transparent";
 			let t = [
 				{
@@ -2679,71 +2671,71 @@ var st = class extends w {
 			let i = (e - n.val) / (r.val - n.val);
 			return `rgb(${Math.round(n.color.r + (r.color.r - n.color.r) * i)},${Math.round(n.color.g + (r.color.g - n.color.g) * i)},${Math.round(n.color.b + (r.color.b - n.color.b) * i)})`;
 		}
-		let C = [];
+		let it = [];
 		for (let t = 0; t < i; t++) for (let n = 0; n < 24; n++) {
-			let r = ge[`${t}-${n}`];
+			let r = me[`${t}-${n}`];
 			if (r && r.precipProb > 0) {
-				let i = 16 + t * f + n * v + v / 2 - xe / 2, a = 16 + t * f, o = 16 + (t + 1) * f - xe, s = Math.max(a, Math.min(o, i)), c = r.precipProb / 100 * 5 * Ce, l = `${ue(r.originalIndex)}: ${r.precipProb}% ${e.precipitation_probability}`;
-				C.push(S`<rect x="${s}" y="${Se - c}" width="${xe}" height="${c}" fill="#988d8dff" opacity="0.4" rx="1.5"><title>${l}</title></rect>`);
+				let i = 16 + t * f + n * y + y / 2 - et / 2, a = 16 + t * f, o = 16 + (t + 1) * f - et, s = Math.max(a, Math.min(o, i)), c = r.precipProb / 100 * 5 * nt, l = `${le(r.originalIndex)}: ${r.precipProb}% ${e.precipitation_probability}`;
+				it.push(w`<rect x="${s}" y="${tt - c}" width="${et}" height="${c}" fill="#988d8dff" opacity="0.4" rx="1.5"><title>${l}</title></rect>`);
 			}
 		}
-		let Te = [];
+		let T = [];
 		for (let t = 0; t < i; t++) for (let n = 0; n < 24; n++) {
-			let r = ge[`${t}-${n}`];
+			let r = me[`${t}-${n}`];
 			if (r && r.precip > 0) {
-				let i = 16 + t * f + n * v + v / 2 - xe / 2, a = 16 + t * f, o = 16 + (t + 1) * f - xe, s = Math.max(a, Math.min(o, i)), c = r.precip * Ce, l = we(r.precip), u = `${ue(r.originalIndex)}: ${r.precip} mm ${e.precipitation}`;
-				Te.push(S`<rect x="${s}" y="${Se - c}" width="${xe}" height="${c}"
+				let i = 16 + t * f + n * y + y / 2 - et / 2, a = 16 + t * f, o = 16 + (t + 1) * f - et, s = Math.max(a, Math.min(o, i)), c = r.precip * nt, l = rt(r.precip), u = `${le(r.originalIndex)}: ${r.precip} mm ${e.precipitation}`;
+				T.push(w`<rect x="${s}" y="${tt - c}" width="${et}" height="${c}"
               fill="${l}" opacity="1" rx="1.5"><title>${u}</title></rect>`);
 			}
 		}
-		let Ee = [];
+		let at = [];
 		for (let t = 0; t < i; t++) for (let n = 0; n < 24; n++) {
-			let i = ge[`${t}-${n}`];
+			let i = me[`${t}-${n}`];
 			if (!i) continue;
-			let a = fe[i.originalIndex], o = [`${i.temp} °C`];
+			let a = de[i.originalIndex], o = [`${i.temp} °C`];
 			a.amount !== void 0 && o.push(`${a.amount} mm ${e.precipitation}`), a.probability !== void 0 && o.push(`${a.probability}% ${e.precipitation_probability}`);
-			let s = `${ue(i.originalIndex)}: ${o.join(", ")}`, c = 16 + t * f + n * v;
-			Ee.push(this._tooltip.target(c, de, v, Math.max(0, y - de), s, r[i.originalIndex].datetime));
+			let s = `${le(i.originalIndex)}: ${o.join(", ")}`, c = 16 + t * f + n * y;
+			at.push(this._tooltip.target(c, ue, y, Math.max(0, b - ue), s, r[i.originalIndex].datetime));
 		}
-		let De = [];
+		let ot = [];
 		if (r.length > 0) for (let e = 0; e <= i; e++) {
 			let t = 16 + e * f;
-			De.push(S`<line x1="${t}" y1="${de}" x2="${t}" y2="${y}" stroke="#ddd" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.4"/>`);
+			ot.push(w`<line x1="${t}" y1="${ue}" x2="${t}" y2="${b}" stroke="#ddd" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.4"/>`);
 		}
-		let Oe = [];
+		let st = [];
 		if (i > 0) for (let e = 0; e < i; e++) {
-			let n = 16 + e * f + f / 2, r = typeof t[e].temperature == "number" ? Math.round(t[e].temperature) : "", i = t[e].templow, a = We(r, typeof i == "number" ? Math.round(i) : "", this.config?.temperature_order);
-			Oe.push(S`
+			let n = 16 + e * f + f / 2, r = typeof t[e].temperature == "number" ? Math.round(t[e].temperature) : "", i = t[e].templow, a = an(r, typeof i == "number" ? Math.round(i) : "", this.config?.temperature_order);
+			st.push(w`
         <g>
           <!-- Weekday -->
-          <text x="${n}" y="${re}" text-anchor="middle" font-size="${ee}" class="weather-day">
+          <text x="${n}" y="${ne}" text-anchor="middle" font-size="${_}" class="weather-day">
             ${new Date(t[e].datetime).toLocaleDateString(void 0, { weekday: "short" })}
           </text>
           <!-- Icon -->
-          <foreignObject x="${n - g / 2}" y="${ie}" width="${g}" height="${g}">
+          <foreignObject x="${n - g / 2}" y="${re}" width="${g}" height="${g}">
               ${this.getWeatherIcon(t[e].condition || "", this.config.enable_animate_weather_icons ? "animated" : "mdiAsSVG", g + "px", !0)}
           </foreignObject>
           <!-- Min/Max temp -->
-          <text class="weather-temp" x="${n}" y="${ae}" text-anchor="middle" font-size="${te}">${a[0].value}°<tspan fill="#aaa"> | </tspan><tspan class="weather-temp">${a[1].value}°</tspan></text>
+          <text class="weather-temp" x="${n}" y="${ie}" text-anchor="middle" font-size="${ee}">${a[0].value}°<tspan fill="#aaa"> | </tspan><tspan class="weather-temp">${a[1].value}°</tspan></text>
         </g>
       `);
 		}
-		let ke = [], Ae = /* @__PURE__ */ new Set();
-		Ae.add(b), b < 0 && _e > 0 && Ae.add(0), Ae.add(_e);
-		for (let e = b; e <= _e; e += 5) if (e % 5 == 0) {
-			let t = de + (_e - e) / ve * (y - de);
-			if (t >= de && t <= y) {
+		let ct = [], lt = /* @__PURE__ */ new Set();
+		lt.add(x), x < 0 && S > 0 && lt.add(0), lt.add(S);
+		for (let e = x; e <= S; e += 5) if (e % 5 == 0) {
+			let t = ue + (S - e) / he * (b - ue);
+			if (t >= ue && t <= b) {
 				let n = e % 10 == 0;
-				ke.push(S`
+				ct.push(w`
             <line x1="${16}" y1="${t}" x2="${d}" y2="${t}"
               stroke="#ddd" stroke-width="${n ? 1 : .5}"
               stroke-dasharray="${n ? "none" : "2,2"}" opacity="0.6"/>
-            ${_ === "none" ? S`` : _ === "full" ? n ? S`<text x="${20}" y="${t}" font-size="${ne}" fill="#888" opacity="0.9" text-anchor="start" dominant-baseline="middle">${e}°</text>` : S`` : Ae.has(e) ? S`<text x="${20}" y="${t}" font-size="${ne}" fill="#888" opacity="0.9" text-anchor="start" dominant-baseline="middle">${e}°</text>` : S``}
+            ${v === "none" ? w`` : v === "full" ? n ? w`<text x="${20}" y="${t}" font-size="${te}" fill="#888" opacity="0.9" text-anchor="start" dominant-baseline="middle">${e}°</text>` : w`` : lt.has(e) ? w`<text x="${20}" y="${t}" font-size="${te}" fill="#888" opacity="0.9" text-anchor="start" dominant-baseline="middle">${e}°</text>` : w``}
           `);
 			}
 		}
-		let je = S``;
-		return x`
+		let ut = w``;
+		return C`
       <style>
         .chart {
         ${this.standalone === !1 ? "background: var(--card-background-color, #fff);margin-top: 15px;" : ""}
@@ -2762,16 +2754,16 @@ var st = class extends w {
           height: 100%;
         }
       </style>
-      ${this._tooltip.render(x`
+      ${this._tooltip.render(C`
           <svg width="100%" height="100%" viewBox="0 0 ${c} ${l}" style="display:block;">
             <!-- Background grid lines (behind everything) -->
-            ${ke} ${De}
+            ${ct} ${ot}
             <!-- Day groups (labels and icons) -->
-            ${Oe}
+            ${st}
             <!-- Precipitation bars -->
-            ${C} ${Te} ${Ee}
+            ${it} ${T} ${at}
             <!-- Right-side labels for mm and % -->
-            ${je}
+            ${ut}
           </svg>
 
           <!-- Temperature lines in completely separate SVG overlay (continuous line, always on top) -->
@@ -2781,72 +2773,71 @@ var st = class extends w {
             viewBox="0 0 ${c} ${l}"
             style="display:block; position: absolute; top: 0; left: 0; pointer-events: none;"
           >
-            ${ye}
+            ${ge}
           </svg>
         `, "chart")}
     `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], st.prototype, "forecast", void 0), k([E({ type: Array }), O("design:type", Array)], st.prototype, "hourlyForecast", void 0), k([E({ type: Object }), O("design:type", Object)], st.prototype, "config", void 0), k([E({ type: Function }), O("design:type", Function)], st.prototype, "getWeatherIcon", void 0), k([E({ type: Boolean }), O("design:type", Object)], st.prototype, "standalone", void 0), k([E({ type: String }), O("design:type", Object)], st.prototype, "language", void 0), st = k([T("daily-forecast-diagram")], st);
+j([O({ type: Array }), A("design:type", Array)], rr.prototype, "forecast", void 0), j([O({ type: Array }), A("design:type", Array)], rr.prototype, "hourlyForecast", void 0), j([O({ type: Object }), A("design:type", Object)], rr.prototype, "config", void 0), j([O({ type: Function }), A("design:type", Function)], rr.prototype, "getWeatherIcon", void 0), j([O({ type: Boolean }), A("design:type", Object)], rr.prototype, "standalone", void 0), j([O({ type: String }), A("design:type", Object)], rr.prototype, "language", void 0), rr = j([D("daily-forecast-diagram")], rr);
 // node_modules/lit-translate/config.js
-var ct = "langChanged";
-// node_modules/lit-translate/helpers.js
-function lt(e, t, n) {
-	return Object.entries(dt(t || {})).reduce((e, [t, n]) => e.replace(RegExp(`{{[  ]*${t}[  ]*}}`, "gm"), String(dt(n))), e);
-}
-function ut(e, t) {
-	let n = e.split("."), r = t.strings;
-	for (; r != null && n.length > 0;) r = r[n.shift()];
-	return r == null ? null : r.toString();
-}
-function dt(e) {
+var ir = "langChanged";
+function ar(e) {
 	return typeof e == "function" ? e() : e;
 }
-var ft = {
+var or = {
 	loader: () => Promise.resolve({}),
 	empty: (e) => `[${e}]`,
-	lookup: ut,
-	interpolate: lt,
+	lookup: function(e, t) {
+		let n = e.split("."), r = t.strings;
+		for (; r != null && n.length > 0;) r = r[n.shift()];
+		return r == null ? null : r.toString();
+	},
+	interpolate: 
+	// node_modules/lit-translate/helpers.js
+	function(e, t, n) {
+		return Object.entries(ar(t || {})).reduce((e, [t, n]) => e.replace(RegExp(`{{[  ]*${t}[  ]*}}`, "gm"), String(ar(n))), e);
+	},
 	translationCache: {}
 };
-function M(e) {
-	return ft = Object.assign(Object.assign({}, ft), e);
+function P(e) {
+	return or = Object.assign(Object.assign({}, or), e);
 }
-function pt(e) {
-	window.dispatchEvent(new CustomEvent(ct, { detail: e }));
+function sr(e, t, n = or) {
+	{
+		let r = {
+			previousStrings: n.strings,
+			previousLang: n.lang,
+			lang: n.lang = e,
+			strings: n.strings = t
+		};
+		window.dispatchEvent(new CustomEvent(ir, { detail: r }));
+	}
 }
-function mt(e, t, n = ft) {
-	pt({
-		previousStrings: n.strings,
-		previousLang: n.lang,
-		lang: n.lang = e,
-		strings: n.strings = t
-	});
-}
-function ht(e, t) {
+function cr(e, t) {
 	let n = (t) => e(t.detail);
-	return window.addEventListener(ct, n, t), () => window.removeEventListener(ct, n);
+	return window.addEventListener(ir, n, t), () => window.removeEventListener(ir, n);
 }
-async function N(e, t = ft) {
+async function F(e, t = or) {
 	let n = await t.loader(e, t);
-	t.translationCache = {}, mt(e, n, t);
+	t.translationCache = {}, sr(e, n, t);
 }
-function P(e, t, n = ft) {
+function I(e, t, n = or) {
 	let r = n.translationCache[e] || (n.translationCache[e] = n.lookup(e, n) || n.empty(e, n));
-	return t = t == null ? null : dt(t), t == null ? r : n.interpolate(r, t, n);
+	return (t = t == null ? null : ar(t)) == null ? r : n.interpolate(r, t, n);
 }
 // node_modules/lit-html/directive.js
-var gt = {
+var lr = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, _t = (e) => (...t) => ({
+}, ur = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), vt = class {
+}), dr = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -2860,43 +2851,44 @@ var gt = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, yt = window, bt = yt.trustedTypes, xt = bt ? bt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, St = "$lit$", Ct = `lit$${(Math.random() + "").slice(9)}$`, wt = "?" + Ct, Tt = `<${wt}>`, Et = document, Dt = () => Et.createComment(""), Ot = (e) => e === null || typeof e != "object" && typeof e != "function", kt = Array.isArray, At = (e) => kt(e) || typeof e?.[Symbol.iterator] == "function", jt = "[ 	\n\f\r]", Mt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Nt = /-->/g, Pt = />/g, Ft = RegExp(`>|${jt}(?:([^\\s"'>=/]+)(${jt}*=${jt}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), It = /'/g, Lt = /"/g, Rt = /^(?:script|style|textarea|title)$/i, zt = Symbol.for("lit-noChange"), F = Symbol.for("lit-nothing"), Bt = /* @__PURE__ */ new WeakMap(), Vt = Et.createTreeWalker(Et, 129, null, !1);
-function Ht(e, t) {
+}, fr = window, pr = fr.trustedTypes, mr = pr ? pr.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, hr = "$lit$", gr = `lit$${(Math.random() + "").slice(9)}$`, _r = "?" + gr, ei = `<${_r}>`, ti = document, ni = () => ti.createComment(""), ri = (e) => e === null || typeof e != "object" && typeof e != "function", ii = Array.isArray, ai = (e) => ii(e) || typeof e?.[Symbol.iterator] == "function", oi = "[ 	\n\f\r]", si = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ci = /-->/g, li = />/g, ui = RegExp(`>|${oi}(?:([^\\s"'>=/]+)(${oi}*=${oi}*(?:[^ 	
+\r"'\`<>=]|("|')|))|$)`, "g"), di = /'/g, fi = /"/g, pi = /^(?:script|style|textarea|title)$/i, mi = Symbol.for("lit-noChange"), L = Symbol.for("lit-nothing"), hi = /* @__PURE__ */ new WeakMap(), gi = ti.createTreeWalker(ti, 129, null, !1);
+function _i(e, t) {
 	if (!Array.isArray(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return xt === void 0 ? t : xt.createHTML(t);
+	return mr === void 0 ? t : mr.createHTML(t);
 }
-var Ut = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : "", o = Mt;
+var ea = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : "", o = si;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === Mt ? c[1] === "!--" ? o = Nt : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = Ft) : (Rt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = Ft) : o = Pt : o === Ft ? c[0] === ">" ? (o = i ?? Mt, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? Ft : c[3] === "\"" ? Lt : It) : o === Lt || o === It ? o = Ft : o === Nt || o === Pt ? o = Mt : (o = Ft, i = void 0);
-		let d = o === Ft && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === Mt ? n + Tt : l >= 0 ? (r.push(s), n.slice(0, l) + St + n.slice(l) + Ct + d) : n + Ct + (l === -2 ? (r.push(void 0), t) : d);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === si ? c[1] === "!--" ? o = ci : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = ui) : (pi.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = ui) : o = li : o === ui ? c[0] === ">" ? (o = i ?? si, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? ui : c[3] === "\"" ? fi : di) : o === fi || o === di ? o = ui : o === ci || o === li ? o = si : (o = ui, i = void 0);
+		let d = o === ui && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === si ? n + ei : l >= 0 ? (r.push(s), n.slice(0, l) + hr + n.slice(l) + gr + d) : n + gr + (l === -2 ? (r.push(void 0), t) : d);
 	}
-	return [Ht(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : "")), r];
-}, Wt = class e {
+	return [_i(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : "")), r];
+}, ta = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Ut(t, n);
-		if (this.el = e.createElement(l, r), Vt.currentNode = this.el.content, n === 2) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = ea(t, n);
+		if (this.el = e.createElement(l, r), gi.currentNode = this.el.content, n === 2) {
 			let e = this.el.content, t = e.firstChild;
 			t.remove(), e.append(...t.childNodes);
 		}
-		for (; (i = Vt.nextNode()) !== null && c.length < s;) {
+		for (; (i = gi.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
 				if (i.hasAttributes()) {
 					let e = [];
-					for (let t of i.getAttributeNames()) if (t.endsWith(St) || t.startsWith(Ct)) {
+					for (let t of i.getAttributeNames()) if (t.endsWith(hr) || t.startsWith(gr)) {
 						let n = u[o++];
 						if (e.push(t), n !== void 0) {
-							let e = i.getAttribute(n.toLowerCase() + St).split(Ct), t = /([.?@])?(.*)/.exec(n);
+							let e = i.getAttribute(n.toLowerCase() + hr).split(gr), t = /([.?@])?(.*)/.exec(n);
 							c.push({
 								type: 1,
 								index: a,
 								name: t[2],
 								strings: e,
-								ctor: t[1] === "." ? Yt : t[1] === "?" ? Zt : t[1] === "@" ? Qt : Jt
+								ctor: t[1] === "." ? oa : t[1] === "?" ? ca : t[1] === "@" ? la : aa
 							});
 						} else c.push({
 							type: 6,
@@ -2905,45 +2897,45 @@ var Ut = (e, t) => {
 					}
 					for (let t of e) i.removeAttribute(t);
 				}
-				if (Rt.test(i.tagName)) {
-					let e = i.textContent.split(Ct), t = e.length - 1;
+				if (pi.test(i.tagName)) {
+					let e = i.textContent.split(gr), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = bt ? bt.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], Dt()), Vt.nextNode(), c.push({
+						i.textContent = pr ? pr.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], ni()), gi.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], Dt());
+						i.append(e[t], ni());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === wt) c.push({
+				if (i.data === _r) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(Ct, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(gr, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += Ct.length - 1;
+					}), e += gr.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = Et.createElement("template");
+		let n = ti.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function Gt(e, t, n = e, r) {
+function na(e, t, n = e, r) {
 	var i, a;
-	if (t === zt) return t;
-	let o = r === void 0 ? n._$Cl : n._$Co?.[r], s = Ot(t) ? void 0 : t._$litDirective$;
-	return o?.constructor !== s && ((i = o?._$AO) == null || i.call(o, !1), s === void 0 ? o = void 0 : (o = new s(e), o._$AT(e, n, r)), r === void 0 ? n._$Cl = o : ((a = n)._$Co ?? (a._$Co = []))[r] = o), o !== void 0 && (t = Gt(e, o._$AS(e, t.values), o, r)), t;
+	if (t === mi) return t;
+	let o = r === void 0 ? n._$Cl : n._$Co?.[r], s = ri(t) ? void 0 : t._$litDirective$;
+	return o?.constructor !== s && ((i = o?._$AO) == null || i.call(o, !1), s === void 0 ? o = void 0 : (o = new s(e))._$AT(e, n, r), r === void 0 ? n._$Cl = o : ((a = n)._$Co ?? (a._$Co = []))[r] = o), o !== void 0 && (t = na(e, o._$AS(e, t.values), o, r)), t;
 }
-var Kt = class {
+var ra = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -2954,26 +2946,26 @@ var Kt = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? Et).importNode(t, !0);
-		Vt.currentNode = r;
-		let i = Vt.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? ti).importNode(t, !0);
+		gi.currentNode = r;
+		let i = gi.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new qt(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new $t(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new ia(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ua(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = Vt.nextNode(), a++);
+			a !== s?.index && (i = gi.nextNode(), a++);
 		}
-		return Vt.currentNode = Et, r;
+		return gi.currentNode = ti, r;
 	}
 	v(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, qt = class e {
+}, ia = class e {
 	constructor(e, t, n, r) {
 		var i;
-		this.type = 2, this._$AH = F, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cp = (i = r?.isConnected) == null || i;
+		this.type = 2, this._$AH = L, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cp = (i = r?.isConnected) == null || i;
 	}
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cp;
@@ -2989,7 +2981,7 @@ var Kt = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = Gt(this, e, t), Ot(e) ? e === F || e == null || e === "" ? (this._$AH !== F && this._$AR(), this._$AH = F) : e !== this._$AH && e !== zt && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? At(e) ? this.T(e) : this._(e) : this.$(e) : this.g(e);
+		e = na(this, e, t), ri(e) ? e === L || e == null || e === "" ? (this._$AH !== L && this._$AR(), this._$AH = L) : e !== this._$AH && e !== mi && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ai(e) ? this.T(e) : this._(e) : this.$(e) : this.g(e);
 	}
 	k(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -2998,24 +2990,24 @@ var Kt = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.k(e));
 	}
 	_(e) {
-		this._$AH !== F && Ot(this._$AH) ? this._$AA.nextSibling.data = e : this.$(Et.createTextNode(e)), this._$AH = e;
+		this._$AH !== L && ri(this._$AH) ? this._$AA.nextSibling.data = e : this.$(ti.createTextNode(e)), this._$AH = e;
 	}
 	g(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Wt.createElement(Ht(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ta.createElement(_i(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.v(t);
 		else {
-			let e = new Kt(r, this), n = e.u(this.options);
+			let e = new ra(r, this), n = e.u(this.options);
 			e.v(t), this.$(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Bt.get(e.strings);
-		return t === void 0 && Bt.set(e.strings, t = new Wt(e)), t;
+		let t = hi.get(e.strings);
+		return t === void 0 && hi.set(e.strings, t = new ta(e)), t;
 	}
 	T(t) {
-		kt(this._$AH) || (this._$AH = [], this._$AR());
+		ii(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.k(Dt()), this.k(Dt()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.k(ni()), this.k(ni()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -3029,9 +3021,9 @@ var Kt = class {
 		var t;
 		this._$AM === void 0 && (this._$Cp = e, (t = this._$AP) == null || t.call(this, e));
 	}
-}, Jt = class {
+}, aa = class {
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = F, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = F;
+		this.type = 1, this._$AH = L, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = L;
 	}
 	get tagName() {
 		return this.element.tagName;
@@ -3041,43 +3033,43 @@ var Kt = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = Gt(this, e, t, 0), a = !Ot(e) || e !== this._$AH && e !== zt, a && (this._$AH = e);
+		if (i === void 0) e = na(this, e, t, 0), (a = !ri(e) || e !== this._$AH && e !== mi) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = Gt(this, r[n + o], t, o), s === zt && (s = this._$AH[o]), a ||= !Ot(s) || s !== this._$AH[o], s === F ? e = F : e !== F && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = na(this, r[n + o], t, o)) === mi && (s = this._$AH[o]), a ||= !ri(s) || s !== this._$AH[o], s === L ? e = L : e !== L && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === F ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === L ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Yt = class extends Jt {
+}, oa = class extends aa {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === F ? void 0 : e;
+		this.element[this.name] = e === L ? void 0 : e;
 	}
-}, Xt = bt ? bt.emptyScript : "", Zt = class extends Jt {
+}, sa = pr ? pr.emptyScript : "", ca = class extends aa {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		e && e !== F ? this.element.setAttribute(this.name, Xt) : this.element.removeAttribute(this.name);
+		e && e !== L ? this.element.setAttribute(this.name, sa) : this.element.removeAttribute(this.name);
 	}
-}, Qt = class extends Jt {
+}, la = class extends aa {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = Gt(this, e, t, 0) ?? F) === zt) return;
-		let n = this._$AH, r = e === F && n !== F || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== F && (n === F || r);
+		if ((e = na(this, e, t, 0) ?? L) === mi) return;
+		let n = this._$AH, r = e === L && n !== L || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== L && (n === L || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, $t = class {
+}, ua = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -3085,74 +3077,74 @@ var Kt = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		Gt(this, e);
+		na(this, e);
 	}
-}, en = {
-	O: St,
-	P: Ct,
-	A: wt,
+}, da = {
+	O: hr,
+	P: gr,
+	A: _r,
 	C: 1,
-	M: Ut,
-	L: Kt,
-	R: At,
-	D: Gt,
-	I: qt,
-	V: Jt,
-	H: Zt,
-	N: Qt,
-	U: Yt,
-	F: $t
-}, tn = yt.litHtmlPolyfillSupport;
-tn?.(Wt, qt), (yt.litHtmlVersions ??= []).push("2.8.0");
+	M: ea,
+	L: ra,
+	R: ai,
+	D: na,
+	I: ia,
+	V: aa,
+	H: ca,
+	N: la,
+	U: oa,
+	F: ua
+};
+(0, fr.litHtmlPolyfillSupport)?.(ta, ia), (fr.litHtmlVersions ??= []).push("2.8.0");
 // node_modules/lit-html/directive-helpers.js
-var { I: nn } = en, rn = (e) => e.strings === void 0, an = (e, t) => {
+var { I: fa } = da, pa = (e) => e.strings === void 0, ma = (e, t) => {
 	var n, r;
 	let i = e._$AN;
 	if (i === void 0) return !1;
-	for (let e of i) (r = (n = e)._$AO) == null || r.call(n, t, !1), an(e, t);
+	for (let e of i) (r = (n = e)._$AO) == null || r.call(n, t, !1), ma(e, t);
 	return !0;
-}, on = (e) => {
+}, ha = (e) => {
 	let t, n;
 	do {
 		if ((t = e._$AM) === void 0) break;
-		n = t._$AN, n.delete(e), e = t;
+		(n = t._$AN).delete(e), e = t;
 	} while (n?.size === 0);
-}, sn = (e) => {
+}, ga = (e) => {
 	for (let t; t = e._$AM; e = t) {
 		let n = t._$AN;
 		if (n === void 0) t._$AN = n = /* @__PURE__ */ new Set();
 		else if (n.has(e)) break;
-		n.add(e), un(t);
+		n.add(e), to(t);
 	}
 };
-function cn(e) {
-	this._$AN === void 0 ? this._$AM = e : (on(this), this._$AM = e, sn(this));
+function _a(e) {
+	this._$AN === void 0 ? this._$AM = e : (ha(this), this._$AM = e, ga(this));
 }
-function ln(e, t = !1, n = 0) {
+function eo(e, t = !1, n = 0) {
 	let r = this._$AH, i = this._$AN;
 	if (i !== void 0 && i.size !== 0) {
 		if (t) {
-			if (Array.isArray(r)) for (let e = n; e < r.length; e++) an(r[e], !1), on(r[e]);
-			else r != null && (an(r, !1), on(r));
-		} else an(this, e);
+			if (Array.isArray(r)) for (let e = n; e < r.length; e++) ma(r[e], !1), ha(r[e]);
+			else r != null && (ma(r, !1), ha(r));
+		} else ma(this, e);
 	}
 }
-var un = (e) => {
+var to = (e) => {
 	var t, n;
-	e.type == gt.CHILD && ((t = e)._$AP ?? (t._$AP = ln), (n = e)._$AQ ?? (n._$AQ = cn));
-}, dn = class extends vt {
+	e.type == lr.CHILD && ((t = e)._$AP ?? (t._$AP = eo), (n = e)._$AQ ?? (n._$AQ = _a));
+}, no = class extends dr {
 	constructor() {
 		super(...arguments), this._$AN = void 0;
 	}
 	_$AT(e, t, n) {
-		super._$AT(e, t, n), sn(this), this.isConnected = e._$AU;
+		super._$AT(e, t, n), ga(this), this.isConnected = e._$AU;
 	}
 	_$AO(e, t = !0) {
 		var n, r;
-		e !== this.isConnected && (this.isConnected = e, e ? (n = this.reconnected) == null || n.call(this) : (r = this.disconnected) == null || r.call(this)), t && (an(this, e), on(this));
+		e !== this.isConnected && (this.isConnected = e, e ? (n = this.reconnected) == null || n.call(this) : (r = this.disconnected) == null || r.call(this)), t && (ma(this, e), ha(this));
 	}
 	setValue(e) {
-		if (rn(this._$Ct)) this._$Ct._$AI(e, this);
+		if (pa(this._$Ct)) this._$Ct._$AI(e, this);
 		else {
 			let t = [...this._$Ct._$AH];
 			t[this._$Ci] = e, this._$Ct._$AI(t, this, 0);
@@ -3160,7 +3152,7 @@ var un = (e) => {
 	}
 	disconnected() {}
 	reconnected() {}
-}, fn = class extends dn {
+}, ro = class extends no {
 	constructor() {
 		super(...arguments), this.langChangedSubscription = null, this.getValue = (() => "");
 	}
@@ -3171,7 +3163,7 @@ var un = (e) => {
 		this.setValue(this.getValue(e));
 	}
 	subscribe() {
-		this.langChangedSubscription ??= ht(this.langChanged.bind(this));
+		this.langChangedSubscription ??= cr(this.langChanged.bind(this));
 	}
 	unsubscribe() {
 		this.langChangedSubscription != null && this.langChangedSubscription();
@@ -3182,17 +3174,17 @@ var un = (e) => {
 	reconnected() {
 		this.subscribe();
 	}
-}, I = _t(class extends fn {
+}, R = ur(class extends ro {
 	render(e, t, n) {
-		return this.renderValue(() => P(e, t, n));
+		return this.renderValue(() => I(e, t, n));
 	}
-}), pn = class extends vt {
+}), io = class extends dr {
 	constructor(e) {
-		if (super(e), this.et = F, e.type !== gt.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
+		if (super(e), this.et = L, e.type !== lr.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
 	}
 	render(e) {
-		if (e === F || e == null) return this.ft = void 0, this.et = e;
-		if (e === zt) return e;
+		if (e === L || e == null) return this.ft = void 0, this.et = e;
+		if (e === mi) return e;
 		if (typeof e != "string") throw Error(this.constructor.directiveName + "() called with a non-string value");
 		if (e === this.et) return this.ft;
 		this.et = e;
@@ -3204,28 +3196,33 @@ var un = (e) => {
 		};
 	}
 };
-pn.directiveName = "unsafeHTML", pn.resultType = 1;
-var mn;
-(function(e) {
+io.directiveName = "unsafeHTML", io.resultType = 1;
+var ao;
+{
+	let e = ao ||= {};
 	e.language = "language", e.system = "system", e.comma_decimal = "comma_decimal", e.decimal_comma = "decimal_comma", e.space_comma = "space_comma", e.none = "none";
-})(mn ||= {});
-var hn;
-(function(e) {
+}
+var oo;
+{
+	let e = oo ||= {};
 	e.language = "language", e.system = "system", e.am_pm = "12", e.twenty_four = "24";
-})(hn ||= {});
-var gn;
-(function(e) {
+}
+var so;
+{
+	let e = so ||= {};
 	e.local = "local", e.server = "server";
-})(gn ||= {});
-var _n;
-(function(e) {
+}
+var co;
+{
+	let e = co ||= {};
 	e.language = "language", e.system = "system", e.DMY = "DMY", e.MDY = "MDY", e.YMD = "YMD";
-})(_n ||= {});
-var vn;
-(function(e) {
+}
+var lo;
+{
+	let e = lo ||= {};
 	e.language = "language", e.monday = "monday", e.tuesday = "tuesday", e.wednesday = "wednesday", e.thursday = "thursday", e.friday = "friday", e.saturday = "saturday", e.sunday = "sunday";
-})(vn ||= {});
-var L = (e, t, n, r) => {
+}
+var z = (e, t, n, r) => {
 	r ||= {}, n ??= {};
 	let i = new Event(t, {
 		bubbles: r.bubbles === void 0 || r.bubbles,
@@ -3233,7 +3230,7 @@ var L = (e, t, n, r) => {
 		composed: r.composed === void 0 || r.composed
 	});
 	return i.detail = n, e.dispatchEvent(i), i;
-}, yn = o`
+}, uo = o`
   .card-config {
     padding: 16px;
   }
@@ -3364,19 +3361,19 @@ var L = (e, t, n, r) => {
       padding: 12px;
     }
   }
-`, bn = [
+`, fo = [
 	"temperature",
 	"precipitation",
 	"sunshine",
 	"wind",
 	"forecast"
 ];
-function xn(e) {
-	let t = Array.isArray(e) ? [...e] : [...bn];
+function po(e) {
+	let t = Array.isArray(e) ? [...e] : [...fo];
 	return t.includes("uv") || t.unshift("uv"), t;
 }
-function Sn(e) {
-	let t = Array.isArray(e.chartOrder) ? [...e.chartOrder] : [...bn];
+function mo(e) {
+	let t = Array.isArray(e.chartOrder) ? [...e.chartOrder] : [...fo];
 	e.showUV === !0 && !t.includes("uv") && t.unshift("uv"), e.showForecast !== !1 && !t.includes("forecast") && t.push("forecast");
 	let n = /* @__PURE__ */ new Set();
 	e.showTemperature !== !1 && n.add("temperature"), e.showPrecipitation !== !1 && n.add("precipitation"), e.showSunshine !== !1 && n.add("sunshine"), e.showWind !== !1 && n.add("wind");
@@ -3390,7 +3387,7 @@ function Sn(e) {
 	});
 }
 // src/const.ts
-var R = "swissweather", Cn = `${R}-card`, wn = `${Cn}-editor`, z = [
+var B = "swissweather", ho = `${B}-card`, go = `${ho}-editor`, V = [
 	{
 		name: "entity",
 		required: !0,
@@ -3559,36 +3556,36 @@ var R = "swissweather", Cn = `${R}-card`, wn = `${Cn}-editor`, z = [
 	}
 ];
 // src/cards/full-card/swissweather-card-editor.ts
-M({ loader: (e) => j(e) });
-var Tn = class extends w {
+P({ loader: (e) => N(e) });
+var _o = class extends E {
 	constructor() {
 		super(), this._computeLabel = (e) => ({
-			entity: P("config.entity"),
-			show_location: P("config.show_location"),
-			sun_entity: P("config.sun_entity"),
-			location: P("config.location"),
-			wind_entity: P("config.wind_entity"),
-			wind_direction_entity: P("config.wind_direction_entity"),
-			sunshine_entity: P("config.sunshine_entity"),
-			uv_entity: P("uv.config.entity"),
-			uv_max_entity: P("uv.config.max_entity"),
-			uv_reading_type: P("uv.config.reading_type"),
-			show_uv: P("uv.config.show_uv"),
-			warning_entity: P("warning.config.warning_entity"),
-			primary_warning_entity: P("warning.config.primary_warning_entity"),
-			secondary_warning_entity: P("warning.config.secondary_warning_entity"),
-			tertiary_warning_entity: P("warning.config.tertiary_warning_entity"),
-			show_forecast: P("config.show_forecast"),
-			temperature_order: P("config.temperature_order"),
-			forecast_hours: P("config.forecast_hours"),
-			show_temperature: P("config.show_temperature"),
-			show_precipitation: P("config.show_precipitation"),
-			show_sunshine: P("config.show_sunshine"),
-			show_warnings: P("warning.config.show_warnings"),
-			show_wind: P("config.show_wind"),
-			enable_animate_weather_icons: P("config.enable_animate_weather_icons"),
-			compact_mode: P("config.compact_mode")
-		})[e.name] || e.name, this._computeHelper = (e) => e.description ? P(e.description) : "";
+			entity: I("config.entity"),
+			show_location: I("config.show_location"),
+			sun_entity: I("config.sun_entity"),
+			location: I("config.location"),
+			wind_entity: I("config.wind_entity"),
+			wind_direction_entity: I("config.wind_direction_entity"),
+			sunshine_entity: I("config.sunshine_entity"),
+			uv_entity: I("uv.config.entity"),
+			uv_max_entity: I("uv.config.max_entity"),
+			uv_reading_type: I("uv.config.reading_type"),
+			show_uv: I("uv.config.show_uv"),
+			warning_entity: I("warning.config.warning_entity"),
+			primary_warning_entity: I("warning.config.primary_warning_entity"),
+			secondary_warning_entity: I("warning.config.secondary_warning_entity"),
+			tertiary_warning_entity: I("warning.config.tertiary_warning_entity"),
+			show_forecast: I("config.show_forecast"),
+			temperature_order: I("config.temperature_order"),
+			forecast_hours: I("config.forecast_hours"),
+			show_temperature: I("config.show_temperature"),
+			show_precipitation: I("config.show_precipitation"),
+			show_sunshine: I("config.show_sunshine"),
+			show_warnings: I("warning.config.show_warnings"),
+			show_wind: I("config.show_wind"),
+			enable_animate_weather_icons: I("config.enable_animate_weather_icons"),
+			compact_mode: I("config.compact_mode")
+		})[e.name] || e.name, this._computeHelper = (e) => e.description ? I(e.description) : "";
 	}
 	setConfig(e) {
 		let t = { ...e };
@@ -3608,37 +3605,37 @@ var Tn = class extends w {
 		this._config = t, this.requestUpdate();
 	}
 	static {
-		this.styles = yn;
+		this.styles = uo;
 	}
 	render() {
 		let e = [
 			{
 				key: "uv",
-				label: P("uv.title")
+				label: I("uv.title")
 			},
 			{
 				key: "temperature",
-				label: P("config.chart_temperature") || "Temperature"
+				label: I("config.chart_temperature") || "Temperature"
 			},
 			{
 				key: "precipitation",
-				label: P("config.chart_precipitation") || "Precipitation"
+				label: I("config.chart_precipitation") || "Precipitation"
 			},
 			{
 				key: "sunshine",
-				label: P("config.chart_sunshine") || "Sunshine"
+				label: I("config.chart_sunshine") || "Sunshine"
 			},
 			{
 				key: "wind",
-				label: P("config.chart_wind") || "Wind"
+				label: I("config.chart_wind") || "Wind"
 			},
 			{
 				key: "forecast",
-				label: P("config.chart_forecast") || "Forecast"
+				label: I("config.chart_forecast") || "Forecast"
 			}
-		], t = xn(this._config?.chart_order);
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		], t = po(this._config?.chart_order);
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let n = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			show_location: this._config?.show_location ?? !0,
@@ -3665,7 +3662,7 @@ var Tn = class extends w {
 			show_wind: this._config?.show_wind ?? !0,
 			enable_animate_weather_icons: this._config?.enable_animate_weather_icons ?? !0,
 			compact_mode: this._config?.compact_mode ?? !1
-		}, r = z.find((e) => e.name === "temperature_order"), i = r ? {
+		}, r = V.find((e) => e.name === "temperature_order"), i = r ? {
 			...r,
 			selector: {
 				...r.selector,
@@ -3673,12 +3670,12 @@ var Tn = class extends w {
 					...r.selector.select,
 					options: r.selector.select?.options.map((e) => ({
 						...e,
-						label: P(e.label)
+						label: I(e.label)
 					})) ?? []
 				}
 			}
 		} : void 0;
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div>
@@ -3688,14 +3685,14 @@ var Tn = class extends w {
 
         <!-- General -->
         <div class="group">
-          <div class="group-title">${P("config.group_general") || "General"}</div>
+          <div class="group-title">${I("config.group_general") || "General"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${n}
             .schema=${[
-			z.find((e) => e.name === "entity"),
-			z.find((e) => e.name === "location"),
-			z.find((e) => e.name === "show_location")
+			V.find((e) => e.name === "entity"),
+			V.find((e) => e.name === "location"),
+			V.find((e) => e.name === "show_location")
 		].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
@@ -3705,22 +3702,22 @@ var Tn = class extends w {
 
         <!-- Sensors -->
         <div class="group">
-          <div class="group-title">${P("config.group_sensors") || "Sensors"}</div>
+          <div class="group-title">${I("config.group_sensors") || "Sensors"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${n}
             .schema=${[
-			z.find((e) => e.name === "primary_warning_entity"),
-			z.find((e) => e.name === "secondary_warning_entity"),
-			z.find((e) => e.name === "tertiary_warning_entity"),
-			z.find((e) => e.name === "warning_entity"),
-			z.find((e) => e.name === "precipitation_entity"),
-			z.find((e) => e.name === "sun_entity"),
-			z.find((e) => e.name === "sunshine_entity"),
-			z.find((e) => e.name === "uv_entity"),
-			z.find((e) => e.name === "uv_max_entity"),
-			z.find((e) => e.name === "wind_entity"),
-			z.find((e) => e.name === "wind_direction_entity")
+			V.find((e) => e.name === "primary_warning_entity"),
+			V.find((e) => e.name === "secondary_warning_entity"),
+			V.find((e) => e.name === "tertiary_warning_entity"),
+			V.find((e) => e.name === "warning_entity"),
+			V.find((e) => e.name === "precipitation_entity"),
+			V.find((e) => e.name === "sun_entity"),
+			V.find((e) => e.name === "sunshine_entity"),
+			V.find((e) => e.name === "uv_entity"),
+			V.find((e) => e.name === "uv_max_entity"),
+			V.find((e) => e.name === "wind_entity"),
+			V.find((e) => e.name === "wind_direction_entity")
 		].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
@@ -3730,32 +3727,32 @@ var Tn = class extends w {
 
         <!-- Display options -->
         <div class="group">
-          <div class="group-title">${P("config.group_display") || "Display Options"}</div>
+          <div class="group-title">${I("config.group_display") || "Display Options"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${n}
             .schema=${[
-			z.find((e) => e.name === "forecast_hours"),
-			z.find((e) => e.name === "show_forecast"),
+			V.find((e) => e.name === "forecast_hours"),
+			V.find((e) => e.name === "show_forecast"),
 			i,
-			z.find((e) => e.name === "show_precipitation"),
-			z.find((e) => e.name === "show_temperature"),
-			z.find((e) => e.name === "show_sunshine"),
-			z.find((e) => e.name === "show_wind"),
-			z.find((e) => e.name === "show_uv"),
+			V.find((e) => e.name === "show_precipitation"),
+			V.find((e) => e.name === "show_temperature"),
+			V.find((e) => e.name === "show_sunshine"),
+			V.find((e) => e.name === "show_wind"),
+			V.find((e) => e.name === "show_uv"),
 			{
-				...z.find((e) => e.name === "uv_reading_type"),
+				...V.find((e) => e.name === "uv_reading_type"),
 				selector: { select: { options: [{
 					value: "current",
-					label: P("uv.current")
+					label: I("uv.current")
 				}, {
 					value: "daily_max",
-					label: P("uv.daily_max")
+					label: I("uv.daily_max")
 				}] } }
 			},
-			z.find((e) => e.name === "enable_animate_weather_icons"),
-			z.find((e) => e.name === "show_warnings"),
-			z.find((e) => e.name === "compact_mode")
+			V.find((e) => e.name === "enable_animate_weather_icons"),
+			V.find((e) => e.name === "show_warnings"),
+			V.find((e) => e.name === "compact_mode")
 		].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
@@ -3764,15 +3761,15 @@ var Tn = class extends w {
         </div>
         <!-- Chart order -->
         <div class="group">
-          <div class="group-title">${P("config.group_chart_order") || "Chart Order"}</div>
+          <div class="group-title">${I("config.group_chart_order") || "Chart Order"}</div>
           <ul style="list-style:none;padding:0;margin:0;">
-            ${t.map((n, r) => x` <li style="display:flex;align-items:center;margin-bottom:6px;">
+            ${t.map((n, r) => C` <li style="display:flex;align-items:center;margin-bottom:6px;">
                 <span style="flex:1;">${e.find((e) => e.key === n)?.label || n}</span>
                 <button
                   style="margin-left:8px;"
                   @click=${() => this._moveChart(r, -1)}
                   ?disabled=${r === 0}
-                  title="${P("config.move_up") || "Up"}"
+                  title="${I("config.move_up") || "Up"}"
                 >
                   ⬆️
                 </button>
@@ -3780,7 +3777,7 @@ var Tn = class extends w {
                   style="margin-left:2px;"
                   @click=${() => this._moveChart(r, 1)}
                   ?disabled=${r === t.length - 1}
-                  title="${P("config.move_down") || "Down"}"
+                  title="${I("config.move_down") || "Down"}"
                 >
                   ⬇️
                 </button>
@@ -3788,7 +3785,7 @@ var Tn = class extends w {
           </ul>
         </div>
         <!-- Configuration Preview -->
-        ${this._config?.entity ? x`
+        ${this._config?.entity ? C`
                 <div class="preview">
                   <div class="preview-title">📋 YAML-Config</div>
                   <div class="preview-config">${this._renderConfigPreview()}</div>
@@ -3799,13 +3796,13 @@ var Tn = class extends w {
 	}
 	_moveChart(e, t) {
 		if (!this._config) return;
-		let n = xn(this._config.chart_order), r = e + t;
+		let n = po(this._config.chart_order), r = e + t;
 		if (r < 0 || r >= n.length) return;
 		let i = n[e];
 		n[e] = n[r], n[r] = i, this._config = {
 			...this._config,
 			chart_order: n
-		}, L(this, "config-changed", { config: this._config }), this.requestUpdate();
+		}, z(this, "config-changed", { config: this._config }), this.requestUpdate();
 	}
 	_renderConfigPreview() {
 		let e = { ...this._config };
@@ -3815,7 +3812,7 @@ var Tn = class extends w {
 	}
 	_valueChanged(e) {
 		if (this._config ||= {
-			type: Cn,
+			type: ho,
 			entity: "",
 			location: "Schweiz",
 			show_forecast: !0,
@@ -3850,13 +3847,13 @@ var Tn = class extends w {
 			}
 			Object.keys(r).forEach((e) => {
 				(r[e] === "" || r[e] === void 0) && delete r[e];
-			}), this._config = r, L(this, "config-changed", { config: this._config });
+			}), this._config = r, z(this, "config-changed", { config: this._config });
 		}
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], Tn.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Tn.prototype, "lovelace", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Tn.prototype, "_config", void 0), Tn = k([T(wn), O("design:paramtypes", [])], Tn);
+j([O({ attribute: !1 }), A("design:type", Object)], _o.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], _o.prototype, "lovelace", void 0), j([O({ attribute: !1 }), A("design:type", Object)], _o.prototype, "_config", void 0), _o = j([D(go), A("design:paramtypes", [])], _o);
 // src/utils/warnings/styles.ts
-var En = o`
+var es = o`
   .warning-section.danger,
   .warning-section.severe {
     --primary-text-color: #1f2937;
@@ -3872,7 +3869,7 @@ var En = o`
     background: linear-gradient(90deg, #ffeaa7 0%, #fdcb6e 100%);
     border-color: var(--severe-border-color, #e17055);
   }
-`, Dn = o`
+`, ts = o`
   :host {
     display: block;
     background: var(--ha-card-background, var(--card-background-color, #fff));
@@ -3922,7 +3919,7 @@ var En = o`
     margin-bottom: 20px;
   }
 
-  ${En}
+  ${es}
 
   .warning-icon {
     font-size: 24px;
@@ -4090,7 +4087,7 @@ var En = o`
   }
 `;
 // src/charts/index.ts
-function On(e, t) {
+function ns(e, t) {
 	let n = new Date(e), r = typeof t == "string" ? t.replace(/_/g, "-") : "en";
 	try {
 		return n.toLocaleDateString(r, { weekday: "short" });
@@ -4099,69 +4096,69 @@ function On(e, t) {
 	}
 }
 // src/icons/clear-night.svg
-var kn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='21.92'%20x2='38.52'%20y1='18.75'%20y2='47.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='5%2032%2032;%20-15%2032%2032;%205%2032%2032'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%2372b9d5'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='.5'%20d='M46.66%2036.2a16.66%2016.66%200%2001-16.78-16.55%2016.29%2016.29%200%2001.55-4.15A16.56%2016.56%200%201048.5%2036.1c-.61.06-1.22.1-1.84.1z'%3e%3canimateTransform%20attributeName='transform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='-5%2032%2032;%2015%2032%2032;%20-5%2032%2032'/%3e%3c/path%3e%3c/svg%3e", An = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'%3e%3canimateTransform%20attributeName='transform'%20dur='7s'%20repeatCount='indefinite'%20type='translate'%20values='-3%200;%203%200;%20-3%200'/%3e%3c/path%3e%3c/svg%3e", jn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='16.5'%20x2='21.5'%20y1='19.67'%20y2='28.33'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='19'%20cy='24'%20r='5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M19%2015.67V12.5m0%2023v-3.17m5.89-14.22l2.24-2.24M10.87%2032.13l2.24-2.24m0-11.78l-2.24-2.24m16.26%2016.26l-2.24-2.24M7.5%2024h3.17m19.83%200h-3.17'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2019%2024;%20360%2019%2024'/%3e%3c/path%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3c/svg%3e", Mn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='13.58'%20x2='24.15'%20y1='15.57'%20y2='33.87'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='10%2019.22%2024.293;%20-10%2019.22%2024.293;%2010%2019.22%2024.293'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%2372b9d5'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='.5'%20d='M29.33%2026.68a10.61%2010.61%200%2001-10.68-10.54A10.5%2010.5%200%200119%2013.5a10.54%2010.54%200%201011.5%2013.11%2011.48%2011.48%200%2001-1.17.07z'%3e%3canimateTransform%20attributeName='transform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='-10%2019.22%2024.293;%2010%2019.22%2024.293;%20-10%2019.22%2024.293'/%3e%3c/path%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3c/svg%3e", Nn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='27.5'%20x2='36.5'%20y1='50.21'%20y2='65.79'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20y1='44.21'%20y2='59.79'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M17%2058h30'%3e%3canimateTransform%20attributeName='transform'%20begin='0s'%20dur='5s'%20repeatCount='indefinite'%20type='translate'%20values='-4%200;%204%200;%20-4%200'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M17%2052h30'%3e%3canimateTransform%20attributeName='transform'%20begin='-4s'%20dur='5s'%20repeatCount='indefinite'%20type='translate'%20values='-4%200;%204%200;%20-4%200'/%3e%3c/path%3e%3c/svg%3e", Pn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='23.25'%20x2='24.75'%20y1='43.7'%20y2='46.3'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='30.25'%20x2='31.75'%20y1='43.7'%20y2='46.3'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='37.25'%20x2='38.75'%20y1='43.7'%20y2='46.3'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='url(%23a)'%20d='M24%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23c)'%20d='M31%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23d)'%20d='M38%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3c/svg%3e", Fn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='22.53'%20x2='25.47'%20y1='42.95'%20y2='48.05'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.53'%20x2='32.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='36.53'%20x2='39.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='26.74'%20x2='35.76'%20y1='37.88'%20y2='53.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='.45'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23e)'%20stroke='%23f6a823'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M30%2036l-4%2012h4l-2%2010%2010-14h-6l4-8h-6z'%3e%3canimate%20attributeName='opacity'%20dur='2s'%20repeatCount='indefinite'%20values='1;%201;%201;%201;%201;%201;%200.1;%201;%200.1;%201;%201;%200.1;%201;%200.1;%201'/%3e%3c/path%3e%3c/svg%3e", In = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='26.74'%20x2='35.76'%20y1='37.88'%20y2='53.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='.45'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='url(%23b)'%20stroke='%23f6a823'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M30%2036l-4%2012h4l-2%2010%2010-14h-6l4-8h-6z'%3e%3canimate%20attributeName='opacity'%20dur='2s'%20repeatCount='indefinite'%20values='1;%201;%201;%201;%201;%201;%200.1;%201;%200.1;%201;%201;%200.1;%201;%200.1;%201'/%3e%3c/path%3e%3c/svg%3e", Ln = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='22.53'%20x2='25.47'%20y1='42.95'%20y2='48.05'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.53'%20x2='32.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='36.53'%20x2='39.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3c/svg%3e", Rn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='30.12'%20x2='31.88'%20y1='43.48'%20y2='46.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.67'%20x2='32.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='23.12'%20x2='24.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='22.67'%20x2='25.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='f'%20x1='37.12'%20x2='38.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='g'%20x1='36.67'%20x2='39.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cg%3e%3ccircle%20cx='31'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23a)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M33.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M31%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='-1%20-6;%201%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2031%2045;%20360%2031%2045'/%3e%3canimate%20attributeName='opacity'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='24'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23d)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23e)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M26.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M24%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2024%2045;%20360%2024%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='38'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23f)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23g)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M40.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M38%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2038%2045;%20360%2038%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3c/svg%3e", zn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='c'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='23.12'%20x2='24.88'%20y1='43.48'%20y2='46.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='d'%20x1='22.67'%20x2='25.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='37.12'%20x2='38.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='f'%20x1='36.67'%20x2='39.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='b'%20x1='23.31'%20x2='24.69'%20y1='44.3'%20y2='46.7'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='g'%20x1='30.31'%20x2='31.69'%20y1='44.3'%20y2='46.7'%20xlink:href='%23b'/%3e%3clinearGradient%20id='h'%20x1='37.31'%20x2='38.69'%20y1='44.3'%20y2='46.7'%20xlink:href='%23b'/%3e%3c/defs%3e%3cpath%20fill='url(%23c)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cg%3e%3ccircle%20cx='24'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23a)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M26.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M24%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2024%2045;%20360%2024%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='38'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23e)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23f)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M40.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M38%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2038%2045;%20360%2038%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cpath%20fill='none'%20stroke='url(%23b)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23g)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.5s'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.5s'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23h)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20begin='-1s'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3c/svg%3e", Bn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='21.97'%20x2='42.03'%20y1='14.63'%20y2='49.37'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='1s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M43%2032a11%2011%200%2011-11-11%2011%2011%200%200111%2011zM25%2014.61l-.48%201a33.68%2033.68%200%2000-3.42%2017.82h0M39%2049.39l.48-1a33.68%2033.68%200%20003.42-17.82h0'%3e%3canimateTransform%20attributeName='transform'%20dur='1s'%20repeatCount='indefinite'%20type='rotate'%20values='360%2032%2032;%200%2032%2032'/%3e%3c/path%3e%3c/svg%3e", Vn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='27.56'%20x2='38.27'%20y1='17.64'%20y2='36.19'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='19.96'%20x2='31.37'%20y1='29.03'%20y2='48.8'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-dasharray='35%2022'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M43.64%2020a5%205%200%20113.61%208.46h-35.5'%3e%3canimate%20attributeName='stroke-dashoffset'%20dur='2s'%20repeatCount='indefinite'%20values='-57;%2057'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23b)'%20stroke-dasharray='24%2015'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M29.14%2044a5%205%200%20103.61-8.46h-21'%3e%3canimate%20attributeName='stroke-dashoffset'%20begin='-1.5s'%20dur='2s'%20repeatCount='indefinite'%20values='-39;%2039'/%3e%3c/path%3e%3c/svg%3e", Hn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e", Un = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20512%20512'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='52.7'%20x2='133.4'%20y1='9.6'%20y2='149.3'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%239ca3af'/%3e%3cstop%20offset='.5'%20stop-color='%239ca3af'/%3e%3cstop%20offset='1'%20stop-color='%236b7280'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='99.5'%20x2='232.6'%20y1='30.7'%20y2='261.4'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%236b7280'/%3e%3cstop%20offset='.5'%20stop-color='%236b7280'/%3e%3cstop%20offset='1'%20stop-color='%234b5563'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='1381.3'%20x2='1399.5'%20y1='-1144.7'%20y2='-1097.4'%20gradientTransform='rotate(-9%208002.567%208233.063)'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%230b65ed'/%3e%3cstop%20offset='.5'%20stop-color='%230a5ad4'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20xlink:href='%23c'%20id='d'%20x1='1436.7'%20x2='1454.9'%20y1='-1137'%20y2='-1089.7'%20gradientTransform='rotate(-9%208009.537%208233.037)'/%3e%3clinearGradient%20xlink:href='%23c'%20id='e'%20x1='1492.1'%20x2='1510.3'%20y1='-1129.3'%20y2='-1082.1'%20gradientTransform='rotate(-9%208016.566%208233.078)'/%3e%3csymbol%20id='g'%20viewBox='0%200%20200.3%20126.1'%3e%3cpath%20fill='url(%23a)'%20stroke='%23848b98'%20stroke-miterlimit='10'%20d='M.5%2093.2a32.4%2032.4%200%200032.4%2032.4h129.8v-.1l2.3.1a34.8%2034.8%200%20006.5-68.9%2032.4%2032.4%200%2000-48.5-33%2048.6%2048.6%200%2000-88.6%2037.1h-1.5A32.4%2032.4%200%2000.5%2093.1Z'/%3e%3c/symbol%3e%3csymbol%20id='h'%20viewBox='0%200%20350%20222'%3e%3cpath%20fill='url(%23b)'%20stroke='%235b6472'%20stroke-miterlimit='10'%20stroke-width='6'%20d='m291%20107-2.5.1A83.9%2083.9%200%2000135.6%2043%2056%2056%200%200051%2091a56.6%2056.6%200%2000.8%209A60%2060%200%200063%20219l4-.2v.2h224a56%2056%200%20000-112Z'/%3e%3c/symbol%3e%3csymbol%20id='f'%20overflow='visible'%20viewBox='0%200%20398%20222'%3e%3cuse%20xlink:href='%23g'%20width='200.3'%20height='126.1'%20transform='translate(198%2027)'%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='6s'%20repeatCount='indefinite'%20type='translate'%20values='-9%200;%209%200;%20-9%200'/%3e%3c/use%3e%3cuse%20xlink:href='%23h'%20width='350'%20height='222'%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='6s'%20repeatCount='indefinite'%20type='translate'%20values='-18%200;%2018%200;%20-18%200'/%3e%3c/use%3e%3c/symbol%3e%3csymbol%20id='i'%20overflow='visible'%20viewBox='0%200%20129%2057'%3e%3cpath%20fill='url(%23c)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M8.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x1'%20additive='sum'%20attributeName='transform'%20begin='0s;%20x1.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y1'%20attributeName='opacity'%20begin='0s;%20y1.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3cpath%20fill='url(%23d)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M64.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x2'%20additive='sum'%20attributeName='transform'%20begin='.33s;%20x2.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y2'%20attributeName='opacity'%20begin='.33s;%20y2.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3cpath%20fill='url(%23e)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M120.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x3'%20additive='sum'%20attributeName='transform'%20begin='-.33s;%20x3.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y3'%20attributeName='opacity'%20begin='-.33s;%20y3.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3c/symbol%3e%3c/defs%3e%3cuse%20xlink:href='%23f'%20width='398'%20height='222'%20transform='translate(68.84%20145)'/%3e%3cuse%20xlink:href='%23i'%20width='129'%20height='57'%20transform='translate(191.5%20343.5)'/%3e%3c/svg%3e", Wn = "M6,19A5,5 0 0,1 1,14A5,5 0 0,1 6,9C7,6.65 9.3,5 12,5C15.43,5 18.24,7.66 18.5,11.03L19,11A4,4 0 0,1 23,15A4,4 0 0,1 19,19H6M19,13H17V12A5,5 0 0,0 12,7C9.5,7 7.45,8.82 7.06,11.19C6.73,11.07 6.37,11 6,11A3,3 0 0,0 3,14A3,3 0 0,0 6,17H19A2,2 0 0,0 21,15A2,2 0 0,0 19,13Z", Gn = "M3,15H13A1,1 0 0,1 14,16A1,1 0 0,1 13,17H3A1,1 0 0,1 2,16A1,1 0 0,1 3,15M16,15H21A1,1 0 0,1 22,16A1,1 0 0,1 21,17H16A1,1 0 0,1 15,16A1,1 0 0,1 16,15M1,12A5,5 0 0,1 6,7C7,4.65 9.3,3 12,3C15.43,3 18.24,5.66 18.5,9.03L19,9C21.19,9 22.97,10.76 23,13H21A2,2 0 0,0 19,11H17V10A5,5 0 0,0 12,5C9.5,5 7.45,6.82 7.06,9.19C6.73,9.07 6.37,9 6,9A3,3 0 0,0 3,12C3,12.35 3.06,12.69 3.17,13H1.1L1,12M3,19H5A1,1 0 0,1 6,20A1,1 0 0,1 5,21H3A1,1 0 0,1 2,20A1,1 0 0,1 3,19M8,19H21A1,1 0 0,1 22,20A1,1 0 0,1 21,21H8A1,1 0 0,1 7,20A1,1 0 0,1 8,19Z", Kn = "M6,14A1,1 0 0,1 7,15A1,1 0 0,1 6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14M10,18A2,2 0 0,1 12,20A2,2 0 0,1 10,22A2,2 0 0,1 8,20A2,2 0 0,1 10,18M14.5,16A1.5,1.5 0 0,1 16,17.5A1.5,1.5 0 0,1 14.5,19A1.5,1.5 0 0,1 13,17.5A1.5,1.5 0 0,1 14.5,16M10.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,15A1.5,1.5 0 0,1 9,13.5A1.5,1.5 0 0,1 10.5,12Z", qn = "M15,6.79C16.86,7.86 18,9.85 18,12C18,22 6,22 6,22C7.25,21.06 8.38,19.95 9.34,18.71C9.38,18.66 9.41,18.61 9.44,18.55C9.69,18.06 9.5,17.46 9,17.21C7.14,16.14 6,14.15 6,12C6,2 18,2 18,2C16.75,2.94 15.62,4.05 14.66,5.29C14.62,5.34 14.59,5.39 14.56,5.45C14.31,5.94 14.5,6.54 15,6.79M12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14Z", Jn = "M6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14H7A1,1 0 0,1 8,15A1,1 0 0,1 7,16H6M12,11H15L13,15H15L11.25,22L12,17H9.5L12,11Z", Yn = "M4.5,13.59C5,13.87 5.14,14.5 4.87,14.96C4.59,15.44 4,15.6 3.5,15.33V15.33C2,14.47 1,12.85 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16A1,1 0 0,1 18,15A1,1 0 0,1 19,14A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,12.11 3.6,13.08 4.5,13.6V13.59M9.5,11H12.5L10.5,15H12.5L8.75,22L9.5,17H7L9.5,11M17.5,18.67C17.5,19.96 16.5,21 15.25,21C14,21 13,19.96 13,18.67C13,17.12 15.25,14.5 15.25,14.5C15.25,14.5 17.5,17.12 17.5,18.67Z", Xn = "M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z", Zn = "M12.74,5.47C15.1,6.5 16.35,9.03 15.92,11.46C17.19,12.56 18,14.19 18,16V16.17C18.31,16.06 18.65,16 19,16A3,3 0 0,1 22,19A3,3 0 0,1 19,22H6A4,4 0 0,1 2,18A4,4 0 0,1 6,14H6.27C5,12.45 4.6,10.24 5.5,8.26C6.72,5.5 9.97,4.24 12.74,5.47M11.93,7.3C10.16,6.5 8.09,7.31 7.31,9.07C6.85,10.09 6.93,11.22 7.41,12.13C8.5,10.83 10.16,10 12,10C12.7,10 13.38,10.12 14,10.34C13.94,9.06 13.18,7.86 11.93,7.3M13.55,3.64C13,3.4 12.45,3.23 11.88,3.12L14.37,1.82L15.27,4.71C14.76,4.29 14.19,3.93 13.55,3.64M6.09,4.44C5.6,4.79 5.17,5.19 4.8,5.63L4.91,2.82L7.87,3.5C7.25,3.71 6.65,4.03 6.09,4.44M18,9.71C17.91,9.12 17.78,8.55 17.59,8L19.97,9.5L17.92,11.73C18.03,11.08 18.05,10.4 18,9.71M3.04,11.3C3.11,11.9 3.24,12.47 3.43,13L1.06,11.5L3.1,9.28C3,9.93 2.97,10.61 3.04,11.3M19,18H16V16A4,4 0 0,0 12,12A4,4 0 0,0 8,16H6A2,2 0 0,0 4,18A2,2 0 0,0 6,20H19A1,1 0 0,0 20,19A1,1 0 0,0 19,18Z", Qn = "M9,12C9.53,12.14 9.85,12.69 9.71,13.22L8.41,18.05C8.27,18.59 7.72,18.9 7.19,18.76C6.65,18.62 6.34,18.07 6.5,17.54L7.78,12.71C7.92,12.17 8.47,11.86 9,12M13,12C13.53,12.14 13.85,12.69 13.71,13.22L11.64,20.95C11.5,21.5 10.95,21.8 10.41,21.66C9.88,21.5 9.56,20.97 9.7,20.43L11.78,12.71C11.92,12.17 12.47,11.86 13,12M17,12C17.53,12.14 17.85,12.69 17.71,13.22L16.41,18.05C16.27,18.59 15.72,18.9 15.19,18.76C14.65,18.62 14.34,18.07 14.5,17.54L15.78,12.71C15.92,12.17 16.47,11.86 17,12M17,10V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,12.11 3.6,13.08 4.5,13.6V13.59C5,13.87 5.14,14.5 4.87,14.96C4.59,15.43 4,15.6 3.5,15.32V15.33C2,14.47 1,12.85 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12C23,13.5 22.2,14.77 21,15.46V15.46C20.5,15.73 19.91,15.57 19.63,15.09C19.36,14.61 19.5,14 20,13.72V13.73C20.6,13.39 21,12.74 21,12A2,2 0 0,0 19,10H17Z", $n = "M6,14.03A1,1 0 0,1 7,15.03C7,15.58 6.55,16.03 6,16.03C3.24,16.03 1,13.79 1,11.03C1,8.27 3.24,6.03 6,6.03C7,3.68 9.3,2.03 12,2.03C15.43,2.03 18.24,4.69 18.5,8.06L19,8.03A4,4 0 0,1 23,12.03C23,14.23 21.21,16.03 19,16.03H18C17.45,16.03 17,15.58 17,15.03C17,14.47 17.45,14.03 18,14.03H19A2,2 0 0,0 21,12.03A2,2 0 0,0 19,10.03H17V9.03C17,6.27 14.76,4.03 12,4.03C9.5,4.03 7.45,5.84 7.06,8.21C6.73,8.09 6.37,8.03 6,8.03A3,3 0 0,0 3,11.03A3,3 0 0,0 6,14.03M12,14.15C12.18,14.39 12.37,14.66 12.56,14.94C13,15.56 14,17.03 14,18C14,19.11 13.1,20 12,20A2,2 0 0,1 10,18C10,17.03 11,15.56 11.44,14.94C11.63,14.66 11.82,14.4 12,14.15M12,11.03L11.5,11.59C11.5,11.59 10.65,12.55 9.79,13.81C8.93,15.06 8,16.56 8,18A4,4 0 0,0 12,22A4,4 0 0,0 16,18C16,16.56 15.07,15.06 14.21,13.81C13.35,12.55 12.5,11.59 12.5,11.59", er = "M6,14A1,1 0 0,1 7,15A1,1 0 0,1 6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14M7.88,18.07L10.07,17.5L8.46,15.88C8.07,15.5 8.07,14.86 8.46,14.46C8.85,14.07 9.5,14.07 9.88,14.46L11.5,16.07L12.07,13.88C12.21,13.34 12.76,13.03 13.29,13.17C13.83,13.31 14.14,13.86 14,14.4L13.41,16.59L15.6,16C16.14,15.86 16.69,16.17 16.83,16.71C16.97,17.24 16.66,17.79 16.12,17.93L13.93,18.5L15.54,20.12C15.93,20.5 15.93,21.15 15.54,21.54C15.15,21.93 14.5,21.93 14.12,21.54L12.5,19.93L11.93,22.12C11.79,22.66 11.24,22.97 10.71,22.83C10.17,22.69 9.86,22.14 10,21.6L10.59,19.41L8.4,20C7.86,20.14 7.31,19.83 7.17,19.29C7.03,18.76 7.34,18.21 7.88,18.07Z", tr = "M18.5,18.67C18.5,19.96 17.5,21 16.25,21C15,21 14,19.96 14,18.67C14,17.12 16.25,14.5 16.25,14.5C16.25,14.5 18.5,17.12 18.5,18.67M4,17.36C3.86,16.82 4.18,16.25 4.73,16.11L7,15.5L5.33,13.86C4.93,13.46 4.93,12.81 5.33,12.4C5.73,12 6.4,12 6.79,12.4L8.45,14.05L9.04,11.8C9.18,11.24 9.75,10.92 10.29,11.07C10.85,11.21 11.17,11.78 11,12.33L10.42,14.58L12.67,14C13.22,13.83 13.79,14.15 13.93,14.71C14.08,15.25 13.76,15.82 13.2,15.96L10.95,16.55L12.6,18.21C13,18.6 13,19.27 12.6,19.67C12.2,20.07 11.54,20.07 11.15,19.67L9.5,18L8.89,20.27C8.75,20.83 8.18,21.14 7.64,21C7.08,20.86 6.77,20.29 6.91,19.74L7.5,17.5L5.26,18.09C4.71,18.23 4.14,17.92 4,17.36M1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16A1,1 0 0,1 18,15A1,1 0 0,1 19,14A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,11.85 3.35,12.61 3.91,13.16C4.27,13.55 4.26,14.16 3.88,14.54C3.5,14.93 2.85,14.93 2.47,14.54C1.56,13.63 1,12.38 1,11Z", nr = "M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z", rr = "M4,10A1,1 0 0,1 3,9A1,1 0 0,1 4,8H12A2,2 0 0,0 14,6A2,2 0 0,0 12,4C11.45,4 10.95,4.22 10.59,4.59C10.2,5 9.56,5 9.17,4.59C8.78,4.2 8.78,3.56 9.17,3.17C9.9,2.45 10.9,2 12,2A4,4 0 0,1 16,6A4,4 0 0,1 12,10H4M19,12A1,1 0 0,0 20,11A1,1 0 0,0 19,10C18.72,10 18.47,10.11 18.29,10.29C17.9,10.68 17.27,10.68 16.88,10.29C16.5,9.9 16.5,9.27 16.88,8.88C17.42,8.34 18.17,8 19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14H5A1,1 0 0,1 4,13A1,1 0 0,1 5,12H19M18,18H4A1,1 0 0,1 3,17A1,1 0 0,1 4,16H18A3,3 0 0,1 21,19A3,3 0 0,1 18,22C17.17,22 16.42,21.66 15.88,21.12C15.5,20.73 15.5,20.1 15.88,19.71C16.27,19.32 16.9,19.32 17.29,19.71C17.47,19.89 17.72,20 18,20A1,1 0 0,0 19,19A1,1 0 0,0 18,18Z", ir = "M6,6L6.69,6.06C7.32,3.72 9.46,2 12,2A5.5,5.5 0 0,1 17.5,7.5L17.42,8.45C17.88,8.16 18.42,8 19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14H6A4,4 0 0,1 2,10A4,4 0 0,1 6,6M6,8A2,2 0 0,0 4,10A2,2 0 0,0 6,12H19A1,1 0 0,0 20,11A1,1 0 0,0 19,10H15.5V7.5A3.5,3.5 0 0,0 12,4A3.5,3.5 0 0,0 8.5,7.5V8H6M18,18H4A1,1 0 0,1 3,17A1,1 0 0,1 4,16H18A3,3 0 0,1 21,19A3,3 0 0,1 18,22C17.17,22 16.42,21.66 15.88,21.12C15.5,20.73 15.5,20.1 15.88,19.71C16.27,19.32 16.9,19.32 17.29,19.71C17.47,19.89 17.72,20 18,20A1,1 0 0,0 19,19A1,1 0 0,0 18,18Z", B = (e, t) => e ? (t ||= "24px", x`<ha-icon
+var rs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='21.92'%20x2='38.52'%20y1='18.75'%20y2='47.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='5%2032%2032;%20-15%2032%2032;%205%2032%2032'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%2372b9d5'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='.5'%20d='M46.66%2036.2a16.66%2016.66%200%2001-16.78-16.55%2016.29%2016.29%200%2001.55-4.15A16.56%2016.56%200%201048.5%2036.1c-.61.06-1.22.1-1.84.1z'%3e%3canimateTransform%20attributeName='transform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='-5%2032%2032;%2015%2032%2032;%20-5%2032%2032'/%3e%3c/path%3e%3c/svg%3e", is = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'%3e%3canimateTransform%20attributeName='transform'%20dur='7s'%20repeatCount='indefinite'%20type='translate'%20values='-3%200;%203%200;%20-3%200'/%3e%3c/path%3e%3c/svg%3e", as = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='16.5'%20x2='21.5'%20y1='19.67'%20y2='28.33'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='19'%20cy='24'%20r='5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M19%2015.67V12.5m0%2023v-3.17m5.89-14.22l2.24-2.24M10.87%2032.13l2.24-2.24m0-11.78l-2.24-2.24m16.26%2016.26l-2.24-2.24M7.5%2024h3.17m19.83%200h-3.17'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2019%2024;%20360%2019%2024'/%3e%3c/path%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3c/svg%3e", os = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='13.58'%20x2='24.15'%20y1='15.57'%20y2='33.87'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='10%2019.22%2024.293;%20-10%2019.22%2024.293;%2010%2019.22%2024.293'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%2372b9d5'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='.5'%20d='M29.33%2026.68a10.61%2010.61%200%2001-10.68-10.54A10.5%2010.5%200%200119%2013.5a10.54%2010.54%200%201011.5%2013.11%2011.48%2011.48%200%2001-1.17.07z'%3e%3canimateTransform%20attributeName='transform'%20dur='10s'%20repeatCount='indefinite'%20type='rotate'%20values='-10%2019.22%2024.293;%2010%2019.22%2024.293;%20-10%2019.22%2024.293'/%3e%3c/path%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3c/svg%3e", ss = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='27.5'%20x2='36.5'%20y1='50.21'%20y2='65.79'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20y1='44.21'%20y2='59.79'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M17%2058h30'%3e%3canimateTransform%20attributeName='transform'%20begin='0s'%20dur='5s'%20repeatCount='indefinite'%20type='translate'%20values='-4%200;%204%200;%20-4%200'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M17%2052h30'%3e%3canimateTransform%20attributeName='transform'%20begin='-4s'%20dur='5s'%20repeatCount='indefinite'%20type='translate'%20values='-4%200;%204%200;%20-4%200'/%3e%3c/path%3e%3c/svg%3e", cs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='23.25'%20x2='24.75'%20y1='43.7'%20y2='46.3'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='30.25'%20x2='31.75'%20y1='43.7'%20y2='46.3'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='37.25'%20x2='38.75'%20y1='43.7'%20y2='46.3'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='url(%23a)'%20d='M24%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23c)'%20d='M31%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23d)'%20d='M38%2043.5a1.5%201.5%200%20101.5%201.5%201.5%201.5%200%2000-1.5-1.5z'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.6s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2018;%20-4%2014'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.6s'%20repeatCount='indefinite'%20values='1;1;0'/%3e%3c/path%3e%3c/svg%3e", ls = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='22.53'%20x2='25.47'%20y1='42.95'%20y2='48.05'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.53'%20x2='32.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='36.53'%20x2='39.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='26.74'%20x2='35.76'%20y1='37.88'%20y2='53.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='.45'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='url(%23e)'%20stroke='%23f6a823'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M30%2036l-4%2012h4l-2%2010%2010-14h-6l4-8h-6z'%3e%3canimate%20attributeName='opacity'%20dur='2s'%20repeatCount='indefinite'%20values='1;%201;%201;%201;%201;%201;%200.1;%201;%200.1;%201;%201;%200.1;%201;%200.1;%201'/%3e%3c/path%3e%3c/svg%3e", us = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='26.74'%20x2='35.76'%20y1='37.88'%20y2='53.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='.45'%20stop-color='%23f7b23b'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23a)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='url(%23b)'%20stroke='%23f6a823'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M30%2036l-4%2012h4l-2%2010%2010-14h-6l4-8h-6z'%3e%3canimate%20attributeName='opacity'%20dur='2s'%20repeatCount='indefinite'%20values='1;%201;%201;%201;%201;%201;%200.1;%201;%200.1;%201;%201;%200.1;%201;%200.1;%201'/%3e%3c/path%3e%3c/svg%3e", ds = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='22.53'%20x2='25.47'%20y1='42.95'%20y2='48.05'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.53'%20x2='32.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='36.53'%20x2='39.47'%20y1='42.95'%20y2='48.05'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.4s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.39%2043.03l-.78%204.94'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.2s'%20dur='0.7s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3c/svg%3e", fs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='b'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='30.12'%20x2='31.88'%20y1='43.48'%20y2='46.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='29.67'%20x2='32.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='d'%20x1='23.12'%20x2='24.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='22.67'%20x2='25.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='f'%20x1='37.12'%20x2='38.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='g'%20x1='36.67'%20x2='39.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='url(%23b)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cg%3e%3ccircle%20cx='31'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23a)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23c)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M33.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M31%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='-1%20-6;%201%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2031%2045;%20360%2031%2045'/%3e%3canimate%20attributeName='opacity'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='24'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23d)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23e)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M26.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M24%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2024%2045;%20360%2024%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='38'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23f)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23g)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M40.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M38%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2038%2045;%20360%2038%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3c/svg%3e", ps = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='c'%20x1='22.56'%20x2='39.2'%20y1='21.96'%20y2='50.8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='.45'%20stop-color='%23f3f7fe'/%3e%3cstop%20offset='1'%20stop-color='%23deeafb'/%3e%3c/linearGradient%3e%3clinearGradient%20id='a'%20x1='23.12'%20x2='24.88'%20y1='43.48'%20y2='46.52'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%2386c3db'/%3e%3cstop%20offset='.45'%20stop-color='%2386c3db'/%3e%3cstop%20offset='1'%20stop-color='%235eafcf'/%3e%3c/linearGradient%3e%3clinearGradient%20id='d'%20x1='22.67'%20x2='25.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='e'%20x1='37.12'%20x2='38.88'%20y1='43.48'%20y2='46.52'%20xlink:href='%23a'/%3e%3clinearGradient%20id='f'%20x1='36.67'%20x2='39.33'%20y1='42.69'%20y2='47.31'%20xlink:href='%23a'/%3e%3clinearGradient%20id='b'%20x1='23.31'%20x2='24.69'%20y1='44.3'%20y2='46.7'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%234286ee'/%3e%3cstop%20offset='.45'%20stop-color='%234286ee'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20id='g'%20x1='30.31'%20x2='31.69'%20y1='44.3'%20y2='46.7'%20xlink:href='%23b'/%3e%3clinearGradient%20id='h'%20x1='37.31'%20x2='38.69'%20y1='44.3'%20y2='46.7'%20xlink:href='%23b'/%3e%3c/defs%3e%3cpath%20fill='url(%23c)'%20stroke='%23e6effc'%20stroke-miterlimit='10'%20stroke-width='.5'%20d='M46.5%2031.5h-.32a10.49%2010.49%200%2000-19.11-8%207%207%200%2000-10.57%206%207.21%207.21%200%2000.1%201.14A7.5%207.5%200%200018%2045.5a4.19%204.19%200%2000.5%200v0h28a7%207%200%20000-14z'/%3e%3cg%3e%3ccircle%20cx='24'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23a)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23d)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M26.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M24%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2024%2045;%20360%2024%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-2s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cg%3e%3ccircle%20cx='38'%20cy='45'%20r='1.25'%20fill='none'%20stroke='url(%23e)'%20stroke-miterlimit='10'/%3e%3cpath%20fill='none'%20stroke='url(%23f)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M40.17%2046.25l-1.09-.63m-2.16-1.24l-1.09-.63M38%2042.5v1.25m0%203.75v-1.25m-1.08-.63l-1.09.63m4.34-2.5l-1.09.63'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-6;%20-1%2012'/%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='9s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2038%2045;%20360%2038%2045'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='4s'%20repeatCount='indefinite'%20values='0;1;1;1;0'/%3e%3c/g%3e%3cpath%20fill='none'%20stroke='url(%23b)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M24.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23g)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M31.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20begin='-0.5s'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-0.5s'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23h)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='2'%20d='M38.08%2045.01l-.16.98'%3e%3canimateTransform%20attributeName='transform'%20begin='-1s'%20dur='1.5s'%20repeatCount='indefinite'%20type='translate'%20values='1%20-5;%20-2%2010'/%3e%3canimate%20attributeName='opacity'%20begin='-1s'%20dur='1.5s'%20repeatCount='indefinite'%20values='0;1;1;0'/%3e%3c/path%3e%3c/svg%3e", ms = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='21.97'%20x2='42.03'%20y1='14.63'%20y2='49.37'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3canimateTransform%20attributeName='gradientTransform'%20dur='1s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M43%2032a11%2011%200%2011-11-11%2011%2011%200%200111%2011zM25%2014.61l-.48%201a33.68%2033.68%200%2000-3.42%2017.82h0M39%2049.39l.48-1a33.68%2033.68%200%20003.42-17.82h0'%3e%3canimateTransform%20attributeName='transform'%20dur='1s'%20repeatCount='indefinite'%20type='rotate'%20values='360%2032%2032;%200%2032%2032'/%3e%3c/path%3e%3c/svg%3e", hs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='27.56'%20x2='38.27'%20y1='17.64'%20y2='36.19'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='.45'%20stop-color='%23d4d7dd'/%3e%3cstop%20offset='1'%20stop-color='%23bec1c6'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='19.96'%20x2='31.37'%20y1='29.03'%20y2='48.8'%20xlink:href='%23a'/%3e%3c/defs%3e%3cpath%20fill='none'%20stroke='url(%23a)'%20stroke-dasharray='35%2022'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M43.64%2020a5%205%200%20113.61%208.46h-35.5'%3e%3canimate%20attributeName='stroke-dashoffset'%20dur='2s'%20repeatCount='indefinite'%20values='-57;%2057'/%3e%3c/path%3e%3cpath%20fill='none'%20stroke='url(%23b)'%20stroke-dasharray='24%2015'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M29.14%2044a5%205%200%20103.61-8.46h-21'%3e%3canimate%20attributeName='stroke-dashoffset'%20begin='-1.5s'%20dur='2s'%20repeatCount='indefinite'%20values='-39;%2039'/%3e%3c/path%3e%3c/svg%3e", gs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e", _s = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20512%20512'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='52.7'%20x2='133.4'%20y1='9.6'%20y2='149.3'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%239ca3af'/%3e%3cstop%20offset='.5'%20stop-color='%239ca3af'/%3e%3cstop%20offset='1'%20stop-color='%236b7280'/%3e%3c/linearGradient%3e%3clinearGradient%20id='b'%20x1='99.5'%20x2='232.6'%20y1='30.7'%20y2='261.4'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%236b7280'/%3e%3cstop%20offset='.5'%20stop-color='%236b7280'/%3e%3cstop%20offset='1'%20stop-color='%234b5563'/%3e%3c/linearGradient%3e%3clinearGradient%20id='c'%20x1='1381.3'%20x2='1399.5'%20y1='-1144.7'%20y2='-1097.4'%20gradientTransform='rotate(-9%208002.567%208233.063)'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%230b65ed'/%3e%3cstop%20offset='.5'%20stop-color='%230a5ad4'/%3e%3cstop%20offset='1'%20stop-color='%230950bc'/%3e%3c/linearGradient%3e%3clinearGradient%20xlink:href='%23c'%20id='d'%20x1='1436.7'%20x2='1454.9'%20y1='-1137'%20y2='-1089.7'%20gradientTransform='rotate(-9%208009.537%208233.037)'/%3e%3clinearGradient%20xlink:href='%23c'%20id='e'%20x1='1492.1'%20x2='1510.3'%20y1='-1129.3'%20y2='-1082.1'%20gradientTransform='rotate(-9%208016.566%208233.078)'/%3e%3csymbol%20id='g'%20viewBox='0%200%20200.3%20126.1'%3e%3cpath%20fill='url(%23a)'%20stroke='%23848b98'%20stroke-miterlimit='10'%20d='M.5%2093.2a32.4%2032.4%200%200032.4%2032.4h129.8v-.1l2.3.1a34.8%2034.8%200%20006.5-68.9%2032.4%2032.4%200%2000-48.5-33%2048.6%2048.6%200%2000-88.6%2037.1h-1.5A32.4%2032.4%200%2000.5%2093.1Z'/%3e%3c/symbol%3e%3csymbol%20id='h'%20viewBox='0%200%20350%20222'%3e%3cpath%20fill='url(%23b)'%20stroke='%235b6472'%20stroke-miterlimit='10'%20stroke-width='6'%20d='m291%20107-2.5.1A83.9%2083.9%200%2000135.6%2043%2056%2056%200%200051%2091a56.6%2056.6%200%2000.8%209A60%2060%200%200063%20219l4-.2v.2h224a56%2056%200%20000-112Z'/%3e%3c/symbol%3e%3csymbol%20id='f'%20overflow='visible'%20viewBox='0%200%20398%20222'%3e%3cuse%20xlink:href='%23g'%20width='200.3'%20height='126.1'%20transform='translate(198%2027)'%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='6s'%20repeatCount='indefinite'%20type='translate'%20values='-9%200;%209%200;%20-9%200'/%3e%3c/use%3e%3cuse%20xlink:href='%23h'%20width='350'%20height='222'%3e%3canimateTransform%20additive='sum'%20attributeName='transform'%20dur='6s'%20repeatCount='indefinite'%20type='translate'%20values='-18%200;%2018%200;%20-18%200'/%3e%3c/use%3e%3c/symbol%3e%3csymbol%20id='i'%20overflow='visible'%20viewBox='0%200%20129%2057'%3e%3cpath%20fill='url(%23c)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M8.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x1'%20additive='sum'%20attributeName='transform'%20begin='0s;%20x1.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y1'%20attributeName='opacity'%20begin='0s;%20y1.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3cpath%20fill='url(%23d)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M64.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x2'%20additive='sum'%20attributeName='transform'%20begin='.33s;%20x2.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y2'%20attributeName='opacity'%20begin='.33s;%20y2.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3cpath%20fill='url(%23e)'%20stroke='%230a5ad4'%20stroke-miterlimit='10'%20d='M120.5%2056.5a8%208%200%2001-8-8v-40a8%208%200%200116%200v40a8%208%200%2001-8%208Z'%20opacity='0'%3e%3canimateTransform%20id='x3'%20additive='sum'%20attributeName='transform'%20begin='-.33s;%20x3.end+.33s'%20dur='.67s'%20type='translate'%20values='0%20-60;%200%2060'/%3e%3canimate%20id='y3'%20attributeName='opacity'%20begin='-.33s;%20y3.end+.33s'%20dur='.67s'%20keyTimes='0;%20.25;%201'%20values='0;%201;%200'/%3e%3c/path%3e%3c/symbol%3e%3c/defs%3e%3cuse%20xlink:href='%23f'%20width='398'%20height='222'%20transform='translate(68.84%20145)'/%3e%3cuse%20xlink:href='%23i'%20width='129'%20height='57'%20transform='translate(191.5%20343.5)'/%3e%3c/svg%3e", ec = "M6,19A5,5 0 0,1 1,14A5,5 0 0,1 6,9C7,6.65 9.3,5 12,5C15.43,5 18.24,7.66 18.5,11.03L19,11A4,4 0 0,1 23,15A4,4 0 0,1 19,19H6M19,13H17V12A5,5 0 0,0 12,7C9.5,7 7.45,8.82 7.06,11.19C6.73,11.07 6.37,11 6,11A3,3 0 0,0 3,14A3,3 0 0,0 6,17H19A2,2 0 0,0 21,15A2,2 0 0,0 19,13Z", tc = "M3,15H13A1,1 0 0,1 14,16A1,1 0 0,1 13,17H3A1,1 0 0,1 2,16A1,1 0 0,1 3,15M16,15H21A1,1 0 0,1 22,16A1,1 0 0,1 21,17H16A1,1 0 0,1 15,16A1,1 0 0,1 16,15M1,12A5,5 0 0,1 6,7C7,4.65 9.3,3 12,3C15.43,3 18.24,5.66 18.5,9.03L19,9C21.19,9 22.97,10.76 23,13H21A2,2 0 0,0 19,11H17V10A5,5 0 0,0 12,5C9.5,5 7.45,6.82 7.06,9.19C6.73,9.07 6.37,9 6,9A3,3 0 0,0 3,12C3,12.35 3.06,12.69 3.17,13H1.1L1,12M3,19H5A1,1 0 0,1 6,20A1,1 0 0,1 5,21H3A1,1 0 0,1 2,20A1,1 0 0,1 3,19M8,19H21A1,1 0 0,1 22,20A1,1 0 0,1 21,21H8A1,1 0 0,1 7,20A1,1 0 0,1 8,19Z", nc = "M6,14A1,1 0 0,1 7,15A1,1 0 0,1 6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14M10,18A2,2 0 0,1 12,20A2,2 0 0,1 10,22A2,2 0 0,1 8,20A2,2 0 0,1 10,18M14.5,16A1.5,1.5 0 0,1 16,17.5A1.5,1.5 0 0,1 14.5,19A1.5,1.5 0 0,1 13,17.5A1.5,1.5 0 0,1 14.5,16M10.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,15A1.5,1.5 0 0,1 9,13.5A1.5,1.5 0 0,1 10.5,12Z", rc = "M15,6.79C16.86,7.86 18,9.85 18,12C18,22 6,22 6,22C7.25,21.06 8.38,19.95 9.34,18.71C9.38,18.66 9.41,18.61 9.44,18.55C9.69,18.06 9.5,17.46 9,17.21C7.14,16.14 6,14.15 6,12C6,2 18,2 18,2C16.75,2.94 15.62,4.05 14.66,5.29C14.62,5.34 14.59,5.39 14.56,5.45C14.31,5.94 14.5,6.54 15,6.79M12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14Z", ic = "M6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14H7A1,1 0 0,1 8,15A1,1 0 0,1 7,16H6M12,11H15L13,15H15L11.25,22L12,17H9.5L12,11Z", ac = "M4.5,13.59C5,13.87 5.14,14.5 4.87,14.96C4.59,15.44 4,15.6 3.5,15.33V15.33C2,14.47 1,12.85 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16A1,1 0 0,1 18,15A1,1 0 0,1 19,14A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,12.11 3.6,13.08 4.5,13.6V13.59M9.5,11H12.5L10.5,15H12.5L8.75,22L9.5,17H7L9.5,11M17.5,18.67C17.5,19.96 16.5,21 15.25,21C14,21 13,19.96 13,18.67C13,17.12 15.25,14.5 15.25,14.5C15.25,14.5 17.5,17.12 17.5,18.67Z", oc = "M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z", sc = "M12.74,5.47C15.1,6.5 16.35,9.03 15.92,11.46C17.19,12.56 18,14.19 18,16V16.17C18.31,16.06 18.65,16 19,16A3,3 0 0,1 22,19A3,3 0 0,1 19,22H6A4,4 0 0,1 2,18A4,4 0 0,1 6,14H6.27C5,12.45 4.6,10.24 5.5,8.26C6.72,5.5 9.97,4.24 12.74,5.47M11.93,7.3C10.16,6.5 8.09,7.31 7.31,9.07C6.85,10.09 6.93,11.22 7.41,12.13C8.5,10.83 10.16,10 12,10C12.7,10 13.38,10.12 14,10.34C13.94,9.06 13.18,7.86 11.93,7.3M13.55,3.64C13,3.4 12.45,3.23 11.88,3.12L14.37,1.82L15.27,4.71C14.76,4.29 14.19,3.93 13.55,3.64M6.09,4.44C5.6,4.79 5.17,5.19 4.8,5.63L4.91,2.82L7.87,3.5C7.25,3.71 6.65,4.03 6.09,4.44M18,9.71C17.91,9.12 17.78,8.55 17.59,8L19.97,9.5L17.92,11.73C18.03,11.08 18.05,10.4 18,9.71M3.04,11.3C3.11,11.9 3.24,12.47 3.43,13L1.06,11.5L3.1,9.28C3,9.93 2.97,10.61 3.04,11.3M19,18H16V16A4,4 0 0,0 12,12A4,4 0 0,0 8,16H6A2,2 0 0,0 4,18A2,2 0 0,0 6,20H19A1,1 0 0,0 20,19A1,1 0 0,0 19,18Z", cc = "M9,12C9.53,12.14 9.85,12.69 9.71,13.22L8.41,18.05C8.27,18.59 7.72,18.9 7.19,18.76C6.65,18.62 6.34,18.07 6.5,17.54L7.78,12.71C7.92,12.17 8.47,11.86 9,12M13,12C13.53,12.14 13.85,12.69 13.71,13.22L11.64,20.95C11.5,21.5 10.95,21.8 10.41,21.66C9.88,21.5 9.56,20.97 9.7,20.43L11.78,12.71C11.92,12.17 12.47,11.86 13,12M17,12C17.53,12.14 17.85,12.69 17.71,13.22L16.41,18.05C16.27,18.59 15.72,18.9 15.19,18.76C14.65,18.62 14.34,18.07 14.5,17.54L15.78,12.71C15.92,12.17 16.47,11.86 17,12M17,10V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,12.11 3.6,13.08 4.5,13.6V13.59C5,13.87 5.14,14.5 4.87,14.96C4.59,15.43 4,15.6 3.5,15.32V15.33C2,14.47 1,12.85 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12C23,13.5 22.2,14.77 21,15.46V15.46C20.5,15.73 19.91,15.57 19.63,15.09C19.36,14.61 19.5,14 20,13.72V13.73C20.6,13.39 21,12.74 21,12A2,2 0 0,0 19,10H17Z", lc = "M6,14.03A1,1 0 0,1 7,15.03C7,15.58 6.55,16.03 6,16.03C3.24,16.03 1,13.79 1,11.03C1,8.27 3.24,6.03 6,6.03C7,3.68 9.3,2.03 12,2.03C15.43,2.03 18.24,4.69 18.5,8.06L19,8.03A4,4 0 0,1 23,12.03C23,14.23 21.21,16.03 19,16.03H18C17.45,16.03 17,15.58 17,15.03C17,14.47 17.45,14.03 18,14.03H19A2,2 0 0,0 21,12.03A2,2 0 0,0 19,10.03H17V9.03C17,6.27 14.76,4.03 12,4.03C9.5,4.03 7.45,5.84 7.06,8.21C6.73,8.09 6.37,8.03 6,8.03A3,3 0 0,0 3,11.03A3,3 0 0,0 6,14.03M12,14.15C12.18,14.39 12.37,14.66 12.56,14.94C13,15.56 14,17.03 14,18C14,19.11 13.1,20 12,20A2,2 0 0,1 10,18C10,17.03 11,15.56 11.44,14.94C11.63,14.66 11.82,14.4 12,14.15M12,11.03L11.5,11.59C11.5,11.59 10.65,12.55 9.79,13.81C8.93,15.06 8,16.56 8,18A4,4 0 0,0 12,22A4,4 0 0,0 16,18C16,16.56 15.07,15.06 14.21,13.81C13.35,12.55 12.5,11.59 12.5,11.59", uc = "M6,14A1,1 0 0,1 7,15A1,1 0 0,1 6,16A5,5 0 0,1 1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16H18A1,1 0 0,1 17,15A1,1 0 0,1 18,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11A3,3 0 0,0 6,14M7.88,18.07L10.07,17.5L8.46,15.88C8.07,15.5 8.07,14.86 8.46,14.46C8.85,14.07 9.5,14.07 9.88,14.46L11.5,16.07L12.07,13.88C12.21,13.34 12.76,13.03 13.29,13.17C13.83,13.31 14.14,13.86 14,14.4L13.41,16.59L15.6,16C16.14,15.86 16.69,16.17 16.83,16.71C16.97,17.24 16.66,17.79 16.12,17.93L13.93,18.5L15.54,20.12C15.93,20.5 15.93,21.15 15.54,21.54C15.15,21.93 14.5,21.93 14.12,21.54L12.5,19.93L11.93,22.12C11.79,22.66 11.24,22.97 10.71,22.83C10.17,22.69 9.86,22.14 10,21.6L10.59,19.41L8.4,20C7.86,20.14 7.31,19.83 7.17,19.29C7.03,18.76 7.34,18.21 7.88,18.07Z", dc = "M18.5,18.67C18.5,19.96 17.5,21 16.25,21C15,21 14,19.96 14,18.67C14,17.12 16.25,14.5 16.25,14.5C16.25,14.5 18.5,17.12 18.5,18.67M4,17.36C3.86,16.82 4.18,16.25 4.73,16.11L7,15.5L5.33,13.86C4.93,13.46 4.93,12.81 5.33,12.4C5.73,12 6.4,12 6.79,12.4L8.45,14.05L9.04,11.8C9.18,11.24 9.75,10.92 10.29,11.07C10.85,11.21 11.17,11.78 11,12.33L10.42,14.58L12.67,14C13.22,13.83 13.79,14.15 13.93,14.71C14.08,15.25 13.76,15.82 13.2,15.96L10.95,16.55L12.6,18.21C13,18.6 13,19.27 12.6,19.67C12.2,20.07 11.54,20.07 11.15,19.67L9.5,18L8.89,20.27C8.75,20.83 8.18,21.14 7.64,21C7.08,20.86 6.77,20.29 6.91,19.74L7.5,17.5L5.26,18.09C4.71,18.23 4.14,17.92 4,17.36M1,11A5,5 0 0,1 6,6C7,3.65 9.3,2 12,2C15.43,2 18.24,4.66 18.5,8.03L19,8A4,4 0 0,1 23,12A4,4 0 0,1 19,16A1,1 0 0,1 18,15A1,1 0 0,1 19,14A2,2 0 0,0 21,12A2,2 0 0,0 19,10H17V9A5,5 0 0,0 12,4C9.5,4 7.45,5.82 7.06,8.19C6.73,8.07 6.37,8 6,8A3,3 0 0,0 3,11C3,11.85 3.35,12.61 3.91,13.16C4.27,13.55 4.26,14.16 3.88,14.54C3.5,14.93 2.85,14.93 2.47,14.54C1.56,13.63 1,12.38 1,11Z", fc = "M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z", pc = "M4,10A1,1 0 0,1 3,9A1,1 0 0,1 4,8H12A2,2 0 0,0 14,6A2,2 0 0,0 12,4C11.45,4 10.95,4.22 10.59,4.59C10.2,5 9.56,5 9.17,4.59C8.78,4.2 8.78,3.56 9.17,3.17C9.9,2.45 10.9,2 12,2A4,4 0 0,1 16,6A4,4 0 0,1 12,10H4M19,12A1,1 0 0,0 20,11A1,1 0 0,0 19,10C18.72,10 18.47,10.11 18.29,10.29C17.9,10.68 17.27,10.68 16.88,10.29C16.5,9.9 16.5,9.27 16.88,8.88C17.42,8.34 18.17,8 19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14H5A1,1 0 0,1 4,13A1,1 0 0,1 5,12H19M18,18H4A1,1 0 0,1 3,17A1,1 0 0,1 4,16H18A3,3 0 0,1 21,19A3,3 0 0,1 18,22C17.17,22 16.42,21.66 15.88,21.12C15.5,20.73 15.5,20.1 15.88,19.71C16.27,19.32 16.9,19.32 17.29,19.71C17.47,19.89 17.72,20 18,20A1,1 0 0,0 19,19A1,1 0 0,0 18,18Z", mc = "M6,6L6.69,6.06C7.32,3.72 9.46,2 12,2A5.5,5.5 0 0,1 17.5,7.5L17.42,8.45C17.88,8.16 18.42,8 19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14H6A4,4 0 0,1 2,10A4,4 0 0,1 6,6M6,8A2,2 0 0,0 4,10A2,2 0 0,0 6,12H19A1,1 0 0,0 20,11A1,1 0 0,0 19,10H15.5V7.5A3.5,3.5 0 0,0 12,4A3.5,3.5 0 0,0 8.5,7.5V8H6M18,18H4A1,1 0 0,1 3,17A1,1 0 0,1 4,16H18A3,3 0 0,1 21,19A3,3 0 0,1 18,22C17.17,22 16.42,21.66 15.88,21.12C15.5,20.73 15.5,20.1 15.88,19.71C16.27,19.32 16.9,19.32 17.29,19.71C17.47,19.89 17.72,20 18,20A1,1 0 0,0 19,19A1,1 0 0,0 18,18Z", H = (e, t) => e ? (t ||= "24px", C`<ha-icon
     .icon="${e}"
     style="font-size:${t}; width: ${t}; height: ${t}"
-  />`) : x`<ha-icon
+  />`) : C`<ha-icon
       icon="mdi:weather-sunny"
       style="font-size:${t}; width: ${t}; height: ${t}"
-    />`, V = (e, t) => e ? (t ||= "24px", S`<svg height=${t} width=${t} viewport="0 0 48 48"><path d="${e}" /></svg>`) : S`<svg height=${t} width=${t} viewport="0 0 48 48"><path d="${nr}" /></svg>`, ar = (e, t, n, r) => {
-	if (!e) return B("mdi:weather-sunny", n);
+    />`, U = (e, t) => e ? (t ||= "24px", w`<svg height=${t} width=${t} viewport="0 0 48 48"><path d="${e}" /></svg>`) : w`<svg height=${t} width=${t} viewport="0 0 48 48"><path d="${fc}" /></svg>`, hc = (e, t, n, r) => {
+	if (!e) return H("mdi:weather-sunny", n);
 	let i = String(e).trim().toLowerCase(), a = {
-		"clear-night": V(Xn, n),
-		cloudy: V(Wn, n),
-		fog: V(Gn, n),
-		hail: V(Kn, n),
-		lightning: V(Jn, n),
-		"lightning-rainy": V(Yn, n),
-		partlycloudy: V(Zn, n),
-		pouring: V(Qn, n),
-		rainy: V($n, n),
-		snowy: V(er, n),
-		"snowy-rainy": V(tr, n),
-		sunny: V(nr, n),
-		windy: V(rr, n),
-		"windy-variant": V(ir, n),
-		exceptional: V(qn, n)
+		"clear-night": U(oc, n),
+		cloudy: U(ec, n),
+		fog: U(tc, n),
+		hail: U(nc, n),
+		lightning: U(ic, n),
+		"lightning-rainy": U(ac, n),
+		partlycloudy: U(sc, n),
+		pouring: U(cc, n),
+		rainy: U(lc, n),
+		snowy: U(uc, n),
+		"snowy-rainy": U(dc, n),
+		sunny: U(fc, n),
+		windy: U(pc, n),
+		"windy-variant": U(mc, n),
+		exceptional: U(rc, n)
 	}, o = {
-		"clear-night": B("mdi:weather-night", n),
-		cloudy: B("mdi:weather-cloudy", n),
-		fog: B("mdi:weather-fog", n),
-		hail: B("mdi:weather-hail", n),
-		lightning: B("mdi:weather-lightning", n),
-		"lightning-rainy": B("mdi:weather-lightning-rainy", n),
-		partlycloudy: B("mdi:weather-partly-cloudy", n),
-		pouring: B("mdi:weather-pouring", n),
-		rainy: B("mdi:weather-rainy", n),
-		snowy: B("mdi:weather-snowy", n),
-		"snowy-rainy": B("mdi:weather-snowy-rainy", n),
-		sunny: B("mdi:weather-sunny", n),
-		windy: B("mdi:weather-windy", n),
-		"windy-variant": B("mdi:weather-windy-variant", n),
-		exceptional: B("mdi:weather-hurricane", n)
+		"clear-night": H("mdi:weather-night", n),
+		cloudy: H("mdi:weather-cloudy", n),
+		fog: H("mdi:weather-fog", n),
+		hail: H("mdi:weather-hail", n),
+		lightning: H("mdi:weather-lightning", n),
+		"lightning-rainy": H("mdi:weather-lightning-rainy", n),
+		partlycloudy: H("mdi:weather-partly-cloudy", n),
+		pouring: H("mdi:weather-pouring", n),
+		rainy: H("mdi:weather-rainy", n),
+		snowy: H("mdi:weather-snowy", n),
+		"snowy-rainy": H("mdi:weather-snowy-rainy", n),
+		sunny: H("mdi:weather-sunny", n),
+		windy: H("mdi:weather-windy", n),
+		"windy-variant": H("mdi:weather-windy-variant", n),
+		exceptional: H("mdi:weather-hurricane", n)
 	}, s = {
-		"clear-night": x`<img src="${kn}" style="font-size:${n}" />`,
-		cloudy: x`<img src="${An}" style="font-size:${n}" />`,
-		fog: x`<img src="${Nn}" style="font-size:${n}" />`,
-		hail: x`<img src="${Pn}" style="font-size:${n}" />`,
-		lightning: x`<img src="${In}" style="font-size:${n}" />`,
-		"lightning-rainy": x`<img src="${Fn}" style="font-size:${n}" />`,
-		partlycloudy: x`<img
-      src="${r ? jn : Mn}"
+		"clear-night": C`<img src="${rs}" style="font-size:${n}" />`,
+		cloudy: C`<img src="${is}" style="font-size:${n}" />`,
+		fog: C`<img src="${ss}" style="font-size:${n}" />`,
+		hail: C`<img src="${cs}" style="font-size:${n}" />`,
+		lightning: C`<img src="${us}" style="font-size:${n}" />`,
+		"lightning-rainy": C`<img src="${ls}" style="font-size:${n}" />`,
+		partlycloudy: C`<img
+      src="${r ? as : os}"
       style="font-size:${n}"
     />`,
-		pouring: x`<img src="${Un}" style="font-size:${n}" />`,
-		rainy: x`<img src="${Ln}" style="font-size:${n}" />`,
-		snowy: x`<img src="${Rn}" style="font-size:${n}" />`,
-		"snowy-rainy": x`<img src="${zn}" style="font-size:${n}" />`,
-		sunny: x`<img src="${Hn}" style="font-size:${n}" />`,
-		windy: x`<img src="${Vn}" style="font-size:${n}" />`,
-		"windy-variant": x`<img src="${Vn}" style="font-size:${n}" />`,
-		exceptional: x`<img src="${Bn}" style="font-size:${n}" />`
+		pouring: C`<img src="${_s}" style="font-size:${n}" />`,
+		rainy: C`<img src="${ds}" style="font-size:${n}" />`,
+		snowy: C`<img src="${fs}" style="font-size:${n}" />`,
+		"snowy-rainy": C`<img src="${ps}" style="font-size:${n}" />`,
+		sunny: C`<img src="${gs}" style="font-size:${n}" />`,
+		windy: C`<img src="${hs}" style="font-size:${n}" />`,
+		"windy-variant": C`<img src="${hs}" style="font-size:${n}" />`,
+		exceptional: C`<img src="${ms}" style="font-size:${n}" />`
 	};
-	return t === "mdi" ? o[i] || B("mdi:weather-sunny", n) : t === "mdiAsSVG" ? a[i] || x`<img src="${"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e"}" />` : s[i] || x`<img src="${"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e"}" />`;
-}, or = (e, t) => e?.states[t], sr = (e, t) => {
-	let n = /* @__PURE__ */ new Date(), r = or(e, t.entity), i = or(e, t.sun_entity || "sun.sun");
+	return t === "mdi" ? o[i] || H("mdi:weather-sunny", n) : t === "mdiAsSVG" ? a[i] || C`<img src="${"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e"}" />` : s[i] || C`<img src="${"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='a'%20x1='26.75'%20x2='37.25'%20y1='22.91'%20y2='41.09'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='.45'%20stop-color='%23fbbf24'/%3e%3cstop%20offset='1'%20stop-color='%23f59e0b'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle%20cx='32'%20cy='32'%20r='10.5'%20fill='url(%23a)'%20stroke='%23f8af18'%20stroke-miterlimit='10'%20stroke-width='.5'/%3e%3cpath%20fill='none'%20stroke='%23fbbf24'%20stroke-linecap='round'%20stroke-miterlimit='10'%20stroke-width='3'%20d='M32%2015.71V9.5m0%2045v-6.21m11.52-27.81l4.39-4.39M16.09%2047.91l4.39-4.39m0-23l-4.39-4.39m31.82%2031.78l-4.39-4.39M15.71%2032H9.5m45%200h-6.21'%3e%3canimateTransform%20attributeName='transform'%20dur='45s'%20repeatCount='indefinite'%20type='rotate'%20values='0%2032%2032;%20360%2032%2032'/%3e%3c/path%3e%3c/svg%3e"}" />`;
+}, gc = (e, t) => e?.states[t], _c = (e, t) => {
+	let n = /* @__PURE__ */ new Date(), r = gc(e, t.entity), i = gc(e, t.sun_entity || "sun.sun");
 	if (i?.state === "above_horizon") return !0;
 	if (i?.state === "below_horizon") return !1;
 	let a = null, o = null;
@@ -4175,7 +4172,7 @@ var kn = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewB
 	}
 	return !a || !o || n >= a && n < o;
 };
-function H(e) {
+function W(e) {
 	let t = window;
 	t.customCards = t.customCards || [], t.customCards.push({
 		...e,
@@ -4183,7 +4180,7 @@ function H(e) {
 	});
 }
 // node_modules/marked/lib/marked.esm.js
-function cr() {
+function el() {
 	return {
 		async: !1,
 		breaks: !1,
@@ -4197,40 +4194,40 @@ function cr() {
 		walkTokens: null
 	};
 }
-var lr = cr();
-function ur(e) {
-	lr = e;
+var tl = el();
+function nl(e) {
+	tl = e;
 }
-var dr = { exec: () => null };
-function fr(e) {
+var rl = { exec: () => null };
+function il(e) {
 	let t = [];
 	return (n) => {
 		let r = Math.max(0, Math.min(3, n - 1)), i = t[r];
 		return i || (i = e(r), t[r] = i), i;
 	};
 }
-function U(e, t = "") {
+function G(e, t = "") {
 	let n = typeof e == "string" ? e : e.source, r = {
 		replace: (e, t) => {
 			let i = typeof t == "string" ? t : t.source;
-			return i = i.replace(W.caret, "$1"), n = n.replace(e, i), r;
+			return i = i.replace(K.caret, "$1"), n = n.replace(e, i), r;
 		},
 		getRegex: () => new RegExp(n, t)
 	};
 	return r;
 }
-var pr = ((e = "") => {
+var al = ((e = "") => {
 	try {
 		return !!RegExp("(?<=1)(?<!1)" + e);
 	} catch {
 		return !1;
 	}
-})(), W = {
+})(), ol = "^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)", K = {
 	codeRemoveIndent: /^(?: {0,3}\t| {1,4})/gm,
-	listInterruptsParagraph: /^ {0,3}(?:[*+-]|1[.)])[ \t]+[^ \t\n]/,
+	listInterruptsParagraph: /^ {0,3}(?:[*+-]|0{0,8}1[.)])[ \t]+[^ \t\n]/,
 	outputLinkReplace: /\\([\[\]])/g,
-	indentCodeCompensation: /^(\s+)(?:```)/,
-	beginningSpace: /^\s+/,
+	indentCodeCompensation: /^( {1,3})(?:`{3}|~{3})/,
+	beginningSpace: /^[ \t]{1,3}/,
 	endingHash: /#$/,
 	startingSpaceChar: /^ /,
 	endingSpaceChar: / $/,
@@ -4240,20 +4237,28 @@ var pr = ((e = "") => {
 	tabCharGlobal: /\t/g,
 	leadingSpaceTab: /^[ \t]+/,
 	multipleSpaceGlobal: /\s+/g,
+	multipleSpaceTabGlobal: /[ \t\r\n]+/g,
 	blankLine: /^[ \t]*$/,
 	doubleBlankLine: /\n[ \t]*\n[ \t]*$/,
+	textIndentedContinuation: /^(?:\n(?: {4}| {0,3}\t)[ \t]*[^ \t\n][^\n]*)+/,
 	blockquoteStart: /^ {0,3}>/,
 	blockquoteSetextReplace: /\n {0,3}((?:=+|-+)[ \t]*)(?=\n|$)/g,
 	blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm,
 	blockquoteMarkerWhitespace: /^( {0,3}>)(\t[ \t]*)/gm,
+	blockquoteFenceOpen: /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/,
+	blockquoteFenceClose: /^ {0,3}(`{3,}|~{3,})[ \t]*$/,
+	blockquoteListItemStart: /^ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)/,
 	nestedBlockMarker: /^ {0,3}(?:(?:[*+-]|\d{1,9}[.)])(?: |$)|> ?)/,
+	listSetextUnderline: /^ {0,3}(?:=+|-+)[ \t]*$/,
 	listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g,
 	listIsTask: /^\[[ xX]\][ \t]+\S/,
 	listReplaceTask: /^\[[ xX]\][ \t]+/,
 	listTaskCheckbox: /\[[ xX]\]/,
 	anyLine: /\n.*\n/,
 	hrefBrackets: /^<(.*)>$/,
+	tableHeader: RegExp(ol + "(?:\\n|$)"),
 	tableDelimiter: /[:|]/,
+	tableContent: /[^ \t\r\n]/,
 	tableAlignChars: /^\||\| *$/g,
 	tableRowBlankLine: /\n[ \t]*$/,
 	tableAlignRight: /^ *-+: *$/,
@@ -4283,136 +4288,149 @@ var pr = ((e = "") => {
 	notSpaceStart: /^\S*/,
 	endingNewline: /\n$/,
 	listItemRegex: (e) => RegExp(`^( {0,3}${e})((?:[	 ][^\\n]*)?(?:\\n|$))`),
-	nextBulletRegex: fr((e) => RegExp(`^ {0,${e}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)),
-	hrRegex: fr((e) => RegExp(`^ {0,${e}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)),
-	fencesBeginRegex: fr((e) => RegExp(`^ {0,${e}}(?:\`\`\`|~~~)`)),
-	headingBeginRegex: fr((e) => RegExp(`^ {0,${e}}#{1,6}(?:\\s|$)`)),
-	pedanticHeadingBeginRegex: fr((e) => RegExp(`^ {0,${e}}#`)),
-	htmlBeginRegex: fr((e) => RegExp(`^ {0,${e}}(?:</?(?:${br})(?:[ \\t]+|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")),
-	blockquoteBeginRegex: fr((e) => RegExp(`^ {0,${e}}>`)),
-	nestedContainerMarkers: /^(?: {0,3}(?:(?:[*+-]|\d{1,9}[.)])[ \t]+|>[ \t]?))+/
-}, mr = /^(?:[ \t]*(?:\n|$))+/, hr = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/, gr = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*) *(?=\n|$)|$)/, _r = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/, vr = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/, yr = / {0,3}(?:[*+-]|\d{1,9}[.)])/, br = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul", xr = U(" {0,3}(?:</?(?:tag)(?:[ \\t]+|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", br).getRegex(), Sr = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |fences|blockquote|heading|hr|html|table))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/, Cr = U(Sr).replace(/bull/g, yr).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/\|table/g, "").replace(/html/g, xr).getRegex(), wr = U(Sr).replace(/bull/g, yr).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).replace(/html/g, xr).getRegex(), Tr = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/, Er = /^[^\n]+/, Dr = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/, Or = U(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<(?:\\.|[^\n<>\\])*>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", Dr).replace("title", /(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\\n]|\n(?!\n))*'|\((?:\\[\s\S]|[^()\\])*\))/).getRegex(), kr = U(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, yr).getRegex(), Ar = /<!--(?:-?>|[\s\S]*?(?:-->|$))/, jr = U("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*?[ \\t]*/?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", Ar).replace("tag", br).replace("attribute", /[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?/).getRegex(), Mr = (e) => U(Tr).replace("hr", _r).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", e).replace("html", xr).getRegex(), Nr = Mr(/ {0,3}(?:[*+-]|1[.)])[ \t]+[^ \t\n]/), Pr = Mr(/ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/), Fr = {
-	blockquote: U(/^( {0,3}> ?(?:(?![ \t]*(?:\n|$))(paragraph)|[^\n]*)(?:\n|$))+/).replace("paragraph", Pr).getRegex(),
-	code: hr,
-	def: Or,
-	fences: gr,
-	heading: vr,
-	hr: _r,
-	html: jr,
-	lheading: Cr,
-	list: kr,
-	newline: mr,
-	paragraph: Nr,
-	table: dr,
-	text: Er
-}, Ir = U("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr", _r).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html", xr).getRegex(), Lr = {
-	...Fr,
-	lheading: wr,
-	table: Ir,
-	paragraph: U(Tr).replace("hr", _r).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", Ir).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]+[^ \\t\\n]").replace("html", xr).getRegex()
-}, Rr = {
-	...Fr,
-	html: U("^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))").replace("comment", Ar).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),
+	nextBulletRegex: il((e) => RegExp(`^ {0,${e}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)),
+	hrRegex: il((e) => RegExp(`^ {0,${e}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)),
+	fencesBeginRegex: il((e) => RegExp(`^ {0,${e}}(?:\`{3,}(?=[^\`\\n]*(?:\\n|$))|~~~)`)),
+	headingBeginRegex: il((e) => RegExp(`^ {0,${e}}#{1,6}(?:[ \\t\\n]|$)`)),
+	pedanticHeadingBeginRegex: il((e) => RegExp(`^ {0,${e}}#`)),
+	htmlBeginRegex: il((e) => RegExp(`^ {0,${e}}(?:</?(?:${ml})(?:[ \\t]+|\\n|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")),
+	blockquoteBeginRegex: il((e) => RegExp(`^ {0,${e}}>`)),
+	nestedContainerMarkers: /^(?: {0,3}(?:(?:[*+-]|\d{1,9}[.)])[ \t]+|>[ \t]?))+/,
+	listTextInterrupt: /^(?:[><]|#{1,6}(?:[ \t]|$)|```|~~~|(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)|(?:=+|-+)[ \t]*$|(?:[-*_][ \t]*){3,}$)|\|/
+}, sl = /^(?:[ \t]*(?:\n|$))+/, cl = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/, ll = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*)[ \t]*(?=\n|$)|$)/, ul = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/, dl = /^ {0,3}(#{1,6})(?=[ \t\n]|$)(.*)(?:\n+|$)/, fl = / {0,3}#{1,6}(?:[ \t\n]|$)/, pl = / {0,3}(?:[*+-]|\d{1,9}[.)])/, ml = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul", hl = G(" {0,3}(?:</?(?:tag)(?:[ \\t]+|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", ml).getRegex(), gl = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?![ \t]*\n|bull |fences|blockquote|heading|hr|html|table))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/, _l = (e) => G(gl).replace(/bull/g, pl).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, e).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/\|table/g, "").replace(/html/g, hl).getRegex(), eu = _l(fl), tu = G(gl).replace(/bull/g, pl).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, fl).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).replace(/html/g, hl).getRegex(), nu = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/, ru = /^[^\n]+/, iu = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/, au = G(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<(?:\\.|[^\n<>\\])*>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", iu).replace("title", /(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\\n]|\n(?!\n))*'|\((?:\\[\s\S]|[^()\\])*\))/).getRegex(), ou = G(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, pl).getRegex(), su = /<!--(?:-?>|[\s\S]*?(?:-->|$))/, cu = G("^ {0,3}(?:<(script|pre|style|textarea)(?:[\\s>]|$)[\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*?[ \\t]*/?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", su).replace("tag", ml).replace("attribute", /[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?/).getRegex(), lu = (e, t = fl) => G(nu).replace("hr", ul).replace("heading", t).replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", e).replace("html", hl).getRegex(), uu = lu(K.listInterruptsParagraph), du = / {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/, fu = lu(du), pu = / {0,3}> ?(?:(?!blank)(paragraph)|[^\n]*)(?:\n|$)/, mu = (e) => G(/^(first)(?:next)*/).replace("first", G(pu).replace("blank", /[ \t]*(?:\n|$)| {4}/).getRegex()).replace("next", G(pu).replace("blank", /[ \t]*(?:\n|$)/).getRegex()).replace(/paragraph/g, e).getRegex(), hu = {
+	blockquote: mu(fu),
+	code: cl,
+	def: au,
+	fences: ll,
+	heading: dl,
+	hr: ul,
+	html: cu,
+	lheading: eu,
+	lheadingAfterDef: G(eu).replace("(?: {4}| {0,3}\\t)|", "").getRegex(),
+	list: ou,
+	newline: sl,
+	paragraph: uu,
+	table: rl,
+	text: ru
+}, gu = G(ol + "(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr", ul).replace("heading", fl).replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|0{0,8}1[.)])[ \\t]").replace("html", hl).getRegex(), _u = {
+	...hu,
+	lheading: tu,
+	lheadingAfterDef: G(tu).replace("(?: {4}| {0,3}\\t)|", "").getRegex(),
+	table: gu,
+	paragraph: G(nu).replace("hr", ul).replace("heading", fl).replace("|lheading", "").replace("table", K.tableHeader).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", K.listInterruptsParagraph).replace("html", hl).getRegex()
+}, ed = / {0,3}#{1,6}(?:\s|$)/, td = _l(ed), nd = {
+	...hu,
+	blockquote: mu(lu(du, ed)),
+	html: G("^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))").replace("comment", su).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),
 	def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,
 	heading: /^(#{1,6})(.*)(?:\n+|$)/,
-	fences: dr,
+	fences: rl,
 	lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,
-	paragraph: U(Tr).replace("hr", _r).replace("heading", " *#{1,6} *[^\n]").replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").replace("lheading", Cr).getRegex()
-}, zr = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/, Br = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/, Vr = /^( {2,}|\\)\n(?!\s*$)[ \t]*/, Hr = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/, Ur = /[\p{P}\p{S}]/u, Wr = /[\s\p{P}\p{S}]/u, Gr = /[^\s\p{P}\p{S}]/u, Kr = U(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, Wr).getRegex(), qr = /[\p{Pi}\p{Ps}"']/u, Jr = /(?!~)[\p{P}\p{S}]/u, Yr = /(?!~)[\s\p{P}\p{S}]/u, Xr = /(?:[^\s\p{P}\p{S}]|~)/u, Zr = U(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", pr ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )[^<>]*?>/).getRegex(), Qr = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/, $r = U(Qr, "u").replace(/punct/g, Ur).getRegex(), ei = U(Qr, "u").replace(/punct/g, Jr).getRegex(), ti = U(/^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/, "u").replace(/openQuote/g, qr).replace(/punct/g, Ur).getRegex(), ni = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)", ri = U(ni, "gu").replace(/notPunctSpace/g, Gr).replace(/punctSpace/g, Wr).replace(/punct/g, Ur).getRegex(), ii = U(ni, "gu").replace(/notPunctSpace/g, Xr).replace(/punctSpace/g, Yr).replace(/punct/g, Jr).getRegex(), ai = U("^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, Gr).replace(/punctSpace/g, Wr).replace(/punct/g, Ur).getRegex(), oi = U("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, Gr).replace(/punctSpace/g, Wr).replace(/punct/g, Ur).getRegex(), si = U("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, Gr).replace(/punctSpace/g, Wr).replace(/punct/g, Ur).getRegex(), ci = U(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, Ur).getRegex(), li = U("^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, Gr).replace(/punctSpace/g, Wr).replace(/punct/g, Ur).getRegex(), ui = U(/\\(punct)/, "gu").replace(/punct/g, Ur).getRegex(), di = U(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, Ur).getRegex(), fi = U(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(), pi = U(Ar).replace("(?:-->|$)", "-->").getRegex(), mi = U("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", pi).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(), hi = /\[(?:\\[\s\S]|[^\[\]\\])*\]/, gi = U(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", hi).getRegex(), _i = U(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", gi).replace("href", /<(?:\\.|[^\n<>\\])*>|(?!<)[^ \t\n\x00-\x1f]+|(?=\))/).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^)\\])*\)/).getRegex(), vi = U(/^!?\[(label)\]\[(ref)\]/).replace("label", gi).replace("ref", Dr).getRegex(), yi = U(/^!?\[(ref)\](?:\[\])?/).replace("ref", Dr).getRegex(), bi = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/, xi = U(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", hi).getRegex(), Si = U("reflink|nolink(?!\\()", "g").replace("reflink", U(/^!?\[(label)\]\[(ref)\]/).replace("label", xi).replace("ref", bi).getRegex()).replace("nolink", U(/^!?\[(ref)\](?:\[\])?/).replace("ref", bi).getRegex()).getRegex(), Ci = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/, wi = U(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, /[A-Za-z0-9._+-]+@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), Ti = {
-	_backpedal: dr,
-	anyPunctuation: ui,
-	anyPunctuationOutsideCode: di,
-	autolink: fi,
-	blockSkip: Zr,
-	br: Vr,
-	code: Br,
-	del: dr,
-	delLDelim: dr,
-	delRDelim: dr,
-	emStrongLDelim: $r,
-	emStrongRDelimAst: ri,
-	emStrongRDelimUnd: oi,
-	escape: zr,
-	link: _i,
-	nolink: yi,
-	punctuation: Kr,
-	reflink: vi,
-	reflinkSearch: Si,
-	tag: mi,
-	text: Hr,
-	url: dr
-}, Ei = {
-	...Ti,
-	emStrongLDelim: ti,
-	emStrongRDelimAst: ai,
-	emStrongRDelimUnd: si,
-	link: U(/^!?\[(label)\]\((.*?)\)/).replace("label", gi).getRegex(),
-	reflink: U(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", gi).getRegex()
-}, Di = {
-	...Ti,
-	emStrongRDelimAst: ii,
-	emStrongLDelim: ei,
-	delLDelim: ci,
-	delRDelim: li,
-	url: U(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", wi).replace("protocol", Ci).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(),
+	paragraph: G(nu).replace("hr", ul).replace("heading", " *#{1,6} *[^\n]").replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").replace("lheading", td).getRegex()
+}, rd = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/, id = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/, ad = /^( {2,}|\\)\n(?!\s*$)[ \t]*/, od = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/, sd = /[\p{P}\p{S}]/u, cd = /[\s\p{P}\p{S}]/u, ld = /[^\s\p{P}\p{S}]/u, ud = G(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, cd).getRegex(), dd = /[\p{Pi}\p{Ps}"']/u, fd = /(?!~)[\p{P}\p{S}]/u, pd = /(?!~)[\s\p{P}\p{S}]/u, md = /(?:[^\s\p{P}\p{S}]|~)/u, hd = G(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", al ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )[^<>]*?>/).getRegex(), gd = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/, _d = G(gd, "u").replace(/punct/g, sd).getRegex(), ef = G(gd, "u").replace(/punct/g, fd).getRegex(), tf = G(/^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/, "u").replace(/openQuote/g, dd).replace(/punct/g, sd).getRegex(), nf = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)", rf = G(nf, "gu").replace(/notPunctSpace/g, ld).replace(/punctSpace/g, cd).replace(/punct/g, sd).getRegex(), af = G(nf, "gu").replace(/\(\?=\[\\s\]\|\$\)/g, "(?=~*(?:[\\s]|$))").replace(/\(\?=punctSpace\|\$\)/g, "(?=~*(?:punctSpace|$))").replace(/\(\?=notPunctSpace\)/g, `(?=~*${ld.source})`).replace(/\(\?=punct\)/g, "(?=~*punct)").replace(/notPunctSpace/g, md).replace(/punctSpace/g, pd).replace(/punct/g, fd).getRegex(), of = G("^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, ld).replace(/punctSpace/g, cd).replace(/punct/g, sd).getRegex(), sf = G("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, ld).replace(/punctSpace/g, cd).replace(/punct/g, sd).getRegex(), cf = G("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, ld).replace(/punctSpace/g, cd).replace(/punct/g, sd).getRegex(), lf = G(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, sd).getRegex(), uf = G("^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)", "gu").replace(/notPunctSpace/g, ld).replace(/punctSpace/g, cd).replace(/punct/g, sd).getRegex(), df = G(/\\(punct)/, "gu").replace(/punct/g, sd).getRegex(), ff = G(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, sd).getRegex(), pf = G(/^<(scheme:[^ \x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(), mf = G(su).replace("(?:-->|$)", "-->").getRegex(), hf = G("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", mf).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(), gf = /\[(?:\\[\s\S]|[^\[\]\\])*\]/, _f = G(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", gf).getRegex(), ep = /\\[^ \t\n\x00-\x1f]|\\(?=[ \t\n])|[^ \t\n\x00-\x1f\\()]/, tp = G(/\((?:char)*\)/).replace("char", ep).getRegex(), np = G(/\((?:char|p1)*\)/).replace("char", ep).replace("p1", tp).getRegex(), rp = G(/\((?:char|p2)*\)/).replace("char", ep).replace("p2", np).getRegex(), ip = G(/(?!<)(?:char|p3)+/).replace("char", ep).replace("p3", rp).getRegex(), ap = G(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", _f).replace("href", G(/<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))/).replace("bareHref", ip).getRegex()).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)/).getRegex(), op = G(/^!?\[(label)\]\[(ref)\]/).replace("label", _f).replace("ref", iu).getRegex(), sp = G(/^!?\[(ref)\](?:\[\])?/).replace("ref", iu).getRegex(), cp = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/, lp = G(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", gf).getRegex(), up = G("reflink|nolink(?!\\()", "g").replace("reflink", G(/^!?\[(label)\]\[(ref)\]/).replace("label", lp).replace("ref", cp).getRegex()).replace("nolink", G(/^!?\[(ref)\](?:\[\])?/).replace("ref", cp).getRegex()).getRegex(), dp = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/, fp = G(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, /[A-Za-z0-9._+-]+@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), pp = {
+	_backpedal: rl,
+	anyPunctuation: df,
+	anyPunctuationOutsideCode: ff,
+	autolink: pf,
+	blockSkip: hd,
+	br: ad,
+	code: id,
+	del: rl,
+	delLDelim: rl,
+	delRDelim: rl,
+	emStrongLDelim: _d,
+	emStrongRDelimAst: rf,
+	emStrongRDelimUnd: sf,
+	escape: rd,
+	link: ap,
+	nolink: sp,
+	punctuation: ud,
+	reflink: op,
+	reflinkSearch: up,
+	tag: hf,
+	text: od,
+	url: rl
+}, mp = {
+	...pp,
+	emStrongLDelim: tf,
+	emStrongRDelimAst: of,
+	emStrongRDelimUnd: cf,
+	link: G(/^!?\[(label)\]\((.*?)\)/).replace("label", _f).getRegex(),
+	reflink: G(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _f).getRegex()
+}, hp = {
+	...pp,
+	emStrongRDelimAst: af,
+	emStrongLDelim: ef,
+	delLDelim: lf,
+	delRDelim: uf,
+	url: G(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", fp).replace("protocol", dp).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(),
 	_backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,
 	del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/,
-	text: U(/^(?:[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@))))/).replace("protocol", Ci).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", pr ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex()
-}, Oi = {
-	...Di,
-	br: U(Vr).replace("{2,}", "*").getRegex(),
-	text: U(Di.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex()
-}, ki = {
-	normal: Fr,
-	gfm: Lr,
-	pedantic: Rr
-}, Ai = {
-	normal: Ti,
-	gfm: Di,
-	breaks: Oi,
-	pedantic: Ei
-}, ji = {
+	text: G(/^(?:[A-Za-z0-9.+-]+(?=@)|[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocolStart(?:protocol):\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@))))/).replace("protocolStart", al ? "(?<![a-zA-Z])" : "").replace("protocol", dp).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", al ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex()
+}, gp = {
+	...hp,
+	br: G(ad).replace("{2,}", "*").getRegex(),
+	text: G(hp.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex()
+}, _p = {
+	normal: hu,
+	gfm: _u,
+	pedantic: nd
+}, em = {
+	normal: pp,
+	gfm: hp,
+	breaks: gp,
+	pedantic: mp
+}, tm = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
-}, Mi = (e) => ji[e];
-function G(e, t) {
+}, nm = (e) => tm[e];
+function q(e, t) {
 	if (t) {
-		if (W.escapeTest.test(e)) return e.replace(W.escapeReplace, Mi);
-	} else if (W.escapeTestNoEncode.test(e)) return e.replace(W.escapeReplaceNoEncode, Mi);
+		if (K.escapeTest.test(e)) return e.replace(K.escapeReplace, nm);
+	} else if (K.escapeTestNoEncode.test(e)) return e.replace(K.escapeReplaceNoEncode, nm);
 	return e;
 }
-function Ni(e) {
-	return W.numericCharacterReference.test(e) ? e.replace(W.numericCharacterReferenceOrAmpersand, (e, t, n) => {
+function rm(e) {
+	return K.numericCharacterReference.test(e) ? e.replace(K.numericCharacterReferenceOrAmpersand, (e, t, n) => {
 		if (t === void 0 && n === void 0) return "&amp;";
 		let r = t === void 0 ? Number.parseInt(n, 16) : Number.parseInt(t, 10);
 		return r === 0 || r > 1114111 || r >= 55296 && r <= 57343 ? "�" : r === 38 ? "&amp;" : String.fromCodePoint(r);
 	}) : e;
 }
-function Pi(e) {
+function im(e) {
 	try {
-		e = encodeURI(e).replace(W.percentDecode, "%");
+		e = encodeURI(e).replace(K.percentDecode, "%");
 	} catch {
 		return null;
 	}
 	return e;
 }
-function Fi(e, t) {
-	let n = e.replace(W.findPipe, (e, t, n) => {
+function am(e, t) {
+	let n = e.replace(K.findPipe, (e, t, n) => {
 		let r = !1, i = t;
 		for (; --i >= 0 && n[i] === "\\";) r = !r;
 		return r ? "|" : " |";
-	}).split(W.splitPipe), r = 0;
-	if (n[0].trim() || n.shift(), n.length > 0 && !n.at(-1)?.trim() && n.pop(), t) {
+	}).split(K.splitPipe), r = 0;
+	if (K.tableContent.test(n[0]) || n.shift(), n.length > 0 && !K.tableContent.test(n[n.length - 1]) && n.pop(), t) {
 		if (n.length > t) n.splice(t);
 		else for (; n.length < t;) n.push("");
 	}
-	for (; r < n.length; r++) n[r] = n[r].trim().replace(W.slashPipe, "|");
+	for (; r < n.length; r++) {
+		let e = n[r], t = e.search(K.tableContent);
+		if (t === -1) {
+			n[r] = "";
+			continue;
+		}
+		let i = e.length;
+		for (; !K.tableContent.test(e[i - 1]);) i--;
+		n[r] = e.slice(t, i).replace(K.slashPipe, "|");
+	}
 	return n;
 }
-function Ii(e, t, n) {
+function om(e, t, n) {
 	let r = e.length;
 	if (r === 0) return "";
 	let i = 0;
@@ -4424,24 +4442,25 @@ function Ii(e, t, n) {
 	}
 	return e.slice(0, r - i);
 }
-function Li(e) {
+function sm(e) {
 	let t = e.split("\n"), n = t.length - 1;
-	for (; n >= 0 && W.blankLine.test(t[n]);) n--;
+	for (; n >= 0 && K.blankLine.test(t[n]);) n--;
 	return t.length - n <= 2 ? e : t.slice(0, n + 1).join("\n");
 }
-function Ri(e) {
-	return e.trim().replace(W.multipleSpaceGlobal, " ").toLowerCase().toUpperCase().toLowerCase();
+function cm(e, t = !1) {
+	let n = t ? K.multipleSpaceGlobal : K.multipleSpaceTabGlobal;
+	return e.trim().replace(n, " ").toLowerCase().toUpperCase().toLowerCase();
 }
-function zi(e, t) {
+function lm(e, t) {
 	if (e.indexOf(t[0]) === -1 && e.indexOf(t[1]) === -1) return -1;
 	let n = 0;
 	for (let r = 0; r < e.length; r++) if (e[r] === "\\") r++;
 	else if (e[r] === t[0]) n++;
-	else if (e[r] === t[1] && (n--, n < 0)) return r;
+	else if (e[r] === t[1] && --n < 0) return r;
 	return n > 0 ? -2 : -1;
 }
-var Bi = /* @__PURE__ */ new WeakMap();
-function Vi(e) {
+var um = /* @__PURE__ */ new WeakMap();
+function dm(e) {
 	let t = {
 		"*": -1,
 		_: -1
@@ -4459,23 +4478,23 @@ function Vi(e) {
 		lastPossibleDelCloserIndex: n
 	};
 }
-function Hi(e, t) {
-	let n = Vi(t), r = Bi.get(e);
-	r ? r.push(n) : Bi.set(e, [n]);
+function fm(e, t) {
+	let n = dm(t), r = um.get(e);
+	r ? r.push(n) : um.set(e, [n]);
 }
-function Ui(e) {
-	let t = Bi.get(e);
-	t && (t.pop(), t.length === 0 && Bi.delete(e));
+function pm(e) {
+	let t = um.get(e);
+	t && (t.pop(), t.length === 0 && um.delete(e));
 }
-function Wi(e, t, n) {
-	let r = Bi.get(e)?.at(-1);
-	return r && r.maskedSrc === t ? r.lastPossibleEmStrongCloserIndex[n] : Vi(t).lastPossibleEmStrongCloserIndex[n];
+function mm(e, t, n) {
+	let r = um.get(e)?.at(-1);
+	return r && r.maskedSrc === t ? r.lastPossibleEmStrongCloserIndex[n] : dm(t).lastPossibleEmStrongCloserIndex[n];
 }
-function Gi(e, t) {
-	let n = Bi.get(e)?.at(-1);
-	return n && n.maskedSrc === t ? n.lastPossibleDelCloserIndex : Vi(t).lastPossibleDelCloserIndex;
+function hm(e, t) {
+	let n = um.get(e)?.at(-1);
+	return n && n.maskedSrc === t ? n.lastPossibleDelCloserIndex : dm(t).lastPossibleDelCloserIndex;
 }
-function Ki(e, t = 0) {
+function gm(e, t = 0) {
 	let n = t, r = "";
 	for (let t of e) if (t === "	") {
 		let e = 4 - n % 4;
@@ -4483,7 +4502,54 @@ function Ki(e, t = 0) {
 	} else r += t, n++;
 	return r;
 }
-function qi(e, t) {
+function _m(e) {
+	let t, n = !1;
+	return e.map((e) => {
+		if (n) return e;
+		let { depth: r, expanded: i, keptIndent: a, content: o } = eh(e, t?.depth ?? 1 / 0);
+		if (t?.depth !== r && (t = void 0), t) {
+			let e = K.blockquoteFenceClose.exec(o)?.[1];
+			return !e || e[0] !== t.marker[0] || e.length < t.marker.length ? a : (t = void 0, i);
+		}
+		if (n = K.blockquoteListItemStart.test(o)) return e;
+		let s = K.blockquoteFenceOpen.exec(o)?.[1];
+		return s && (t = {
+			marker: s,
+			depth: r
+		}), i;
+	}).join("\n");
+}
+function eh(e, t) {
+	let n = 0, r = 0, i = 0, a = 0, o = "";
+	for (; i < t;) {
+		let t = n, s = r;
+		for (; e[t] === " " || e[t] === "	";) s += th(e[t], s), t++;
+		if (e[t] !== ">" || s - a > 3) break;
+		o += " ".repeat(s - r) + ">", i++, n = t + 1, r = s + 1, a = e[n] === " " || e[n] === "	" ? r + 1 : r;
+	}
+	if (i === 0) return {
+		depth: i,
+		expanded: e,
+		keptIndent: e,
+		content: e
+	};
+	let s = "", c = "";
+	for (; (e[n] === " " || e[n] === "	") && r < a + 4;) {
+		let t = th(e[n], r);
+		s += " ".repeat(t), c += r < a && t > 1 ? " ".repeat(t) : e[n], r += t, n++;
+	}
+	let l = e.slice(n);
+	return {
+		depth: i,
+		expanded: o + s + l,
+		keptIndent: o + c + l,
+		content: " ".repeat(Math.max(0, r - a)) + l
+	};
+}
+function th(e, t) {
+	return e === "	" ? 4 - t % 4 : 1;
+}
+function nh(e, t) {
 	let n = "";
 	for (let r = 0; r < e.length; r++) {
 		if (e[r] === "`") {
@@ -4497,8 +4563,8 @@ function qi(e, t) {
 	}
 	return n;
 }
-function Ji(e, t, n, r, i) {
-	let a = t.href, o = t.title || null, s = qi(e[1], i), c = e[0].charAt(0) === "!", l = r.state.inLink, u = r.state.linkEmitted, d = r.state.inRawBlock;
+function rh(e, t, n, r, i) {
+	let a = t.href, o = t.title || null, s = nh(e[1], i), c = e[0].charAt(0) === "!", l = r.state.inLink, u = r.state.linkEmitted, d = r.state.inRawBlock;
 	r.state.inLink = !0, r.state.linkEmitted = !1;
 	let f = r.inlineTokens(s), p = r.state.linkEmitted;
 	if (r.state.linkEmitted = u, r.state.inLink = l, !c) {
@@ -4517,18 +4583,27 @@ function Ji(e, t, n, r, i) {
 		tokens: f
 	};
 }
-function Yi(e, t, n) {
-	let r = e.match(n.other.indentCodeCompensation);
-	if (r === null) return t;
-	let i = r[1];
-	return t.split("\n").map((e) => {
-		let t = e.match(n.other.beginningSpace);
-		if (t === null) return e;
-		let [r] = t;
-		return e.slice(Math.min(r.length, i.length));
+function ih(e, t, n, r) {
+	let i = e.match(n.other.indentCodeCompensation);
+	if (i === null) return t;
+	let a = i[1].length;
+	return t.split("\n").map((t) => {
+		let i = t.match(n.other.beginningSpace);
+		if (i === null) return t;
+		let [o] = i, s = o.indexOf("	");
+		if (s !== -1 && s < a) {
+			if (r) return " ".repeat(4 - a) + t.slice(s + 1);
+			if (e[a] === "~") return t;
+		}
+		return t.slice(Math.min(o.length, a));
 	}).join("\n");
 }
-function Xi(e, t, n, r) {
+function ah(e, t, n) {
+	let r = e, i;
+	for (; !t.test(r) && (i = n.other.nestedBlockMarker.exec(r));) r = r.slice(i[0].length);
+	return r;
+}
+function oh(e, t, n, r) {
 	if (!t.includes("<")) return !1;
 	for (let i = 0; i < t.length; i++) {
 		if (t[i] === "\\") {
@@ -4551,12 +4626,12 @@ function Xi(e, t, n, r) {
 	}
 	return !1;
 }
-var Zi = class {
+var sh = class {
 	options;
 	rules;
 	lexer;
 	constructor(e) {
-		this.options = e || lr;
+		this.options = e || tl;
 	}
 	space(e) {
 		let t = this.rules.block.newline.exec(e);
@@ -4566,9 +4641,10 @@ var Zi = class {
 		};
 	}
 	code(e) {
+		if (!this.options.pedantic && this.lexer?.state.lastToken?.type === "def") return;
 		let t = this.rules.block.code.exec(e);
 		if (t) {
-			let e = this.options.pedantic ? t[0] : Li(t[0]);
+			let e = this.options.pedantic ? t[0] : sm(t[0]);
 			return {
 				type: "code",
 				raw: e,
@@ -4580,11 +4656,19 @@ var Zi = class {
 	fences(e) {
 		let t = this.rules.block.fences.exec(e);
 		if (t) {
-			let e = t[0], n = Yi(e, t[3] || "", this.rules);
-			return t[3] !== void 0 && (n === "" || n.endsWith("\n")) && (n += "\n"), {
+			let e = t[0], n = ih(e, t[3] || "", this.rules, this.lexer.state.top && !this.lexer.state.inBlockquote);
+			t[3] !== void 0 && (n === "" || n.endsWith("\n")) && (n += "\n");
+			let r = t[2];
+			if (r) {
+				let e = 0, t = r.length;
+				for (; e < t && (r[e] === " " || r[e] === "	");) e++;
+				for (; t > e && (r[t - 1] === " " || r[t - 1] === "	");) t--;
+				r = r.slice(e, t).replace(this.rules.inline.anyPunctuation, "$1");
+			}
+			return {
 				type: "code",
 				raw: e,
-				lang: t[2] ? t[2].trim().replace(this.rules.inline.anyPunctuation, "$1") : t[2],
+				lang: r,
 				text: n
 			};
 		}
@@ -4594,12 +4678,12 @@ var Zi = class {
 		if (t) {
 			let e = t[2].trim();
 			if (this.rules.other.endingHash.test(e)) {
-				let t = Ii(e, "#");
+				let t = om(e, "#");
 				(this.options.pedantic || !t || this.rules.other.endingSpaceTabChar.test(t)) && (e = t.trim());
 			}
 			return {
 				type: "heading",
-				raw: Ii(t[0], "\n"),
+				raw: om(t[0], "\n"),
 				depth: t[1].length,
 				text: e,
 				tokens: this.lexer.inline(e)
@@ -4610,46 +4694,52 @@ var Zi = class {
 		let t = this.rules.block.hr.exec(e);
 		if (t) return {
 			type: "hr",
-			raw: Ii(t[0], "\n")
+			raw: om(t[0], "\n")
 		};
 	}
 	blockquote(e) {
 		let t = this.rules.block.blockquote.exec(e);
 		if (t) {
-			let e = Ii(t[0], "\n").split("\n"), n = "", r = "", i = [];
+			let e = om(t[0], "\n").split("\n"), n = "", r = "", i = [];
 			for (; e.length > 0;) {
 				let t = !1, a = [], o = 0;
 				for (; o < e.length; o++) if (this.rules.other.blockquoteStart.test(e[o])) a.push(e[o]), t = !0;
 				else if (!t) a.push(e[o]);
 				else break;
 				e = e.slice(o);
-				let s = a.join("\n"), c = s.replace(this.rules.other.blockquoteMarkerWhitespace, (e, t, n) => n.startsWith(" ") ? t + " " + n.slice(1) : t + Ki(n, t.length)).replace(this.rules.other.blockquoteSetextReplace, "\n    $1").replace(this.rules.other.blockquoteSetextReplace2, "");
+				let s = a.join("\n"), c = (this.lexer.state.top && !this.lexer.state.inBlockquote && s.includes("	") ? _m(a) : s).replace(this.rules.other.blockquoteMarkerWhitespace, (e, t, n) => n.startsWith(" ") ? t + " " + n.slice(1) : t + gm(n, t.length)).replace(this.rules.other.blockquoteSetextReplace, "\n    $1").replace(this.rules.other.blockquoteSetextReplace2, "");
 				n = n ? `${n}
 ${s}` : s, r = r ? `${r}
 ${c}` : c;
-				let l = this.lexer.state.top;
-				if (this.lexer.state.top = !0, this.lexer.blockTokens(c, i, !0), this.lexer.state.top = l, e.length === 0) break;
-				let u = i.at(-1);
-				if (u?.type === "code" || u?.type === "heading" || u?.type === "hr" || u?.type === "html" || u?.type === "table") break;
-				if (u?.type === "blockquote") {
-					let t = u, a = e.join("\n"), o = t.raw + "\n" + a.replace(this.rules.other.blockquoteSetextReplace2, ""), s = this.blockquote(o);
-					i[i.length - 1] = s;
-					let c = o.substring(s.raw.length).replace(/^\n/, ""), l = c ? c.split("\n").length : 0, d = l ? e.slice(0, -l) : e;
-					if (d.length > 0 && (n = `${n}
-${d.join("\n")}`), r = r.substring(0, r.length - t.text.length) + s.text, e = e.slice(d.length), e.length > 0 && this.rules.other.blockquoteStart.test(e[0])) continue;
+				let l = this.lexer.state.top, u = this.lexer.state.inBlockquote, d = this.lexer.state.lastToken;
+				if (this.lexer.state.top = !0, this.lexer.state.inBlockquote = !0, this.lexer.blockTokens(c, i, !0), this.lexer.state.top = l, this.lexer.state.inBlockquote = u, e.length === 0) break;
+				let f = i.length - 1;
+				for (; !this.options.pedantic && f >= 0 && i[f].type === "space";) f--;
+				let p = i[f], m = i.slice(f + 1).map((e) => e.raw).join("");
+				if (p?.type === "code" || p?.type === "heading" || p?.type === "hr" || p?.type === "html" || p?.type === "table") break;
+				if (p?.type === "blockquote") {
+					let t = p, a = e.join("\n"), o = t.raw + m + "\n" + a.replace(this.rules.other.blockquoteSetextReplace2, "");
+					this.lexer.state.inBlockquote = !0, this.lexer.state.lastToken = i[f - 1];
+					let s = this.blockquote(o);
+					this.lexer.state.inBlockquote = u, this.lexer.state.lastToken = d, i.splice(f, i.length - f, s);
+					let c = o.substring(s.raw.length).replace(/^\n/, ""), l = c ? c.split("\n").length : 0, h = l ? e.slice(0, -l) : e;
+					if (h.length > 0 && (n = `${n}
+${h.join("\n")}`), r = r.substring(0, r.length - m.length - t.text.length) + s.text, e = e.slice(h.length), e.length > 0 && this.rules.other.blockquoteStart.test(e[0])) continue;
 					break;
 				}
-				if (u?.type === "list") {
-					let t = u, a = t.raw + "\n" + e.join("\n"), o = this.list(a);
-					i[i.length - 1] = o;
-					let s = o.raw.length > t.raw.length ? a.slice(t.raw.length + 1, o.raw.length).split("\n").length : 0;
-					if (s > 0) {
-						let t = e.slice(0, s).join("\n");
+				if (p?.type === "list") {
+					let t = p, a = t.raw + m + "\n" + e.join("\n");
+					this.lexer.state.inBlockquote = !0, this.lexer.state.lastToken = i[f - 1];
+					let o = this.list(a);
+					this.lexer.state.top = l, this.lexer.state.inBlockquote = u, this.lexer.state.lastToken = d, i.splice(f, i.length - f, o);
+					let s = t.raw.length + m.length, c = o.raw.length > s ? a.slice(s + 1, o.raw.length).split("\n").length : 0;
+					if (c > 0) {
+						let t = e.slice(0, c).join("\n");
 						n = `${n}
 ${t}`, r = `${r}
 ${t}`;
 					}
-					if (e = e.slice(s), e.length > 0 && !this.rules.other.blockquoteStart.test(e[0])) break;
+					if (e = e.slice(c), e.length > 0 && !this.rules.other.blockquoteStart.test(e[0])) break;
 				}
 			}
 			return {
@@ -4679,31 +4769,48 @@ ${t}`;
 				if (!(t = s.exec(e)) || this.rules.block.hr.test(e)) break;
 				let l = r();
 				e = e.substring(t[0].length);
-				let u = t[2].split("\n", 1)[0], d = t[1].length, f = this.options.pedantic ? Ki(u, d) : u.replace(this.rules.other.leadingSpaceTab, (e) => Ki(e, d)), p = e.split("\n", 1)[0], m = !f.trim(), h = 0;
-				if (this.options.pedantic ? (h = 2, a = f.trimStart()) : m ? h = d + 1 : (h = f.search(this.rules.other.nonSpaceChar), h = h > 4 ? 1 : h, a = f.slice(h), h += d), m && this.rules.other.blankLine.test(p) && (e = e.substring(p.length + 1), i = !0), !i) {
-					let t = this.rules.other.nextBulletRegex(h), n = this.rules.other.hrRegex(h), r = this.rules.other.fencesBeginRegex(h), i = this.options.pedantic ? this.rules.other.pedanticHeadingBeginRegex(h) : this.rules.other.headingBeginRegex(h), o = this.rules.other.htmlBeginRegex(h), s = this.rules.other.blockquoteBeginRegex(h), c = !1;
+				let u = t[2].split("\n", 1)[0], d = t[1].length, f = this.options.pedantic ? gm(u, d) : u.replace(this.rules.other.leadingSpaceTab, (e) => gm(e, d)), p = e.split("\n", 1)[0], m = !f.trim(), h = 0;
+				if (this.options.pedantic ? (h = 2, a = f.trimStart()) : m ? h = d + 1 : (h = f.search(this.rules.other.nonSpaceChar), h = h > 4 ? 1 : h, a = f.slice(h), f = a, h += d), m && this.rules.other.blankLine.test(p) && (e = e.substring(p.length + 1), i = !0), !i) {
+					let t = this.rules.other.nextBulletRegex(h), n = this.rules.other.hrRegex(h), r = this.rules.other.fencesBeginRegex(h), i = this.options.pedantic ? this.rules.other.pedanticHeadingBeginRegex(h) : this.rules.other.headingBeginRegex(h), o = this.rules.other.htmlBeginRegex(h), s = this.rules.other.blockquoteBeginRegex(h), c = !1, l = this.options.pedantic ? -2 : -1, u = 0, d = 0;
 					for (; e;) {
-						let l = e.split("\n", 1)[0], u;
-						if (p = l, this.options.pedantic ? (p = p.replace(this.rules.other.listReplaceNesting, "  "), u = p) : u = p.replace(this.rules.other.leadingSpaceTab, (e) => Ki(e)), r.test(p) || i.test(p) || o.test(p) || s.test(p) || t.test(p) || n.test(p)) break;
-						if (u.search(this.rules.other.nonSpaceChar) >= h || !p.trim()) a += "\n" + u.slice(h), c = !1;
+						let g = e.split("\n", 1)[0], _;
+						if (p = g, this.options.pedantic ? (p = p.replace(this.rules.other.listReplaceNesting, "  "), _ = p) : _ = p.replace(this.rules.other.leadingSpaceTab, (e) => gm(e)), r.test(p) || i.test(p) || o.test(p) || s.test(p) || t.test(p) || n.test(p)) break;
+						if (_.search(this.rules.other.nonSpaceChar) >= h || !p.trim()) a += "\n" + _.slice(h), c = !1;
 						else {
 							if (m) break;
-							let e = f;
-							if (!this.options.pedantic && !a.includes("\n") && !f.includes("	")) {
-								let t;
-								for (; !n.test(e) && (t = this.rules.other.nestedBlockMarker.exec(e));) e = e.slice(t[0].length);
-								if (!e.trim()) break;
+							if (l > -2 && d <= a.length) {
+								for (let e of a.slice(d).split("\n")) {
+									let t = e.search(this.rules.other.nonSpaceChar);
+									if (l >= 0 && t >= 0 && (t >= l + 4 || !this.rules.other.listTextInterrupt.test(e.slice(t)))) continue;
+									l = -1;
+									let r = e.includes("	") ? e : ah(e, n, this.rules), i = r.search(this.rules.other.nonSpaceChar);
+									if (i < 0 || i > 3) continue;
+									let a = r.slice(i);
+									if (!this.rules.other.listTextInterrupt.test(a)) l = e.length - a.length, u = r === e ? l + 4 : 0;
+									else if ("`~<".includes(a[0])) {
+										l = -2;
+										break;
+									}
+								}
+								d = a.length + 1;
 							}
-							if (e.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4 || r.test(e) || i.test(e) || o.test(e) || n.test(e)) break;
+							let e = f;
+							if (!this.options.pedantic && !a.includes("\n") && !f.includes("	") && (e = ah(f, n, this.rules), !e.trim())) break;
+							let t = e.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4;
+							if (t && l < 0 || r.test(e) || i.test(e) || o.test(e) || n.test(e)) break;
 							if (!this.options.pedantic && !c) {
 								let e = f.replace(this.rules.other.nestedContainerMarkers, "");
 								if (this.rules.block.fences.test(e) || this.rules.block.heading.test(e) || this.rules.block.hr.test(e)) break;
 							}
-							let t = !this.options.pedantic && /^ {0,3}(?:=+|-+) *$/.test(p) && this.rules.block.lheading.test(`${f}
-${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
-							a += "\n" + t, c = !0;
+							let s = !this.options.pedantic && this.rules.other.listSetextUnderline.test(p) && (t || !p.includes("	") && this.rules.block.lheading.test(`${f}
+${p}`)) ? " ".repeat(t ? u : 4) + p.trimStart() : p, h = !this.options.pedantic && !c && _.startsWith("    ") ? this.rules.block.list.exec(f) : null;
+							if (h?.[2]) {
+								let e = h[1].length, t = h[2].replace(this.rules.other.leadingSpaceTab, (t) => gm(t, e)), n = t.search(this.rules.other.nonSpaceChar);
+								n > 0 && n <= 4 && !this.rules.other.nestedBlockMarker.test(t.slice(n)) && _.search(this.rules.other.nonSpaceChar) >= e + n && this.rules.other.listInterruptsParagraph.test(_.slice(e + n)) && (s = `    ${_}`);
+							}
+							a += "\n" + s, d = a.length + 1, c = !0;
 						}
-						m = !p.trim(), e = e.substring(l.length + 1), f = u.slice(h);
+						m = !p.trim(), e = e.substring(g.length + 1), f = _.slice(h);
 					}
 				}
 				let g = n.slice(l, r());
@@ -4720,11 +4827,12 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			if (l) l.raw = l.raw.trimEnd(), l.text = l.text.trimEnd();
 			else return;
 			o.raw = n.slice(0, r()).trimEnd();
-			let u = [];
+			let u = [], d = this.lexer.state.top;
 			for (let e of o.items) if (this.lexer.state.top = !1, u.push(this.lexer.inlineQueue.length), e.tokens = this.lexer.blockTokens(e.text, []), !o.loose) {
 				let t = e.tokens.filter((e) => e.type === "space");
 				o.loose = t.length > 0 && t.some((e) => this.rules.other.anyLine.test(e.raw));
 			}
+			this.lexer.state.top = d;
 			for (let e = 0; e < o.items.length; e++) {
 				let t = o.items[e], n = t.tokens[0];
 				if (t.task && (n?.type === "text" || n?.type === "paragraph")) {
@@ -4760,50 +4868,57 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 	html(e) {
 		let t = this.rules.block.html.exec(e);
 		if (t) {
-			if (this.lexer.state.lastToken?.type === "paragraph" && !this.rules.other.htmlBeginRegex(4).test(e)) return;
-			let n = Li(t[0]);
+			let n = this.lexer.state.lastToken?.type;
+			if (!this.options.pedantic && (n === "paragraph" || n === "text") && !this.rules.other.htmlBeginRegex(4).test(e)) return;
+			let r = sm(t[0]);
 			return {
 				type: "html",
 				block: !0,
-				raw: n,
+				raw: r,
 				pre: t[1] === "pre" || t[1] === "script" || t[1] === "style",
-				text: n
+				text: r
 			};
 		}
 	}
 	def(e) {
 		let t = this.rules.block.def.exec(e);
 		if (t) {
-			if (!this.rules.other.startAngleBracket.test(t[2]) && zi(t[2], "()") !== -1) return;
-			let e = Ri(t[1]), n = t[2] ? t[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", r = t[3] ? t[3].substring(1, t[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : t[3];
+			if (!this.rules.other.startAngleBracket.test(t[2]) && lm(t[2], "()") !== -1) return;
+			let e = cm(t[1], this.options.pedantic), n = t[2] ? t[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", r = t[3] ? t[3].substring(1, t[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : t[3];
 			return {
 				type: "def",
 				tag: e,
-				raw: Ii(t[0], "\n"),
+				raw: om(t[0], "\n"),
 				href: n,
 				title: r
 			};
 		}
 	}
 	table(e) {
-		let t = this.rules.block.table.exec(e);
-		if (!t || !this.rules.other.tableDelimiter.test(t[2])) return;
-		let n = Fi(t[1]), r = t[2].replace(this.rules.other.tableAlignChars, "").split("|"), i = t[3]?.trim() ? t[3].replace(this.rules.other.tableRowBlankLine, "").split("\n") : [], a = {
+		let t, n;
+		if (this.options.gfm && !this.options.pedantic) {
+			let r = this.rules.other.tableHeader.exec(e);
+			if (!r || !this.rules.other.tableDelimiter.test(r[2]) || (t = am(r[1]), n = r[2].replace(this.rules.other.tableAlignChars, "").split("|"), t.length !== n.length)) return;
+		}
+		let r = this.rules.block.table.exec(e);
+		if (!r || !this.rules.other.tableDelimiter.test(r[2])) return;
+		t ??= am(r[1]), n ??= r[2].replace(this.rules.other.tableAlignChars, "").split("|");
+		let i = this.rules.other.tableContent.test(r[3] ?? "") ? r[3].replace(this.rules.other.tableRowBlankLine, "").split("\n") : [], a = {
 			type: "table",
-			raw: Ii(t[0], "\n"),
+			raw: om(r[0], "\n"),
 			header: [],
 			align: [],
 			rows: []
 		};
-		if (n.length === r.length) {
-			for (let e of r) this.rules.other.tableAlignRight.test(e) ? a.align.push("right") : this.rules.other.tableAlignCenter.test(e) ? a.align.push("center") : this.rules.other.tableAlignLeft.test(e) ? a.align.push("left") : a.align.push(null);
-			for (let e = 0; e < n.length; e++) a.header.push({
-				text: n[e],
-				tokens: this.lexer.inline(n[e]),
+		if (t.length === n.length) {
+			for (let e of n) this.rules.other.tableAlignRight.test(e) ? a.align.push("right") : this.rules.other.tableAlignCenter.test(e) ? a.align.push("center") : this.rules.other.tableAlignLeft.test(e) ? a.align.push("left") : a.align.push(null);
+			for (let e = 0; e < t.length; e++) a.header.push({
+				text: t[e],
+				tokens: this.lexer.inline(t[e]),
 				header: !0,
 				align: a.align[e]
 			});
-			for (let e of i) a.rows.push(Fi(e, a.header.length).map((e, t) => ({
+			for (let e of i) a.rows.push(am(e, a.header.length).map((e, t) => ({
 				text: e,
 				tokens: this.lexer.inline(e),
 				header: !1,
@@ -4813,12 +4928,12 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		}
 	}
 	lheading(e) {
-		let t = this.rules.block.lheading.exec(e);
+		let t = (!this.options.pedantic && this.lexer?.state.lastToken?.type === "def" ? this.rules.block.lheadingAfterDef : this.rules.block.lheading).exec(e);
 		if (t) {
 			let e = t[1].trim();
 			return {
 				type: "heading",
-				raw: Ii(t[0], "\n"),
+				raw: om(t[0], "\n"),
 				depth: t[2].charAt(0) === "=" ? 1 : 2,
 				text: e,
 				tokens: this.lexer.inline(e)
@@ -4839,12 +4954,15 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 	}
 	text(e) {
 		let t = this.rules.block.text.exec(e);
-		if (t) return {
-			type: "text",
-			raw: t[0],
-			text: t[0],
-			tokens: this.lexer.inline(t[0])
-		};
+		if (t) {
+			let n = t[0], r = t[0], i = this.rules.other.textIndentedContinuation.exec(e.slice(n.length));
+			return i && (n += i[0], r += i[0].replace(this.rules.other.codeRemoveIndent, "")), {
+				type: "text",
+				raw: n,
+				text: r,
+				tokens: this.lexer.inline(r)
+			};
+		}
 	}
 	escape(e) {
 		if (e.charCodeAt(0) !== 92) return;
@@ -4874,41 +4992,39 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		let n = this.rules.inline.link.exec(e);
 		if (n) {
 			let t = n[0].charAt(0) === "!" ? 2 : 1;
-			if (!this.options.pedantic && Xi(e, n[1], t, this.rules)) return;
+			if (!this.options.pedantic && oh(e, n[1], t, this.rules)) return;
 			let r = n[2].trim();
 			if (!this.options.pedantic && this.rules.other.startAngleBracket.test(r)) {
 				if (!this.rules.other.endAngleBracket.test(r)) return;
-				let e = Ii(r.slice(0, -1), "\\");
+				let e = om(r.slice(0, -1), "\\");
 				if ((r.length - e.length) % 2 == 0) return;
 			} else {
-				let e = zi(n[2], "()");
+				let e = lm(n[2], "()");
 				if (e === -2) return;
 				if (e > -1) {
 					let t = (n[0].indexOf("!") === 0 ? 5 : 4) + n[1].length + e;
 					n[2] = n[2].substring(0, e), n[0] = n[0].substring(0, t).trim(), n[3] = "";
 				}
 			}
-			let i = Ii(n[0].slice(0, -1), "\\");
+			let i = om(n[0].slice(0, -1), "\\");
 			if ((n[0].length - i.length) % 2 == 0) return;
 			let a = n[2], o = "";
 			if (this.options.pedantic) {
 				let e = this.rules.other.pedanticHrefTitle.exec(a);
 				e && (a = e[1], o = e[3]);
 			} else o = n[3] ? n[3].slice(1, -1) : "";
-			return a = a.trim(), this.rules.other.startAngleBracket.test(a) && (a = this.options.pedantic && !this.rules.other.endAngleBracket.test(r) ? a.slice(1) : a.slice(1, -1)), Ji(n, {
+			return this.options.pedantic && (a = a.trim()), this.rules.other.startAngleBracket.test(a) && (a = this.options.pedantic && !this.rules.other.endAngleBracket.test(r) ? a.slice(1) : a.slice(1, -1)), rh(n, {
 				href: a && a.replace(this.rules.inline.anyPunctuation, "$1"),
 				title: o && o.replace(this.rules.inline.anyPunctuation, "$1")
 			}, n[0], this.lexer, this.rules);
 		}
 	}
 	reflink(e, t) {
-		let n = e.charCodeAt(0);
-		if (n !== 91 && n !== 33) return;
-		let r;
-		if ((r = this.rules.inline.reflink.exec(e)) || (r = this.rules.inline.nolink.exec(e))) {
+		let n = e.charCodeAt(0), r;
+		if ((n === 91 || n === 33) && ((r = this.rules.inline.reflink.exec(e)) || (r = this.rules.inline.nolink.exec(e)))) {
 			let n = r[0].charAt(0) === "!" ? 2 : 1;
-			if (!this.options.pedantic && Xi(e, r[1], n, this.rules)) return;
-			let i = t[Ri(r[2] || r[1])];
+			if (!this.options.pedantic && oh(e, r[1], n, this.rules)) return;
+			let i = t[cm(r[2] || r[1], this.options.pedantic)];
 			if (!i) {
 				let e = r[0].charAt(0);
 				return {
@@ -4917,7 +5033,7 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 					text: e
 				};
 			}
-			return Ji(r, i, r[0], this.lexer, this.rules);
+			return rh(r, i, r[0], this.lexer, this.rules);
 		}
 	}
 	emStrong(e, t, n = "") {
@@ -4933,39 +5049,41 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		if (!d || !n || u) {
 			let n = [...r[0]].length - 1, u, f, p = n, m = 0, h = o - s + n, g = !this.options.pedantic && !!c.trim() && (!!d || i === "*" && !l);
 			if (i !== "*" && i !== "_") return;
-			let ee = i === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd, te = Wi(this, t, i), _ = t.length - e.length + n;
-			if (te < _) return;
+			let _ = i === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd, ee = mm(this, t, i), v = t.length - e.length + n;
+			if (ee < v) return;
 			t = t.slice(-1 * e.length + n);
-			let ne = te - _;
-			for (ee.lastIndex = 0; (r = ee.exec(t)) !== null && !(r.index > ne);) {
-				if (u = r[1] || r[2] || r[3] || r[4] || r[5] || r[6], !u) continue;
-				if (f = [...u].length, r[3] || r[4]) {
+			let te = ee - v;
+			for (_.lastIndex = 0; (r = _.exec(t)) !== null && !(r.index > te);) {
+				if (!(u = r[1] || r[2] || r[3] || r[4] || r[5] || r[6])) continue;
+				f = [...u].length;
+				let t = f > p - n;
+				if (r[3] || r[4]) {
 					p += f;
 					continue;
 				}
-				if ((r[5] || r[6] || g) && h % 3 && !((h + f) % 3)) {
+				if ((r[5] || r[6] || g && t) && h % 3 && !((h + f) % 3)) {
 					if (a && (r[5] || r[6])) break;
 					m += f;
 					continue;
 				}
-				if (p -= f, p > 0) continue;
+				if ((p -= f) > 0) continue;
 				f = Math.min(f, f + p + m);
-				let t = [...r[0]][0].length, i = e.slice(0, n + r.index + t + f);
+				let i = [...r[0]][0].length, o = e.slice(0, n + r.index + i + f);
 				if (Math.min(n, f) % 2) {
-					let e = i.slice(1, -1);
+					let e = o.slice(1, -1);
 					return {
 						type: "em",
-						raw: i,
+						raw: o,
 						text: e,
 						tokens: this.lexer.inlineTokens(e)
 					};
 				}
-				let o = i.slice(2, -2);
+				let s = o.slice(2, -2);
 				return {
 					type: "strong",
-					raw: i,
-					text: o,
-					tokens: this.lexer.inlineTokens(o)
+					raw: o,
+					text: s,
+					tokens: this.lexer.inlineTokens(s)
 				};
 			}
 		}
@@ -4995,17 +5113,17 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		if (e.charCodeAt(0) !== 126) return;
 		let r = this.rules.inline.delLDelim.exec(e);
 		if (r && (!r[1] || !n || this.rules.inline.punctuation.exec(n))) {
-			let n = [...r[0]].length - 1, i, a, o = n, s = this.rules.inline.delRDelim, c = Gi(this, t), l = t.length - e.length + n;
+			let n = [...r[0]].length - 1, i, a, o = n, s = this.rules.inline.delRDelim, c = hm(this, t), l = t.length - e.length + n;
 			if (c < l) return;
 			t = t.slice(-1 * e.length + n);
 			let u = c - l;
 			for (s.lastIndex = 0; (r = s.exec(t)) !== null && !(r.index > u);) {
-				if (i = r[1] || r[2] || r[3] || r[4] || r[5] || r[6], !i || (a = [...i].length, a !== n)) continue;
+				if (!(i = r[1] || r[2] || r[3] || r[4] || r[5] || r[6]) || (a = [...i].length) !== n) continue;
 				if (r[3] || r[4]) {
 					o += a;
 					continue;
 				}
-				if (o -= a, o > 0) continue;
+				if ((o -= a) > 0) continue;
 				a = Math.min(a, a + o);
 				let t = [...r[0]][0].length, s = e.slice(0, n + r.index + t + a), c = s.slice(n, -n);
 				return {
@@ -5069,46 +5187,48 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			return {
 				type: "text",
 				raw: t[0],
-				text: e ? t[0] : Ni(t[0]),
+				text: e ? t[0] : rm(t[0]),
 				escaped: e
 			};
 		}
 	}
-}, K = class e {
+}, J = class e {
 	tokens;
 	options;
 	state;
 	inlineQueue;
 	tokenizer;
 	constructor(e) {
-		this.tokens = [], this.tokens.links = Object.create(null), this.options = e || lr, this.options.tokenizer = this.options.tokenizer || new Zi(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = {
+		this.tokens = [], this.tokens.links = Object.create(null), this.options = e || tl, this.options.tokenizer = this.options.tokenizer || new sh(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = {
 			inLink: !1,
 			inRawBlock: !1,
 			linkEmitted: !1,
 			linkParenPossible: !0,
-			top: !0
+			top: !0,
+			inBlockquote: !1
 		};
 		let t = {
-			other: W,
-			block: ki.normal,
-			inline: Ai.normal
+			other: K,
+			block: _p.normal,
+			inline: em.normal
 		};
-		this.options.pedantic ? (t.block = ki.pedantic, t.inline = Ai.pedantic) : this.options.gfm && (t.block = ki.gfm, t.inline = this.options.breaks ? Ai.breaks : Ai.gfm), this.tokenizer.rules = t;
+		this.options.pedantic ? (t.block = _p.pedantic, t.inline = em.pedantic) : this.options.gfm && (t.block = _p.gfm, t.inline = this.options.breaks ? em.breaks : em.gfm), this.tokenizer.rules = t;
 	}
 	static get rules() {
 		return {
-			block: ki,
-			inline: Ai
+			block: _p,
+			inline: em
 		};
 	}
 	static lex(t, n) {
 		return new e(n).lex(t);
 	}
 	static lexInline(t, n) {
-		return new e(n).inlineTokens(t);
+		let r = new e(n);
+		return t.includes("\r") && (t = t.replace(K.carriageReturn, "\n")), r.inlineTokens(t);
 	}
 	lex(e) {
-		e = e.replace(W.carriageReturn, "\n"), this.blockTokens(e, this.tokens);
+		e = e.replace(K.carriageReturn, "\n"), this.blockTokens(e, this.tokens);
 		for (let e = 0; e < this.inlineQueue.length; e++) {
 			let t = this.inlineQueue[e];
 			this.state.inRawBlock = !1, this.inlineTokens(t.src, t.tokens);
@@ -5118,8 +5238,8 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 	blockTokens(e, t = [], n = !1) {
 		this.tokenizer.lexer = this;
 		let r = this.state.lastToken;
-		this.options.pedantic && (e = e.replace(W.tabCharGlobal, "    ").replace(W.spaceLine, ""));
-		let i = 1 / 0, a, o = this.options.gfm && !this.options.pedantic && this.tokenizer.paragraph === Zi.prototype.paragraph;
+		this.options.pedantic && (e = e.replace(K.tabCharGlobal, "    ").replace(K.spaceLine, ""));
+		let i = 1 / 0, a, o = this.options.gfm && !this.options.pedantic && this.tokenizer.paragraph === sh.prototype.paragraph;
 		for (; e;) {
 			if (e.length < i) i = e.length;
 			else {
@@ -5162,7 +5282,7 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			if (this.options.extensions?.startBlock) {
 				let t = 1 / 0, n = e.slice(1), r;
 				this.options.extensions.startBlock.forEach((e) => {
-					r = e.call({ lexer: this }, n), typeof r == "number" && r >= 0 && (t = Math.min(t, r));
+					typeof (r = e.call({ lexer: this }, n)) == "number" && r >= 0 && (t = Math.min(t, r));
 				}), t < 1 / 0 && t >= 0 && (s = e.substring(0, t + 1));
 			}
 			if (this.state.top && (r = this.tokenizer.paragraph(s))) {
@@ -5191,7 +5311,7 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		for (let n of e.matchAll(this.tokenizer.rules.inline.blockSkip)) if (t.test(n[0]) && e.charAt(n.index - 1) !== "!") return !0;
 		for (let t of e.matchAll(this.tokenizer.rules.inline.reflinkSearch)) {
 			let e = t[0], n = e.lastIndexOf("[");
-			if (e.charAt(0) !== "!" && Object.hasOwn(this.tokens.links, Ri(e.slice(n + 1, -1))) && !(n > 1 && this.linkInText(e.slice(1, n - 1)))) return !0;
+			if (e.charAt(0) !== "!" && Object.hasOwn(this.tokens.links, cm(e.slice(n + 1, -1), this.options.pedantic)) && !(n > 1 && this.linkInText(e.slice(1, n - 1)))) return !0;
 		}
 		return !1;
 	}
@@ -5206,13 +5326,13 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		}
 	}
 	#e(e, t) {
-		let n = e.includes("*") || e.includes("_") || e.includes("~"), r = n || this.options.hooks?.emStrongMask || this.tokenizer.emStrong !== Zi.prototype.emStrong || this.tokenizer.del !== Zi.prototype.del ? this.#r(e) : e;
+		let n = e.includes("*") || e.includes("_") || e.includes("~"), r = n || this.options.hooks?.emStrongMask || this.tokenizer.emStrong !== sh.prototype.emStrong || this.tokenizer.del !== sh.prototype.del ? this.#r(e) : e;
 		if (!n) return this.#t(e, r, t);
-		Hi(this.tokenizer, r);
+		fm(this.tokenizer, r);
 		try {
 			return this.#t(e, r, t);
 		} finally {
-			Ui(this.tokenizer);
+			pm(this.tokenizer);
 		}
 	}
 	#t(e, t, n) {
@@ -5239,29 +5359,29 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			let s = e[0];
 			if (s === "*" || s === "_") {
 				let a = t.length - e.length;
-				if (Wi(this.tokenizer, t, s) <= a) {
+				if (mm(this.tokenizer, t, s) <= a) {
 					let t = 1;
 					for (; t < e.length && e.charCodeAt(t) === s.charCodeAt(0);) t++;
 					let a = e.substring(0, t), o = n.at(-1);
-					o?.type === "text" && !o.escaped ? (o.raw += a, o.text += a) : n.push({
+					o?.type === "text" && !!o.escaped === this.state.inRawBlock ? (o.raw += a, o.text += a) : n.push({
 						type: "text",
 						raw: a,
 						text: a,
-						escaped: !1
+						escaped: this.state.inRawBlock
 					}), e = e.substring(t), i = s, r = !0;
 					continue;
 				}
 			} else if (s === "~") {
 				let a = t.length - e.length;
-				if (Gi(this.tokenizer, t) <= a) {
+				if (hm(this.tokenizer, t) <= a) {
 					let t = 1;
 					for (; t < e.length && e.charCodeAt(t) === 126;) t++;
 					let a = e.substring(0, t), o = n.at(-1);
-					o?.type === "text" && !o.escaped ? (o.raw += a, o.text += a) : n.push({
+					o?.type === "text" && !!o.escaped === this.state.inRawBlock ? (o.raw += a, o.text += a) : n.push({
 						type: "text",
 						raw: a,
 						text: a,
-						escaped: !1
+						escaped: this.state.inRawBlock
 					}), e = e.substring(t), i = s, r = !0;
 					continue;
 				}
@@ -5274,7 +5394,7 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			if (this.options.extensions?.startInline) {
 				let t = 1 / 0, n = e.slice(1), r;
 				this.options.extensions.startInline.forEach((e) => {
-					r = e.call({ lexer: this }, n), typeof r == "number" && r >= 0 && (t = Math.min(t, r));
+					typeof (r = e.call({ lexer: this }, n)) == "number" && r >= 0 && (t = Math.min(t, r));
 				}), t < 1 / 0 && t >= 0 && (c = e.substring(0, t + 1));
 			}
 			if (o = this.tokenizer.inlineText(c)) {
@@ -5288,28 +5408,28 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 		}
 		return n;
 	}
-	#n(e) {
-		let { blockSkip: t, tag: n, autolink: r } = this.tokenizer.rules.inline, i = "", a = 0, o;
-		for (t.lastIndex = 0; o = t.exec(e);) {
-			let s = o.index + (o[2] ? o[2].length : 0), c = o.index + o[0].length;
-			if (e.charAt(s) === "<") {
-				let i = e.slice(s), a = n.exec(i) || r.exec(i);
+	#n(e, t) {
+		let { blockSkip: n, tag: r, autolink: i } = this.tokenizer.rules.inline, a = "", o = 0, s;
+		for (n.lastIndex = 0; s = n.exec(e);) {
+			let c = s.index + (s[2] ? s[2].length : 0), l = s.index + s[0].length;
+			if (e.charAt(c) === "<") {
+				let e = t.slice(c), a = r.exec(e) || i.exec(e);
 				if (!a) {
-					t.lastIndex = s + 1;
+					n.lastIndex = c + 1;
 					continue;
 				}
-				c = s + a[0].length, t.lastIndex = c;
+				l = c + a[0].length, n.lastIndex = l;
 			}
-			i += e.slice(a, s) + "[" + "a".repeat(c - s - 2) + "]", a = c;
+			a += e.slice(o, c) + "[" + "a".repeat(l - c - 2) + "]", o = l;
 		}
-		return i + e.slice(a);
+		return a + e.slice(o);
 	}
 	#r(e) {
 		let t = e;
 		if (this.tokens.links && e.includes("[")) {
 			let e = this.tokenizer.rules.inline.reflinkSearch, n = (t) => {
 				let r = t.lastIndexOf("[");
-				if (!Object.hasOwn(this.tokens.links, Ri(t.slice(r + 1, -1)))) return t;
+				if (!Object.hasOwn(this.tokens.links, cm(t.slice(r + 1, -1), this.options.pedantic))) return t;
 				if (r > 1 && t.charAt(0) !== "!") {
 					let i = t.slice(1, r - 1);
 					if (this.linkInText(i)) return "[" + i.replace(e, n) + "][" + "a".repeat(t.length - r - 2) + "]";
@@ -5318,25 +5438,60 @@ ${p}`) ? `    ${u.replace(/^ {0,3}/, "")}` : p;
 			};
 			t = t.replace(e, n);
 		}
-		return t = t.replace(this.tokenizer.rules.inline.anyPunctuationOutsideCode, (e, t, n) => n ? "+".repeat(e.length) : t ? t + e.slice(t.length, -t.length).replace(/`/g, "+") + t : e), t = this.#n(t), t = this.options.hooks?.emStrongMask?.call({ lexer: this }, t) ?? t, t;
+		return t = t.replace(this.tokenizer.rules.inline.anyPunctuationOutsideCode, (e, t, n) => n ? "+".repeat(e.length) : t ? t + e.slice(t.length, -t.length).replace(/`/g, "+") + t : e), t = this.#n(t, e), t = this.options.hooks?.emStrongMask?.call({ lexer: this }, t) ?? t;
 	}
 	infiniteLoopError(e) {
 		let t = "Infinite loop on byte: " + e;
 		if (this.options.silent) console.error(t);
 		else throw Error(t);
 	}
-}, Qi = class {
+};
+function ch(e, t = !1) {
+	let n;
+	for (let r = 0; r < e.length; r++) {
+		let i = e[r], a = i;
+		if (i.type === "codespan" || i.type === "escape" || t && i.type === "text") {
+			let e = q(i.text, !0);
+			e !== i.text && (a = {
+				...i,
+				text: e
+			});
+		} else if (i.type === "link" && i.autolink) {
+			let e = q(i.text, !0), t = i.tokens, n = t && (t.length === 1 && t[0].type === "text" && t[0].text === i.text ? e === i.text ? t : [{
+				...t[0],
+				text: e
+			}] : ch(t, !0));
+			(e !== i.text || n !== t) && (a = n === t ? {
+				...i,
+				text: e
+			} : {
+				...i,
+				text: e,
+				tokens: n
+			});
+		} else if ("tokens" in i && i.tokens) {
+			let e = ch(i.tokens, t);
+			e !== i.tokens && (a = {
+				...i,
+				tokens: e
+			});
+		}
+		a === i ? n && n.push(i) : (n ||= e.slice(0, r)).push(a);
+	}
+	return n || e;
+}
+var lh = class {
 	options;
 	parser;
 	constructor(e) {
-		this.options = e || lr;
+		this.options = e || tl;
 	}
 	space(e) {
 		return "";
 	}
 	code({ text: e, lang: t, escaped: n }) {
-		let r = (t || "").match(W.notSpaceStart)?.[0], i = e ? e.replace(W.endingNewline, "") + "\n" : "";
-		return r ? "<pre><code class=\"language-" + G(r) + "\">" + (n ? i : G(i, !0)) + "</code></pre>\n" : "<pre><code>" + (n ? i : G(i, !0)) + "</code></pre>\n";
+		let r = (t || "").trim().match(K.notSpaceStart)?.[0], i = e ? e.replace(K.endingNewline, "") + "\n" : "";
+		return r ? "<pre><code class=\"language-" + q(r) + "\">" + (n ? i : q(i, !0)) + "</code></pre>\n" : "<pre><code>" + (n ? i : q(i, !0)) + "</code></pre>\n";
 	}
 	blockquote({ tokens: e }) {
 		return `<blockquote>
@@ -5406,7 +5561,7 @@ ${e}</tr>
 		return `<em>${this.parser.parseInline(e)}</em>`;
 	}
 	codespan({ text: e }) {
-		return `<code>${G(e, !0)}</code>`;
+		return `<code>${q(e, !0)}</code>`;
 	}
 	br(e) {
 		return "<br>";
@@ -5415,24 +5570,24 @@ ${e}</tr>
 		return `<del>${this.parser.parseInline(e)}</del>`;
 	}
 	link({ href: e, title: t, text: n, tokens: r, autolink: i }) {
-		let a = i ? G(n, !0) : this.parser.parseInline(r), o = Pi(e);
+		let a = i ? q(n, !0) : this.parser.parseInline(r), o = im(e);
 		if (o === null) return a;
-		e = G(o, i);
+		e = q(o, i);
 		let s = "<a href=\"" + e + "\"";
-		return t && (s += " title=\"" + G(t) + "\""), s += ">" + a + "</a>", s;
+		return t && (s += " title=\"" + q(t) + "\""), s += ">" + a + "</a>";
 	}
 	image({ href: e, title: t, text: n, tokens: r }) {
-		r && (n = this.parser.parseInline(r, this.parser.textRenderer));
-		let i = Pi(e);
-		if (i === null) return G(n);
+		r && (n = this.parser.parseInline(ch(r), this.parser.textRenderer));
+		let i = im(e);
+		if (i === null) return q(n);
 		e = i;
-		let a = `<img src="${G(e)}" alt="${G(n)}"`;
-		return t && (a += ` title="${G(t)}"`), a += ">", a;
+		let a = `<img src="${q(e)}" alt="${q(n)}"`;
+		return t && (a += ` title="${q(t)}"`), a += ">";
 	}
 	text(e) {
-		return "tokens" in e && e.tokens ? this.parser.parseInline(e.tokens) : "escaped" in e && e.escaped ? e.text : G(e.text);
+		return "tokens" in e && e.tokens ? this.parser.parseInline(e.tokens) : "escaped" in e && e.escaped ? e.text : q(e.text);
 	}
-}, $i = class {
+}, uh = class {
 	parser;
 	strong({ text: e, tokens: t }) {
 		return t ? this.parser.parseInline(t, this) : e;
@@ -5464,12 +5619,12 @@ ${e}</tr>
 	checkbox({ raw: e }) {
 		return e;
 	}
-}, q = class e {
+}, Y = class e {
 	options;
 	renderer;
 	textRenderer;
 	constructor(e) {
-		this.options = e || lr, this.options.renderer = this.options.renderer || new Qi(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new $i(), this.textRenderer.parser = this;
+		this.options = e || tl, this.options.renderer = this.options.renderer || new lh(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new uh(), this.textRenderer.parser = this;
 	}
 	static parse(t, n) {
 		return new e(n).parse(t);
@@ -5481,9 +5636,9 @@ ${e}</tr>
 		this.renderer.parser = this;
 		let t = "";
 		for (let n = 0; n < e.length; n++) {
-			let r = e[n];
-			if (this.options.extensions?.renderers?.[r.type]) {
-				let e = r, n = this.options.extensions.renderers[e.type].call({ parser: this }, e);
+			let r = e[n], i = this.options.extensions?.renderers;
+			if (i && Object.hasOwn(i, r.type) && i[r.type]) {
+				let e = r, n = i[e.type].call({ parser: this }, e);
 				if (n !== !1 || ![
 					"space",
 					"hr",
@@ -5502,46 +5657,46 @@ ${e}</tr>
 					continue;
 				}
 			}
-			let i = r;
-			switch (i.type) {
+			let a = r;
+			switch (a.type) {
 				case "space":
-					t += this.renderer.space(i);
+					t += this.renderer.space(a);
 					break;
 				case "hr":
-					t += this.renderer.hr(i);
+					t += this.renderer.hr(a);
 					break;
 				case "heading":
-					t += this.renderer.heading(i);
+					t += this.renderer.heading(a);
 					break;
 				case "code":
-					t += this.renderer.code(i);
+					t += this.renderer.code(a);
 					break;
 				case "table":
-					t += this.renderer.table(i);
+					t += this.renderer.table(a);
 					break;
 				case "blockquote":
-					t += this.renderer.blockquote(i);
+					t += this.renderer.blockquote(a);
 					break;
 				case "list":
-					t += this.renderer.list(i);
+					t += this.renderer.list(a);
 					break;
 				case "checkbox":
-					t += this.renderer.checkbox(i);
+					t += this.renderer.checkbox(a);
 					break;
 				case "html":
-					t += this.renderer.html(i);
+					t += this.renderer.html(a);
 					break;
 				case "def":
-					t += this.renderer.def(i);
+					t += this.renderer.def(a);
 					break;
 				case "paragraph":
-					t += this.renderer.paragraph(i);
+					t += this.renderer.paragraph(a);
 					break;
 				case "text":
-					t += this.renderer.text(i);
+					t += this.renderer.text(a);
 					break;
 				default: {
-					let e = "Token with \"" + i.type + "\" type was not found.";
+					let e = "Token with \"" + a.type + "\" type was not found.";
 					if (this.options.silent) return console.error(e), "";
 					throw Error(e);
 				}
@@ -5550,12 +5705,12 @@ ${e}</tr>
 		return t;
 	}
 	parseInline(e, t = this.renderer) {
-		this.renderer.parser = this;
+		t.parser = this;
 		let n = "";
 		for (let r = 0; r < e.length; r++) {
-			let i = e[r];
-			if (this.options.extensions?.renderers?.[i.type]) {
-				let e = this.options.extensions.renderers[i.type].call({ parser: this }, i);
+			let i = e[r], a = this.options.extensions?.renderers;
+			if (a && Object.hasOwn(a, i.type) && a[i.type]) {
+				let e = a[i.type].call({ parser: this }, i);
 				if (e !== !1 || ![
 					"escape",
 					"html",
@@ -5573,43 +5728,43 @@ ${e}</tr>
 					continue;
 				}
 			}
-			let a = i;
-			switch (a.type) {
+			let o = i;
+			switch (o.type) {
 				case "escape":
-					n += t.text(a);
+					n += t.text(o);
 					break;
 				case "html":
-					n += t.html(a);
+					n += t.html(o);
 					break;
 				case "link":
-					n += t.link(a);
+					n += t.link(o);
 					break;
 				case "image":
-					n += t.image(a);
+					n += t.image(o);
 					break;
 				case "checkbox":
-					n += t.checkbox(a);
+					n += t.checkbox(o);
 					break;
 				case "strong":
-					n += t.strong(a);
+					n += t.strong(o);
 					break;
 				case "em":
-					n += t.em(a);
+					n += t.em(o);
 					break;
 				case "codespan":
-					n += t.codespan(a);
+					n += t.codespan(o);
 					break;
 				case "br":
-					n += t.br(a);
+					n += t.br(o);
 					break;
 				case "del":
-					n += t.del(a);
+					n += t.del(o);
 					break;
 				case "text":
-					n += t.text(a);
+					n += t.text(o);
 					break;
 				default: {
-					let e = "Token with \"" + a.type + "\" type was not found.";
+					let e = "Token with \"" + o.type + "\" type was not found.";
 					if (this.options.silent) return console.error(e), "";
 					throw Error(e);
 				}
@@ -5617,11 +5772,11 @@ ${e}</tr>
 		}
 		return n;
 	}
-}, ea = class {
+}, dh = class {
 	options;
 	block;
 	constructor(e) {
-		this.options = e || lr;
+		this.options = e || tl;
 	}
 	static passThroughHooks = /* @__PURE__ */ new Set([
 		"preprocess",
@@ -5647,50 +5802,52 @@ ${e}</tr>
 		return e;
 	}
 	provideLexer(e = this.block) {
-		return e ? K.lex : K.lexInline;
+		return e ? J.lex : J.lexInline;
 	}
 	provideParser(e = this.block) {
-		return e ? q.parse : q.parseInline;
+		return e ? Y.parse : Y.parseInline;
 	}
 };
-function ta(e, t) {
+function fh(e, t) {
 	if (Array.isArray(t)) for (let n = 0; n < t.length; n++) e.push(t[n]);
 	else e.push(t);
 }
-var na = new class {
-	defaults = cr();
+var ph = new class {
+	defaults = el();
 	options = this.setOptions;
 	parse = this.parseMarkdown(!0);
 	parseInline = this.parseMarkdown(!1);
-	Parser = q;
-	Renderer = Qi;
-	TextRenderer = $i;
-	Lexer = K;
-	Tokenizer = Zi;
-	Hooks = ea;
+	Parser = Y;
+	Renderer = lh;
+	TextRenderer = uh;
+	Lexer = J;
+	Tokenizer = sh;
+	Hooks = dh;
 	constructor(...e) {
 		this.use(...e);
 	}
 	walkTokens(e, t) {
 		let n = [];
-		for (let r of e) switch (ta(n, t.call(this, r)), r.type) {
+		for (let r of e) switch (fh(n, t.call(this, r)), r.type) {
 			case "table": {
 				let e = r;
-				for (let r of e.header) ta(n, this.walkTokens(r.tokens, t));
-				for (let r of e.rows) for (let e of r) ta(n, this.walkTokens(e.tokens, t));
+				for (let r of e.header) fh(n, this.walkTokens(r.tokens, t));
+				for (let r of e.rows) for (let e of r) fh(n, this.walkTokens(e.tokens, t));
 				break;
 			}
 			case "list": {
 				let e = r;
-				ta(n, this.walkTokens(e.items, t));
+				fh(n, this.walkTokens(e.items, t));
 				break;
 			}
 			default: {
 				let e = r;
 				this.defaults.extensions?.childTokens?.[e.type] ? this.defaults.extensions.childTokens[e.type].forEach((r) => {
-					let i = e[r].flat(1 / 0);
-					ta(n, this.walkTokens(i, t));
-				}) : e.tokens && ta(n, this.walkTokens(e.tokens, t));
+					if (e[r]) {
+						let i = e[r].flat(1 / 0);
+						fh(n, this.walkTokens(i, t));
+					}
+				}) : e.tokens && fh(n, this.walkTokens(e.tokens, t));
 			}
 		}
 		return n;
@@ -5704,25 +5861,27 @@ var na = new class {
 			let n = { ...e };
 			if (n.async = this.defaults.async || n.async || !1, e.extensions && (e.extensions.forEach((e) => {
 				if (!e.name) throw Error("extension name required");
-				if ("renderer" in e) {
-					let n = t.renderers[e.name];
-					n ? t.renderers[e.name] = function(...t) {
-						let r = e.renderer.apply(this, t);
-						return r === !1 && (r = n.apply(this, t)), r;
-					} : t.renderers[e.name] = e.renderer;
+				if ("renderer" in e && e.renderer) {
+					let n = e.renderer, r = t.renderers[e.name];
+					r ? t.renderers[e.name] = function(...e) {
+						let t = n.apply(this, e);
+						return t === !1 && (t = r.apply(this, e)), t;
+					} : t.renderers[e.name] = n;
 				}
-				if ("tokenizer" in e) {
+				if ("tokenizer" in e && e.tokenizer) {
 					if (!e.level || e.level !== "block" && e.level !== "inline") throw Error("extension level must be 'block' or 'inline'");
 					let n = t[e.level];
 					n ? n.unshift(e.tokenizer) : t[e.level] = [e.tokenizer], e.start && (e.level === "block" ? t.startBlock ? t.startBlock.push(e.start) : t.startBlock = [e.start] : e.level === "inline" && (t.startInline ? t.startInline.push(e.start) : t.startInline = [e.start]));
 				}
 				"childTokens" in e && e.childTokens && (t.childTokens[e.name] = e.childTokens);
 			}), n.extensions = t), e.renderer) {
-				let t = this.defaults.renderer || new Qi(this.defaults);
+				let t = this.defaults.renderer || new lh(this.defaults);
 				for (let n in e.renderer) {
 					if (!(n in t)) throw Error(`renderer '${n}' does not exist`);
 					if (["options", "parser"].includes(n)) continue;
-					let r = n, i = e.renderer[r], a = t[r];
+					let r = n, i = e.renderer[r];
+					if (i === void 0) continue;
+					let a = t[r];
 					t[r] = (...e) => {
 						let n = i.apply(t, e);
 						return n === !1 && (n = a.apply(t, e)), n === !1 ? "" : n ?? "";
@@ -5731,7 +5890,7 @@ var na = new class {
 				n.renderer = t;
 			}
 			if (e.tokenizer) {
-				let t = this.defaults.tokenizer || new Zi(this.defaults);
+				let t = this.defaults.tokenizer || new sh(this.defaults);
 				for (let n in e.tokenizer) {
 					if (!(n in t)) throw Error(`tokenizer '${n}' does not exist`);
 					if ([
@@ -5739,7 +5898,9 @@ var na = new class {
 						"rules",
 						"lexer"
 					].includes(n)) continue;
-					let r = n, i = e.tokenizer[r], a = t[r];
+					let r = n, i = e.tokenizer[r];
+					if (i === void 0) continue;
+					let a = t[r];
 					t[r] = (...e) => {
 						let n = i.apply(t, e);
 						return n === !1 && (n = a.apply(t, e)), n;
@@ -5748,25 +5909,32 @@ var na = new class {
 				n.tokenizer = t;
 			}
 			if (e.hooks) {
-				let t = this.defaults.hooks || new ea();
+				let t = this.defaults.hooks || new dh();
 				for (let n in e.hooks) {
 					if (!(n in t)) throw Error(`hook '${n}' does not exist`);
 					if (["options", "block"].includes(n)) continue;
-					let r = n, i = e.hooks[r], a = t[r];
-					t[r] = ea.passThroughHooks.has(n) ? (e) => {
-						if (t.options.async && ea.passThroughHooksRespectAsync.has(n)) return (async () => {
-							let n = await i.call(t, e);
-							return a.call(t, n);
+					let r = n, i = e.hooks[r];
+					if (i === void 0) continue;
+					let a = t[r];
+					if (dh.passThroughHooks.has(n)) {
+						let e = dh.passThroughHooksRespectAsync.has(n);
+						t[r] = function(n) {
+							let r = (this && typeof this == "object" ? "options" in this && this.options ? this : "lexer" in this ? this.lexer?.options?.hooks : void 0 : void 0) ?? t;
+							if (e && r.options.async) return (async () => {
+								let e = await i.call(r, n);
+								return a.call(r, e);
+							})();
+							let o = i.call(r, n);
+							return a.call(r, o);
+						};
+					} else t[r] = function(...e) {
+						let n = this && typeof this == "object" && this.options ? this : t;
+						if (n.options.async) return (async () => {
+							let t = await i.apply(n, e);
+							return t === !1 && (t = await a.apply(n, e)), t;
 						})();
-						let r = i.call(t, e);
-						return a.call(t, r);
-					} : (...e) => {
-						if (t.options.async) return (async () => {
-							let n = await i.apply(t, e);
-							return n === !1 && (n = await a.apply(t, e)), n;
-						})();
-						let n = i.apply(t, e);
-						return n === !1 && (n = a.apply(t, e)), n;
+						let r = i.apply(n, e);
+						return r === !1 && (r = a.apply(n, e)), r;
 					};
 				}
 				n.hooks = t;
@@ -5775,7 +5943,7 @@ var na = new class {
 				let t = this.defaults.walkTokens, r = e.walkTokens;
 				n.walkTokens = function(e) {
 					let n = [];
-					return ta(n, r.call(this, e)), t && ta(n, t.call(this, e)), n;
+					return fh(n, r.call(this, e)), t && fh(n, t.call(this, e)), n;
 				};
 			}
 			this.defaults = {
@@ -5791,10 +5959,10 @@ var na = new class {
 		}, this;
 	}
 	lexer(e, t) {
-		return K.lex(e, t ?? this.defaults);
+		return J.lex(e, t ?? this.defaults);
 	}
 	parser(e, t) {
-		return q.parse(e, t ?? this.defaults);
+		return Y.parse(e, t ?? this.defaults);
 	}
 	parseMarkdown(e) {
 		return (t, n) => {
@@ -5805,17 +5973,17 @@ var na = new class {
 			if (this.defaults.async === !0 && r.async === !1) return a(/* @__PURE__ */ Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
 			if (typeof t > "u" || t === null) return a(/* @__PURE__ */ Error("marked(): input parameter is undefined or null"));
 			if (typeof t != "string") return a(/* @__PURE__ */ Error("marked(): input parameter is of type " + Object.prototype.toString.call(t) + ", string expected"));
-			if (i.hooks && (i.hooks.options = i, i.hooks.block = e), i.async) return (async () => {
-				let n = i.hooks ? await i.hooks.preprocess(t) : t, r = await (i.hooks ? await i.hooks.provideLexer(e) : e ? K.lex : K.lexInline)(n, i), a = i.hooks ? await i.hooks.processAllTokens(r) : r;
+			if (i.hooks && ((i.async || i.hooks !== this.defaults.hooks) && Object.getPrototypeOf(i.hooks) === dh.prototype && (i.hooks = Object.assign(Object.create(dh.prototype), i.hooks)), i.hooks.options = i, i.hooks.block = e), i.async) return (async () => {
+				let n = i.hooks ? await i.hooks.preprocess(t) : t, r = await (i.hooks ? await i.hooks.provideLexer(e) : e ? J.lex : J.lexInline)(n, i), a = i.hooks ? await i.hooks.processAllTokens(r) : r;
 				i.walkTokens && await Promise.all(this.walkTokens(a, i.walkTokens));
-				let o = await (i.hooks ? await i.hooks.provideParser(e) : e ? q.parse : q.parseInline)(a, i);
+				let o = await (i.hooks ? await i.hooks.provideParser(e) : e ? Y.parse : Y.parseInline)(a, i);
 				return i.hooks ? await i.hooks.postprocess(o) : o;
 			})().catch(a);
 			try {
 				i.hooks && (t = i.hooks.preprocess(t));
-				let n = (i.hooks ? i.hooks.provideLexer(e) : e ? K.lex : K.lexInline)(t, i);
+				let n = (i.hooks ? i.hooks.provideLexer(e) : e ? J.lex : J.lexInline)(t, i);
 				i.hooks && (n = i.hooks.processAllTokens(n)), i.walkTokens && this.walkTokens(n, i.walkTokens);
-				let r = (i.hooks ? i.hooks.provideParser(e) : e ? q.parse : q.parseInline)(n, i);
+				let r = (i.hooks ? i.hooks.provideParser(e) : e ? Y.parse : Y.parseInline)(n, i);
 				return i.hooks && (r = i.hooks.postprocess(r)), r;
 			} catch (e) {
 				return a(e);
@@ -5824,29 +5992,33 @@ var na = new class {
 	}
 	onError(e, t) {
 		return (n) => {
-			if (n.message += "\nPlease report this to https://github.com/markedjs/marked.", e) {
-				let e = "<p>An error occurred:</p><pre>" + G(n.message + "", !0) + "</pre>";
+			let r = n instanceof Error ? n : Error(String(n)), i = r.message + "\nPlease report this to https://github.com/markedjs/marked.";
+			if (e) {
+				let e = "<p>An error occurred:</p><pre>" + q(i, !0) + "</pre>";
 				return t ? Promise.resolve(e) : e;
 			}
-			if (t) return Promise.reject(n);
-			throw n;
+			try {
+				r.message = i;
+			} catch {}
+			if (t) return Promise.reject(r);
+			throw r;
 		};
 	}
 }();
-function J(e, t) {
-	return na.parse(e, t);
+function X(e, t) {
+	return ph.parse(e, t);
 }
-J.options = J.setOptions = function(e) {
-	return na.setOptions(e), J.defaults = na.defaults, ur(J.defaults), J;
-}, J.getDefaults = cr, J.defaults = lr;
-function ra(...e) {
-	return na.use(...e), J.defaults = na.defaults, ur(J.defaults), J;
-}
-J.use = ra, J.walkTokens = function(e, t) {
-	return na.walkTokens(e, t);
-}, J.parseInline = na.parseInline, J.Parser = q, J.parser = q.parse, J.Renderer = Qi, J.TextRenderer = $i, J.Lexer = K, J.lexer = K.lex, J.Tokenizer = Zi, J.Hooks = ea, J.parse = J, J.options, J.setOptions, J.walkTokens, J.parseInline, q.parse, K.lex;
+X.options = X.setOptions = function(e) {
+	return ph.setOptions(e), X.defaults = ph.defaults, nl(X.defaults), X;
+}, X.getDefaults = el, X.defaults = tl, X.use = function(...e) {
+	return ph.use(...e), X.defaults = ph.defaults, nl(X.defaults), X;
+}, X.walkTokens = function(e, t) {
+	return ph.walkTokens(e, t);
+}, X.parseInline = function(e, t) {
+	return ph.parseInline(e, t);
+}, X.Parser = Y, X.parser = Y.parse, X.Renderer = lh, X.TextRenderer = uh, X.Lexer = J, X.lexer = J.lex, X.Tokenizer = sh, X.Hooks = dh, X.parse = X, X.options, X.setOptions, X.walkTokens, X.parseInline, Y.parse, J.lex;
 // src/utils/warnings/shared.ts
-function ia(e) {
+function mh(e) {
 	let t = document.createElement("template");
 	t.innerHTML = e, t.content.querySelectorAll("script,style,iframe,object,embed,form,meta,base").forEach((e) => e.remove()), t.content.querySelectorAll("*").forEach((e) => {
 		if (Array.from(e.attributes).forEach((t) => {
@@ -5860,7 +6032,7 @@ function ia(e) {
 	return n.appendChild(t.content), n.innerHTML;
 }
 // src/utils/warnings/legacy.ts
-function aa(e, t, n) {
+function hh(e, t, n) {
 	let r = [];
 	if (e.attributes.warning_levels && Array.isArray(e.attributes.warning_levels)) for (let t = 0; t < e.attributes.warning_levels.length; t++) r.push({
 		id: `warning_${t}`,
@@ -5895,11 +6067,11 @@ function aa(e, t, n) {
 		earthquakes: "mdi:pulse",
 		default: "mdi:alert"
 	};
-	return x`
+	return C`
     <div class="warning-section ${a}">
-      <strong>${P("warning.weather_warning")}</strong>
+      <strong>${I("warning.weather_warning")}</strong>
       <ul style="margin: 6px 0 0 0; padding-left: 18px;">
-        ${r.map((e) => x`
+        ${r.map((e) => C`
             <li style="margin-bottom: 12px;">
               <div style="display: flex; align-items: center; gap: 8px;">
                 <ha-icon
@@ -5907,7 +6079,7 @@ function aa(e, t, n) {
                   style="color: ${o(e.level)};"
                 ></ha-icon>
                 <span style="font-weight: bold;">${e.title}</span>
-                ${e.link ? x`
+                ${e.link ? C`
                         <a
                           href="${e.link}"
                           target="_blank"
@@ -5920,24 +6092,24 @@ function aa(e, t, n) {
                 <button
                   @click=${() => n(e.id)}
                   style="background:none;border:none;cursor:pointer;color:var(--primary-text-color,#fff);font-size:16px;"
-                  title="${t[e.id] ? P("collapse") : P("expand")}"
-                  aria-label="${t[e.id] ? P("collapse") : P("expand")}"
+                  title="${t[e.id] ? I("collapse") : I("expand")}"
+                  aria-label="${t[e.id] ? I("collapse") : I("expand")}"
                 >
                   <ha-icon
                     icon="${t[e.id] ? "mdi:chevron-up" : "mdi:chevron-down"}"
                   ></ha-icon>
                 </button>
               </div>
-              ${t[e.id] && e.description ? x`
+              ${t[e.id] && e.description ? C`
                       <div>
-                        <strong>${P("warning.valid_from")}: </strong>
-                        ${e.valid_from ? new Date(e.valid_from).toLocaleString() : P("unknown")}
-                        <strong>${P("warning.valid_to")}: </strong>
-                        ${e.valid_to ? new Date(e.valid_to).toLocaleString() : P("unknown")}
+                        <strong>${I("warning.valid_from")}: </strong>
+                        ${e.valid_from ? new Date(e.valid_from).toLocaleString() : I("unknown")}
+                        <strong>${I("warning.valid_to")}: </strong>
+                        ${e.valid_to ? new Date(e.valid_to).toLocaleString() : I("unknown")}
                       </div>
                       <div
                         style="font-size: 14px; line-height: 1.4; margin-top: 4px;"
-                        .innerHTML="${ia(String(J.parse(e.description || "")))}"
+                        .innerHTML="${mh(String(X.parse(e.description || "")))}"
                       ></div>
                     ` : ""}
             </li>
@@ -5946,21 +6118,19 @@ function aa(e, t, n) {
     </div>
   `;
 }
-// src/utils/warnings/ranked.ts
-function oa(e) {
-	return {
-		yellow: "#f6c90e",
-		orange: "#e17055",
-		red: "#dc143c",
-		violet: "#8e44ad",
-		gray: "var(--disabled-text-color, #9e9e9e)"
-	}[e?.toLowerCase()] ?? "var(--primary-text-color, #fff)";
-}
-function sa(e, t, n, r, i, a = 0) {
+function gh(e, t, n, r, i, a = 0) {
 	let o = e.attributes;
 	if (!o.has_warning) return null;
-	let s = oa(o.icon_color), c = o.icon || "mdi:alert", l = i.formatEntityState(e), u = !!n[t], d = !!(o.html_text || o.text || o.links?.length);
-	return x`
+	let s = function(e) {
+		return {
+			yellow: "#f6c90e",
+			orange: "#e17055",
+			red: "#dc143c",
+			violet: "#8e44ad",
+			gray: "var(--disabled-text-color, #9e9e9e)"
+		}[e?.toLowerCase()] ?? "var(--primary-text-color, #fff)";
+	}(o.icon_color), c = o.icon || "mdi:alert", l = i.formatEntityState(e), u = !!n[t], d = !!(o.html_text || o.text || o.links?.length);
+	return C`
     <li style="margin-bottom: 12px;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <ha-icon icon="${c}" style="color: ${s}; flex-shrink: 0;"></ha-icon>
@@ -5968,40 +6138,40 @@ function sa(e, t, n, r, i, a = 0) {
           style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"
         >
           <span style="font-weight: bold;">${l}</span>
-          ${o.level_name ? x`<span style="font-size: 12px; opacity: 0.8;">(${o.level_name})</span>` : ""}
-          ${a > 0 ? x`<span
+          ${o.level_name ? C`<span style="font-size: 12px; opacity: 0.8;">(${o.level_name})</span>` : ""}
+          ${a > 0 ? C`<span
                   style="font-size: 12px; opacity: 0.75;"
-                  title="${P("warning.warnings_additional", { count: a })}"
+                  title="${I("warning.warnings_additional", { count: a })}"
                 >
                   +${a}
                 </span>` : ""}
         </div>
-        ${d ? x`
+        ${d ? C`
                 <button
                   @click=${() => r(t)}
                   style="background:none;border:none;cursor:pointer;color:var(--primary-text-color,#fff);font-size:16px;flex-shrink:0;"
-                  title="${P(u ? "collapse" : "expand")}"
-                  aria-label="${P(u ? "collapse" : "expand")}"
+                  title="${I(u ? "collapse" : "expand")}"
+                  aria-label="${I(u ? "collapse" : "expand")}"
                 >
                   <ha-icon icon="${u ? "mdi:chevron-up" : "mdi:chevron-down"}"></ha-icon>
                 </button>
               ` : ""}
       </div>
-      ${u ? x`
+      ${u ? C`
               <div style="margin-top: 6px; font-size: 13px; opacity: 0.85;">
-                ${o.valid_from || o.valid_to ? x`
+                ${o.valid_from || o.valid_to ? C`
                         <div style="margin-bottom: 4px;">
-                          ${o.valid_from ? x`<strong>${P("warning.valid_from")}: </strong>${new Date(o.valid_from).toLocaleString()}&nbsp;` : ""}
-                          ${o.valid_to ? x`<strong>${P("warning.valid_to")}: </strong>${new Date(o.valid_to).toLocaleString()}` : ""}
+                          ${o.valid_from ? C`<strong>${I("warning.valid_from")}: </strong>${new Date(o.valid_from).toLocaleString()}&nbsp;` : ""}
+                          ${o.valid_to ? C`<strong>${I("warning.valid_to")}: </strong>${new Date(o.valid_to).toLocaleString()}` : ""}
                         </div>
                       ` : ""}
-                ${o.html_text ? x`<div
+                ${o.html_text ? C`<div
                         style="line-height: 1.4; margin-bottom: 4px;"
-                        .innerHTML="${ia(o.html_text)}"
-                      ></div>` : o.text ? x`<div style="line-height: 1.4; margin-bottom: 4px;">${o.text}</div>` : ""}
-                ${o.links?.length ? x`
+                        .innerHTML="${mh(o.html_text)}"
+                      ></div>` : o.text ? C`<div style="line-height: 1.4; margin-bottom: 4px;">${o.text}</div>` : ""}
+                ${o.links?.length ? C`
                         <div style="display: flex; flex-direction: column; gap: 2px;">
-                          ${o.links.map((e) => x`
+                          ${o.links.map((e) => C`
                               <a
                                 href="${e.url.startsWith("http") ? e.url : e.alt_url ?? e.url}"
                                 target="_blank"
@@ -6019,7 +6189,7 @@ function sa(e, t, n, r, i, a = 0) {
     </li>
   `;
 }
-function ca(e, t, n, r, i, a) {
+function _h(e, t, n, r, i, a) {
 	let o = e.attributes;
 	if (!o.has_warning) return null;
 	let s = {
@@ -6028,26 +6198,26 @@ function ca(e, t, n, r, i, a) {
 		orange: "severe",
 		yellow: "warning"
 	}[o.icon_color?.toLowerCase()] ?? "info", c = !!t?.attributes?.has_warning, l = !!n?.attributes?.has_warning, u = o.additional_warning_count ?? 0, d = Math.max(u - +!!c - !!l, 0), f = 1 + u;
-	return x`
+	return C`
     <div class="warning-section ${s}">
-      <strong>${f === 1 ? P("warning.weather_warning") : P("warning.weather_warnings", { count: f })}</strong>
+      <strong>${f === 1 ? I("warning.weather_warning") : I("warning.weather_warnings", { count: f })}</strong>
       <ul style="margin: 6px 0 0 0; padding-left: 18px;">
         ${[
-		sa(e, "primary", r, i, a, d),
-		t ? sa(t, "secondary", r, i, a) : null,
-		n ? sa(n, "tertiary", r, i, a) : null
+		gh(e, "primary", r, i, a, d),
+		t ? gh(t, "secondary", r, i, a) : null,
+		n ? gh(n, "tertiary", r, i, a) : null
 	].filter(Boolean)}
       </ul>
     </div>
   `;
 }
 // src/utils/warning-renderer.ts
-function la(e, t, n, r, i, a, o) {
-	return t && t.attributes?.has_warning !== void 0 ? ca(t, n, r, i, a, o) : e ? aa(e, i, a) : null;
+function eg(e, t, n, r, i, a, o) {
+	return t && t.attributes?.has_warning !== void 0 ? _h(t, n, r, i, a, o) : e ? hh(e, i, a) : null;
 }
 // src/utils/weather-forecast.ts
-var ua = 2e4;
-function da(e, t) {
+var tg = 2e4;
+function ng(e, t) {
 	if (typeof window < "u") {
 		try {
 			if (window.localStorage.getItem("swissweather-debug") !== "true") return;
@@ -6058,7 +6228,7 @@ function da(e, t) {
 		console.debug(`[SwissWeather forecast] ${e}`, t);
 	}
 }
-async function fa(e, t, n) {
+async function rg(e, t, n) {
 	let r = {
 		type: "call_service",
 		domain: "weather",
@@ -6069,22 +6239,22 @@ async function fa(e, t, n) {
 		},
 		return_response: !0
 	}, i, a = Date.now();
-	da("request started", {
+	ng("request started", {
 		entityId: t,
 		forecastType: n
 	});
 	try {
 		let o = new Promise((e, t) => {
-			i = setTimeout(() => t(/* @__PURE__ */ Error(`Forecast request timed out after ${ua}ms`)), ua);
+			i = setTimeout(() => t(/* @__PURE__ */ Error(`Forecast request timed out after ${tg}ms`)), tg);
 		}), s = (await Promise.race([e.callWS(r), o]))?.response?.[t]?.forecast;
-		return da("request completed", {
+		return ng("request completed", {
 			entityId: t,
 			forecastType: n,
 			count: Array.isArray(s) ? s.length : 0,
 			durationMs: Date.now() - a
 		}), Array.isArray(s) ? s : [];
 	} catch (e) {
-		throw da("request failed", {
+		throw ng("request failed", {
 			entityId: t,
 			forecastType: n,
 			durationMs: Date.now() - a,
@@ -6094,8 +6264,8 @@ async function fa(e, t, n) {
 		i !== void 0 && clearTimeout(i);
 	}
 }
-async function pa(e, t) {
-	let [n, r] = await Promise.allSettled([fa(e, t, "daily"), fa(e, t, "hourly")]);
+async function ig(e, t) {
+	let [n, r] = await Promise.allSettled([rg(e, t, "daily"), rg(e, t, "hourly")]);
 	return {
 		daily: n.status === "fulfilled" ? { forecast: n.value } : {
 			forecast: [],
@@ -6108,7 +6278,7 @@ async function pa(e, t) {
 	};
 }
 // src/cards/uv-index/uv-data.ts
-var ma = [
+var ag = [
 	{
 		level: "low",
 		range: "0–2",
@@ -6135,21 +6305,21 @@ var ma = [
 		color: "#6b49c8"
 	}
 ];
-function ha(e) {
+function og(e) {
 	if (typeof e != "string" || !/^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(e.trim())) return;
 	let t = Number(e);
 	return Number.isFinite(t) ? t : void 0;
 }
-function ga(e) {
+function sg(e) {
 	if (!Number.isFinite(e) || e < 0) throw Error(`Invalid UV index: ${e}`);
-	return ma[e < 3 ? 0 : e < 6 ? 1 : e < 8 ? 2 : e < 11 ? 3 : 4];
+	return ag[e < 3 ? 0 : e < 6 ? 1 : e < 8 ? 2 : e < 11 ? 3 : 4];
 }
-function _a(e) {
-	return e ? e.state === "unknown" || e.state === "unavailable" ? "unavailable" : ha(e.state) === void 0 ? "invalid" : "available" : "missing";
+function cg(e) {
+	return e ? e.state === "unknown" || e.state === "unavailable" ? "unavailable" : og(e.state) === void 0 ? "invalid" : "available" : "missing";
 }
 // src/cards/uv-index/uv-index.ts
-M({ loader: (e) => j(e) });
-var va = class extends w {
+P({ loader: (e) => N(e) });
+var lg = class extends E {
 	constructor(...e) {
 		super(...e), this.readingType = "current";
 	}
@@ -6240,64 +6410,64 @@ var va = class extends w {
   `;
 	}
 	_reading(e, t) {
-		let n = e ? this.hass?.states[e] : void 0, r = _a(n), i = ha(n?.state), a = (this.hass?.selectedLanguage || this.hass?.language || "en").replace(/_/g, "-"), o = n?.last_updated ? new Date(n.last_updated) : void 0, s = i === void 0 ? void 0 : ga(i);
-		return x`<div class="reading">
-      <div class="label">${P(`uv.${t}`)}</div>
-      ${s && i !== void 0 ? x`
+		let n = e ? this.hass?.states[e] : void 0, r = cg(n), i = og(n?.state), a = (this.hass?.selectedLanguage || this.hass?.language || "en").replace(/_/g, "-"), o = n?.last_updated ? new Date(n.last_updated) : void 0, s = i === void 0 ? void 0 : sg(i);
+		return C`<div class="reading">
+      <div class="label">${I(`uv.${t}`)}</div>
+      ${s && i !== void 0 ? C`
               <div class="value">
                 ${new Intl.NumberFormat(a, { maximumFractionDigits: 20 }).format(i)}
               </div>
               <div class="level">
                 <span class="dot" style=${`background:${s.color}`} aria-hidden="true"></span
-                >${P(`uv.levels.${s.level}`)}
+                >${I(`uv.levels.${s.level}`)}
               </div>
-            ` : x`<p class="status" role="status">
-              ${P(e ? `uv.status.${r}` : "uv.not_configured")}
+            ` : C`<p class="status" role="status">
+              ${I(e ? `uv.status.${r}` : "uv.not_configured")}
             </p>`}
-      ${o && Number.isFinite(o.getTime()) ? x`<time datetime=${o.toISOString()}>
-              ${P("uv.updated", { time: o.toLocaleString(a) })}
+      ${o && Number.isFinite(o.getTime()) ? C`<time datetime=${o.toISOString()}>
+              ${I("uv.updated", { time: o.toLocaleString(a) })}
             </time>` : ""}
     </div>`;
 	}
 	render() {
-		if (!this.hass) return x``;
+		if (!this.hass) return C``;
 		let e = this.hass.selectedLanguage || this.hass.language || "en";
-		return e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => this.requestUpdate())), x`<h3>${P("uv.title")}</h3>
+		return e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => this.requestUpdate())), C`<h3>${I("uv.title")}</h3>
       <div class="readings">
         ${this._reading(this.entity, this.readingType)}
         ${this.maxEntity && this.readingType !== "daily_max" ? this._reading(this.maxEntity, "daily_max") : ""}
       </div>
-      <div class="scale" aria-label=${P("uv.scale")}>
-        ${ma.map((e) => x`<div>
+      <div class="scale" aria-label=${I("uv.scale")}>
+        ${ag.map((e) => C`<div>
               <div class="band" style=${`background:${e.color}`}></div>
               <div class="range">${e.range}</div>
             </div>`)}
       </div>
       <div class="legend">
-        ${ma.map((e) => x`<span><span class="dot" style=${`background:${e.color}`} aria-hidden="true"></span>${P(`uv.levels.${e.level}`)}</span>`)}
+        ${ag.map((e) => C`<span><span class="dot" style=${`background:${e.color}`} aria-hidden="true"></span>${I(`uv.levels.${e.level}`)}</span>`)}
       </div>
       <a
         class="source"
         href="https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/uv-index.html"
         target="_blank"
         rel="noopener noreferrer"
-        >${P("uv.about")}</a
+        >${I("uv.about")}</a
       >`;
 	}
 };
 // src/cards/full-card/swissweather-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], va.prototype, "hass", void 0), k([E(), O("design:type", String)], va.prototype, "entity", void 0), k([E(), O("design:type", String)], va.prototype, "maxEntity", void 0), k([E(), O("design:type", Object)], va.prototype, "readingType", void 0), va = k([T("swissweather-uv-index")], va), M({ loader: (e) => j(e) });
-var Y = class extends w {
+j([O({ attribute: !1 }), A("design:type", Object)], lg.prototype, "hass", void 0), j([O(), A("design:type", String)], lg.prototype, "entity", void 0), j([O(), A("design:type", String)], lg.prototype, "maxEntity", void 0), j([O(), A("design:type", Object)], lg.prototype, "readingType", void 0), lg = j([D("swissweather-uv-index")], lg), P({ loader: (e) => N(e) });
+var Z = class extends E {
 	constructor(...e) {
 		super(...e), this._forecast = [], this._hourlyForecast = [], this._forecastLoading = !1, this._forecastLoaded = !1, this._hourlyForecastError = !1, this._openWarnings = {}, this._forecastRequestId = 0, this._toggleWarning = (e) => {
 			this._openWarnings = {
 				...this._openWarnings,
 				[e]: !this._openWarnings[e]
 			}, this.requestUpdate();
-		}, this._formatForecastDate = (e) => On(e, this.hass?.selectedLanguage || this.hass?.language || "en");
+		}, this._formatForecastDate = (e) => ns(e, this.hass?.selectedLanguage || this.hass?.language || "en");
 	}
 	updated(e) {
-		super.updated(e), e.has("_hourlyForecast") && da("full card rendered", {
+		super.updated(e), e.has("_hourlyForecast") && ng("full card rendered", {
 			entityId: this.config?.entity,
 			hourlyCount: this._hourlyForecast.length,
 			dailyCount: this._forecast.length
@@ -6308,7 +6478,7 @@ var Y = class extends w {
 		let t = ++this._forecastRequestId;
 		this._forecastLoading = !0, this._forecastLoaded = !1, this._hourlyForecastError = !1;
 		try {
-			let n = await pa(this.hass, e);
+			let n = await ig(this.hass, e);
 			if (t !== this._forecastRequestId) return;
 			this._forecast = n.daily.forecast, this._hourlyForecast = n.hourly.forecast, this._hourlyForecastError = !!n.hourly.error, n.daily.error && console.warn("⚠️ Daily forecast loading failed:", n.daily.error), n.hourly.error && console.warn("⚠️ Hourly forecast loading failed:", n.hourly.error);
 		} catch (e) {
@@ -6319,7 +6489,7 @@ var Y = class extends w {
 		}
 	}
 	static {
-		this.styles = Dn;
+		this.styles = ts;
 	}
 	setConfig(e) {
 		if (!e.entity) throw Error("You need to define an entity");
@@ -6332,7 +6502,7 @@ var Y = class extends w {
 	}
 	static getStubConfig() {
 		return {
-			type: "custom:" + Cn,
+			type: "custom:" + ho,
 			entity: "",
 			show_location: !0,
 			location: "Schweiz",
@@ -6355,10 +6525,10 @@ var Y = class extends w {
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(wn);
+		return document.createElement(go);
 	}
 	static getConfigSchema() {
-		return z;
+		return V;
 	}
 	_getEntityState(e) {
 		return this.hass?.states[e];
@@ -6384,53 +6554,53 @@ var Y = class extends w {
 		][Math.round(e / 22.5) % 16];
 	}
 	_renderWarningSection(e, t, n, r) {
-		return la(e, t, n, r, this._openWarnings, this._toggleWarning, this.hass);
+		return eg(e, t, n, r, this._openWarnings, this._toggleWarning, this.hass);
 	}
 	_renderForecastTemperature(e) {
-		return this._hourlyForecast.length > 0 ? x`<forecast-temperature-chart
+		return this._hourlyForecast.length > 0 ? C`<forecast-temperature-chart
           .hourlyForecast=${this._hourlyForecast}
           .forecastHours=${e}
           .show_temperature=${this.config.show_temperature !== !1}
-          ._t=${I}
-        ></forecast-temperature-chart>` : x``;
+          ._t=${R}
+        ></forecast-temperature-chart>` : C``;
 	}
 	_renderForecastPrecipitation(e) {
-		return this._hourlyForecast.length > 0 ? x`<precipitation-chart
+		return this._hourlyForecast.length > 0 ? C`<precipitation-chart
           .hourlyForecast=${this._hourlyForecast}
           .forecastHours=${e}
           .show_precipitation=${this.config.show_precipitation !== !1}
-          ._t=${I}
-        ></precipitation-chart>` : x``;
+          ._t=${R}
+        ></precipitation-chart>` : C``;
 	}
 	_renderForecastSunshine(e, t, n) {
-		return this._hourlyForecast.length > 0 ? x`<sunshine-chart
+		return this._hourlyForecast.length > 0 ? C`<sunshine-chart
           .hourlyForecast=${this._hourlyForecast}
           .forecastHours=${n}
           .show_sunshine=${this.config.show_sunshine !== !1}
           .weatherEntity=${e}
           .sun_entity=${t}
-          ._t=${I}
-        ></sunshine-chart>` : x``;
+          ._t=${R}
+        ></sunshine-chart>` : C``;
 	}
 	_renderForecastWind(e) {
-		return this._hourlyForecast.length > 0 ? x`<wind-chart
+		return this._hourlyForecast.length > 0 ? C`<wind-chart
           .hourlyForecast=${this._hourlyForecast}
           .forecastHours=${e}
           .show_wind=${this.config.show_wind !== !1}
-          ._t=${I}
-        ></wind-chart>` : x``;
+          ._t=${R}
+        ></wind-chart>` : C``;
 	}
 	_renderCurrentWeather(e, t, n, r, i, a) {
-		return x`
+		return C`
       <div class="section-title">
         <ha-icon icon="mdi:calendar"></ha-icon>
-        ${I("current_weather")}
+        ${R("current_weather")}
       </div>
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-icon"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
           <div class="metric-value">${Math.round(e)} km/h</div>
-          <div class="metric-label">${I("wind")}</div>
+          <div class="metric-label">${R("wind")}</div>
         </div>
         <div class="metric-card">
           <div class="wind-compass">
@@ -6440,53 +6610,53 @@ var Y = class extends w {
             ></div>
           </div>
           <div class="metric-value">${this._formatWindDirection(t)}</div>
-          <div class="metric-label">${I("direction")}</div>
+          <div class="metric-label">${R("direction")}</div>
         </div>
         <div class="metric-card">
           <div class="metric-icon"><ha-icon icon="mdi:water-percent"></ha-icon></div>
           <div class="metric-value">${n}%</div>
-          <div class="metric-label">${I("humidity")}</div>
+          <div class="metric-label">${R("humidity")}</div>
         </div>
         <div class="metric-card">
           <div class="metric-icon"><ha-icon icon="mdi:gauge"></ha-icon></div>
           <div class="metric-value">${r} hPa</div>
-          <div class="metric-label">${I("pressure")}</div>
+          <div class="metric-label">${R("pressure")}</div>
         </div>
-        ${a ? x`
+        ${a ? C`
                 <div class="metric-card">
                   <div class="metric-icon"><ha-icon icon="mdi:white-balance-sunny"></ha-icon></div>
                   <div class="metric-value">${parseFloat(a.state).toFixed(1)}h</div>
-                  <div class="metric-label">${I("sunshine")}</div>
+                  <div class="metric-label">${R("sunshine")}</div>
                 </div>
               ` : ""}
-        ${i > 0 ? x`
+        ${i > 0 ? C`
                 <div class="metric-card">
                   <div class="metric-icon"><ha-icon icon="mdi:eye"></ha-icon></div>
                   <div class="metric-value">${i} km</div>
-                  <div class="metric-label">${I("visibility")}</div>
+                  <div class="metric-label">${R("visibility")}</div>
                 </div>
               ` : ""}
       </div>
     `;
 	}
 	_renderCurrentWeatherSection(e, t, n, r, i, a) {
-		return x`
+		return C`
       <div class="current-weather-section">
-        ${this.config.compact_mode === !0 ? x`
+        ${this.config.compact_mode === !0 ? C`
                 ${this._renderCurrentWeatherCompactMode(e, t, n, r, i, a)}
-              ` : x`
+              ` : C`
                 ${this._renderCurrentWeather(e, t, n, r, i, a)}
               `}
       </div>
     `;
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
+		if (!this.hass || !this.config) return C``;
 		let e = (this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2);
-		e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => this.requestUpdate()));
+		e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => this.requestUpdate()));
 		let t = this._getEntityState(this.config.entity), n = this._getEntityState(this.config.sun_entity || "sun.sun");
-		if (!t) return x`<div>Entity not found: ${this.config.entity}</div>`;
-		let r = this.config.show_location !== !1, i = this.config.location || I("location"), a = t.attributes.temperature, o = t.state, s = this.config.wind_entity ? this._getEntityState(this.config.wind_entity) : null, c = this.config.wind_direction_entity ? this._getEntityState(this.config.wind_direction_entity) : null, l = this.config.sunshine_entity ? this._getEntityState(this.config.sunshine_entity) : null, u = this.config.warning_entity ? this._getEntityState(this.config.warning_entity) : null, d = this.config.primary_warning_entity ? this._getEntityState(this.config.primary_warning_entity) : null, f = this.config.secondary_warning_entity ? this._getEntityState(this.config.secondary_warning_entity) : null, p = this.config.tertiary_warning_entity ? this._getEntityState(this.config.tertiary_warning_entity) : null, m = s ? parseFloat(s.state) : t.attributes.wind_speed || 0, h = c ? parseFloat(c.state) : t.attributes.wind_bearing || 0, g = t.attributes.humidity || 0, ee = t.attributes.pressure || 0, te = t.attributes.visibility || 0, _ = this.config.forecast_hours ?? 6, ne = Sn({
+		if (!t) return C`<div>Entity not found: ${this.config.entity}</div>`;
+		let r = this.config.show_location !== !1, i = this.config.location || R("location"), a = t.attributes.temperature, o = t.state, s = this.config.wind_entity ? this._getEntityState(this.config.wind_entity) : null, c = this.config.wind_direction_entity ? this._getEntityState(this.config.wind_direction_entity) : null, l = this.config.sunshine_entity ? this._getEntityState(this.config.sunshine_entity) : null, u = this.config.warning_entity ? this._getEntityState(this.config.warning_entity) : null, d = this.config.primary_warning_entity ? this._getEntityState(this.config.primary_warning_entity) : null, f = this.config.secondary_warning_entity ? this._getEntityState(this.config.secondary_warning_entity) : null, p = this.config.tertiary_warning_entity ? this._getEntityState(this.config.tertiary_warning_entity) : null, m = s ? parseFloat(s.state) : t.attributes.wind_speed || 0, h = c ? parseFloat(c.state) : t.attributes.wind_bearing || 0, g = t.attributes.humidity || 0, _ = t.attributes.pressure || 0, ee = t.attributes.visibility || 0, v = this.config.forecast_hours ?? 6, te = mo({
 			chartOrder: this.config.chart_order,
 			showTemperature: this.config.show_temperature,
 			showPrecipitation: this.config.show_precipitation,
@@ -6498,7 +6668,7 @@ var Y = class extends w {
 			let i = "", a = r && this._hourlyForecast.length > 0, o = r && this._forecastLoaded && this._hourlyForecast.length === 0 && !this._forecastLoading;
 			switch (e) {
 				case "uv":
-					i = this.config.show_uv === !0 ? x`<div style="margin:16px 0;">
+					i = this.config.show_uv === !0 ? C`<div style="margin:16px 0;">
                   <swissweather-uv-index
                     .hass=${this.hass}
                     .entity=${this.config.uv_entity}
@@ -6508,34 +6678,34 @@ var Y = class extends w {
                 </div>` : "";
 					break;
 				case "temperature":
-					i = this._renderForecastTemperature(_);
+					i = this._renderForecastTemperature(v);
 					break;
 				case "precipitation":
-					i = this._renderForecastPrecipitation(_);
+					i = this._renderForecastPrecipitation(v);
 					break;
 				case "sunshine":
-					i = this._renderForecastSunshine(t, n, _);
+					i = this._renderForecastSunshine(t, n, v);
 					break;
 				case "wind":
-					i = this._renderForecastWind(_);
+					i = this._renderForecastWind(v);
 					break;
 				case "forecast": i = this._showDailyForecast();
 			}
-			return x`
-        ${a ? x`
+			return C`
+        ${a ? C`
                 <div class="section-title hourly-forecast-title">
                   <ha-icon icon="mdi:clock"></ha-icon>
-                  ${I("hourly_charts.forecast_hours", { hours: _ })}
+                  ${R("hourly_charts.forecast_hours", { hours: v })}
                 </div>
               ` : ""}
-        ${o ? x`<div class="forecast-error">
-                ${I(this._hourlyForecastError ? "hourly_charts.forecast_request_failed" : "hourly_charts.no_forecast_data")}
+        ${o ? C`<div class="forecast-error">
+                ${R(this._hourlyForecastError ? "hourly_charts.forecast_request_failed" : "hourly_charts.no_forecast_data")}
               </div>` : ""}
         ${i}
       `;
 		});
-		return x`
-      ${r ? x`
+		return C`
+      ${r ? C`
               <div class="header">
                 <div class="location">${i}</div>
               </div>
@@ -6545,24 +6715,24 @@ var Y = class extends w {
       <div class="current-weather">
         <div>
           <div class="current-temp">${a}°</div>
-          <div class="condition">${I(o)}</div>
+          <div class="condition">${R(o)}</div>
         </div>
         <div class="current-details">
           <div
             class="weather-icon"
             style="color: var(--icon-color, #fff); width: 64px; height: 64px;"
           >
-            ${ar(o, this.config.enable_animate_weather_icons ? "animated" : "mdi", "64px", sr(this.hass, this.config))}
+            ${hc(o, this.config.enable_animate_weather_icons ? "animated" : "mdi", "64px", _c(this.hass, this.config))}
           </div>
         </div>
       </div>
 
-      ${this._renderCurrentWeatherSection(m, h, g, ee, te, l)}
-      ${ne}
+      ${this._renderCurrentWeatherSection(m, h, g, _, ee, l)}
+      ${te}
     `;
 	}
 	_renderCurrentWeatherCompactMode(e, t, n, r, i, a) {
-		return x`
+		return C`
       <div class="metrics-table">
         <div class="metric-card">
           <div class="metric-icon"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
@@ -6585,13 +6755,13 @@ var Y = class extends w {
           <div class="metric-icon"><ha-icon icon="mdi:gauge"></ha-icon></div>
           <div class="metric-value">${r} hPa</div>
         </div>
-        ${a ? x`
+        ${a ? C`
                 <div class="metric-card">
                   <div class="metric-icon"><ha-icon icon="mdi:white-balance-sunny"></ha-icon></div>
                   <div class="metric-value">${parseFloat(a.state).toFixed(1)}h</div>
                 </div>
               ` : ""}
-        ${i > 0 ? x`
+        ${i > 0 ? C`
                 <div class="metric-card">
                   <div class="metric-icon"><ha-icon icon="mdi:eye"></ha-icon></div>
                   <div class="metric-value">${i} km</div>
@@ -6601,34 +6771,34 @@ var Y = class extends w {
     `;
 	}
 	_showDailyForecast() {
-		return this.config.show_forecast === !1 ? x`` : this.config.compact_mode === !0 ? this._renderDailyForecastDiagram() : this._renderDailyForecastChart();
+		return this.config.show_forecast === !1 ? C`` : this.config.compact_mode === !0 ? this._renderDailyForecastDiagram() : this._renderDailyForecastChart();
 	}
 	_renderDailyForecastChart() {
-		return this._forecast.length > 0 ? x`<daily-forecast-chart
+		return this._forecast.length > 0 ? C`<daily-forecast-chart
           .forecast=${this._forecast}
           .forecastLoading=${this._forecastLoading}
           .show_forecast=${this.config.show_forecast !== !1}
           .config=${this.config}
-          ._t=${I}
-          .getWeatherIcon=${ar}
+          ._t=${R}
+          .getWeatherIcon=${hc}
           .formatDate=${this._formatForecastDate}
-        ></daily-forecast-chart>` : x``;
+        ></daily-forecast-chart>` : C``;
 	}
 	_renderDailyForecastDiagram() {
-		return this._forecast.length > 0 && this._hourlyForecast.length > 0 ? x`<daily-forecast-diagram
+		return this._forecast.length > 0 && this._hourlyForecast.length > 0 ? C`<daily-forecast-diagram
           .language=${this.hass.selectedLanguage || this.hass.language || "en"}
           .config=${this.config}
           .forecast=${[...this._forecast?.slice(0, 7) ?? []]}
           .hourlyForecast=${[...this._hourlyForecast]}
-          ._t=${I}
-          .getWeatherIcon=${ar}
+          ._t=${R}
+          .getWeatherIcon=${hc}
           .standalone=${!1}
-        ></daily-forecast-diagram>` : this._forecast.length > 0 ? this._renderDailyForecastChart() : x``;
+        ></daily-forecast-diagram>` : this._forecast.length > 0 ? this._renderDailyForecastChart() : C``;
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], Y.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Y.prototype, "config", void 0), k([D(), O("design:type", Array)], Y.prototype, "_forecast", void 0), k([D(), O("design:type", Array)], Y.prototype, "_hourlyForecast", void 0), k([D(), O("design:type", Object)], Y.prototype, "_forecastLoading", void 0), k([D(), O("design:type", Object)], Y.prototype, "_forecastLoaded", void 0), k([D(), O("design:type", Object)], Y.prototype, "_hourlyForecastError", void 0), k([D(), O("design:type", typeof Record > "u" ? Object : Record)], Y.prototype, "_openWarnings", void 0), Y = k([T(Cn)], Y);
+j([O({ attribute: !1 }), A("design:type", Object)], Z.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], Z.prototype, "config", void 0), j([k(), A("design:type", Array)], Z.prototype, "_forecast", void 0), j([k(), A("design:type", Array)], Z.prototype, "_hourlyForecast", void 0), j([k(), A("design:type", Object)], Z.prototype, "_forecastLoading", void 0), j([k(), A("design:type", Object)], Z.prototype, "_forecastLoaded", void 0), j([k(), A("design:type", Object)], Z.prototype, "_hourlyForecastError", void 0), j([k(), A("design:type", typeof Record > "u" ? Object : Record)], Z.prototype, "_openWarnings", void 0), Z = j([D(ho)], Z);
 // src/cards/forecast-diagram/const.ts
-var ya = `${R}-forecast-diagram-card`, ba = `${ya}-editor`, xa = [{
+var ug = `${B}-forecast-diagram-card`, dg = `${ug}-editor`, fg = [{
 	name: "entity",
 	required: !0,
 	selector: { entity: { domain: "weather" } },
@@ -6646,14 +6816,14 @@ var ya = `${R}-forecast-diagram-card`, ba = `${ya}-editor`, xa = [{
 	description: "config.descr.temperature_order"
 }];
 // src/cards/forecast-diagram/forecast-diagram-card-editor.ts
-M({ loader: (e) => j(e) });
-var Sa = class extends w {
+P({ loader: (e) => N(e) });
+var pg = class extends E {
 	constructor() {
 		super(), this._computeLabel = (e) => ({
-			entity: P("forecast_diagram.config.entity"),
-			sun_entity: P("forecast_diagram.config.sun_entity"),
-			temperature_order: P("config.temperature_order")
-		})[e.name] || e.name, this._computeHelper = (e) => e.description ? P(e.description) : "";
+			entity: I("forecast_diagram.config.entity"),
+			sun_entity: I("forecast_diagram.config.sun_entity"),
+			temperature_order: I("config.temperature_order")
+		})[e.name] || e.name, this._computeHelper = (e) => e.description ? I(e.description) : "";
 	}
 	setConfig(e) {
 		let t = { ...e };
@@ -6795,13 +6965,13 @@ var Sa = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			sun_entity: typeof this._config?.sun_entity == "string" ? this._config.sun_entity : void 0,
 			temperature_order: this._config?.temperature_order ?? "high_low"
-		}, t = xa.find((e) => e.name === "temperature_order"), n = t ? {
+		}, t = fg.find((e) => e.name === "temperature_order"), n = t ? {
 			...t,
 			selector: {
 				...t.selector,
@@ -6809,12 +6979,12 @@ var Sa = class extends w {
 					...t.selector.select,
 					options: t.selector.select?.options.map((e) => ({
 						...e,
-						label: P(e.label)
+						label: I(e.label)
 					})) ?? []
 				}
 			}
 		} : void 0;
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div>
@@ -6824,11 +6994,11 @@ var Sa = class extends w {
 
         <!-- General -->
         <div class="group">
-          <div class="group-title">${P("forecast_diagram.config.group_general") || "General"}</div>
+          <div class="group-title">${I("forecast_diagram.config.group_general") || "General"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${e}
-            .schema=${[xa.find((e) => e.name === "entity"), n].filter(Boolean)}
+            .schema=${[fg.find((e) => e.name === "entity"), n].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
             @value-changed=${this._valueChanged}
@@ -6837,11 +7007,11 @@ var Sa = class extends w {
 
         <!-- Sensors -->
         <div class="group">
-          <div class="group-title">${P("forecast_diagram.config.group_sensors") || "Sensors"}</div>
+          <div class="group-title">${I("forecast_diagram.config.group_sensors") || "Sensors"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${e}
-            .schema=${[xa.find((e) => e.name === "sun_entity")].filter(Boolean)}
+            .schema=${[fg.find((e) => e.name === "sun_entity")].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
             @value-changed=${this._valueChanged}
@@ -6849,7 +7019,7 @@ var Sa = class extends w {
         </div>
 
         <!-- Configuration Preview -->
-        ${this._config?.entity ? x`
+        ${this._config?.entity ? C`
                 <div class="preview">
                   <div class="preview-title">📋 YAML-Config</div>
                   <div class="preview-config">${this._renderConfigPreview()}</div>
@@ -6860,13 +7030,13 @@ var Sa = class extends w {
 	}
 	_renderConfigPreview() {
 		let e = { ...this._config };
-		return e.type ||= "custom:" + ya, Object.keys(e).forEach((t) => {
+		return e.type ||= "custom:" + ug, Object.keys(e).forEach((t) => {
 			(e[t] === void 0 || e[t] === "") && delete e[t];
 		}), Object.entries(e).map(([e, t]) => typeof t == "string" ? `${e}: "${t}"` : `${e}: ${t}`).join("\n");
 	}
 	_valueChanged(e) {
 		if (this._config ||= {
-			type: `custom:${ya}`,
+			type: `custom:${ug}`,
 			entity: "",
 			sun_entity: ""
 		}, e.type === "value-changed") {
@@ -6874,17 +7044,17 @@ var Sa = class extends w {
 				...this._config,
 				...n,
 				...t,
-				type: "custom:" + ya
+				type: "custom:" + ug
 			};
 			Object.keys(r).forEach((e) => {
 				(r[e] === "" || r[e] === void 0) && delete r[e];
-			}), this._config = r, L(this, "config-changed", { config: this._config });
+			}), this._config = r, z(this, "config-changed", { config: this._config });
 		}
 	}
 };
 // src/cards/forecast-diagram/forecast-diagram-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], Sa.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Sa.prototype, "lovelace", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Sa.prototype, "_config", void 0), Sa = k([T(ba), O("design:paramtypes", [])], Sa), M({ loader: (e) => j(e) });
-var Ca = class extends w {
+j([O({ attribute: !1 }), A("design:type", Object)], pg.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], pg.prototype, "lovelace", void 0), j([O({ attribute: !1 }), A("design:type", Object)], pg.prototype, "_config", void 0), pg = j([D(dg), A("design:paramtypes", [])], pg), P({ loader: (e) => N(e) });
+var mg = class extends E {
 	constructor() {
 		super(), this._forecast = [], this._hourlyForecast = [], this._forecastLoading = !1;
 	}
@@ -6978,15 +7148,15 @@ var Ca = class extends w {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${ya}`,
+			type: `custom:${ug}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(ba);
+		return document.createElement(dg);
 	}
 	static getConfigSchema() {
-		return xa;
+		return fg;
 	}
 	getCardSize() {
 		return this.config?.grid_options?.rows ?? 3;
@@ -7002,8 +7172,8 @@ var Ca = class extends w {
 		};
 	}
 	render() {
-		let e = or(this.hass, this.config.entity), t = this.config?.grid_options?.rows ?? 3;
-		return this.style.setProperty("--card-grid-rows", t.toString()), e ? !this._forecast || this._forecast.length === 0 ? x`<div>Loading forecast...</div>` : !this._hourlyForecast || this._hourlyForecast.length === 0 ? x`<div>Loading hourly forecast...</div>` : this._forecast.length > 0 && this._hourlyForecast.length > 0 ? x`<daily-forecast-diagram
+		let e = gc(this.hass, this.config.entity), t = this.config?.grid_options?.rows ?? 3;
+		return this.style.setProperty("--card-grid-rows", t.toString()), e ? !this._forecast || this._forecast.length === 0 ? C`<div>Loading forecast...</div>` : !this._hourlyForecast || this._hourlyForecast.length === 0 ? C`<div>Loading hourly forecast...</div>` : this._forecast.length > 0 && this._hourlyForecast.length > 0 ? C`<daily-forecast-diagram
           .language=${this.hass.selectedLanguage || this.hass.language || "en"}
           .config=${{
 			...this.config,
@@ -7011,23 +7181,23 @@ var Ca = class extends w {
 		}}
           .forecast=${[...this._forecast?.slice(0, 7) ?? []]}
           .hourlyForecast=${[...this._hourlyForecast]}
-          ._t=${I}
-          .getWeatherIcon=${ar}
+          ._t=${R}
+          .getWeatherIcon=${hc}
           .standalone=${!0}
-        ></daily-forecast-diagram>` : x`` : x`<div>Entity not found: ${this.config.entity}</div>`;
+        ></daily-forecast-diagram>` : C`` : C`<div>Entity not found: ${this.config.entity}</div>`;
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], Ca.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Ca.prototype, "config", void 0), k([D(), O("design:type", Array)], Ca.prototype, "_forecast", void 0), k([D(), O("design:type", Array)], Ca.prototype, "_hourlyForecast", void 0), k([D(), O("design:type", Object)], Ca.prototype, "_forecastLoading", void 0), Ca = k([T(ya), O("design:paramtypes", [])], Ca);
+j([O({ attribute: !1 }), A("design:type", Object)], mg.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], mg.prototype, "config", void 0), j([k(), A("design:type", Array)], mg.prototype, "_forecast", void 0), j([k(), A("design:type", Array)], mg.prototype, "_hourlyForecast", void 0), j([k(), A("design:type", Object)], mg.prototype, "_forecastLoading", void 0), mg = j([D(ug), A("design:paramtypes", [])], mg);
 // src/cards/animated-background/background/stable-random.ts
-function X(e, t) {
-	let n = Math.imul(e + 1, 2654435761) + Math.imul(t + 1, 2246822507);
-	return n = Math.imul(n ^ n >>> 16, 2246822507), n = Math.imul(n ^ n >>> 13, 3266489909), ((n ^ n >>> 16) >>> 0) / 4294967296;
+function Q(e, t) {
+	let n = Math.imul(e + 1, 0x9e3779b1) + Math.imul(t + 1, 0x85ebca6b);
+	return n = Math.imul(n ^ n >>> 16, 0x85ebca6b), (((n = Math.imul(n ^ n >>> 13, 0xc2b2ae35)) ^ n >>> 16) >>> 0) / 4294967296;
 }
 // src/cards/animated-background/background/shared.ts
-var wa = (e) => S`
+var hg = (e) => w`
 ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
-	let t = Math.floor(X(e, 1) * 100), n = Math.floor(X(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(X(e, 3) * 25), i = e * 100 + n, a = Math.floor(X(e, 4) * 2) + 1, o = 1 + X(e, 5), s = 44 + Math.floor(X(e, 6) * 90);
-	return S`
+	let t = Math.floor(Q(e, 1) * 100), n = Math.floor(Q(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(Q(e, 3) * 25), i = e * 100 + n, a = Math.floor(Q(e, 4) * 2) + 1, o = 1 + Q(e, 5), s = 44 + Math.floor(Q(e, 6) * 90);
+	return w`
     <g>
       <use href="#icon" x="${i}" y="${r}" width="80" height="40" transform="scale(${a})" opacity="0">
         <animate attributeName="opacity" values="0;${o};${o};0" dur="${s}s" repeatCount="indefinite"/>
@@ -7036,7 +7206,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </g>
     `;
 })}
-  `, Ta = (e) => S`
+  `, gg = (e) => w`
   <defs>
     <linearGradient id="moonGradient" x1="21.92" x2="38.52" y1="18.75" y2="47.52" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#86c3db"/>
@@ -7067,13 +7237,13 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   <!-- stars -->
   <g>
   ${Array.from({ length: Math.ceil(e / 100) }, (e, t) => t).map((e) => {
-	let t = Math.floor(X(e, 1) * 100), n = Math.floor(X(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(X(e, 3) * 25);
-	return S`
+	let t = Math.floor(Q(e, 1) * 100), n = Math.floor(Q(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(Q(e, 3) * 25);
+	return w`
     <use href="#starIcon" x="0" y="0" transform="translate(${e * 100 + n},${r}) scale(0.5)"/>
     `;
 })}
   </g>
-`, Ea = () => S`
+`, _g = () => w`
   <defs>
     <linearGradient id="sunshineBlueGradient" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4fc3f7" />
@@ -7095,7 +7265,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
       <animateTransform attributeName="transform" dur="45s" repeatCount="indefinite" type="rotate" values="0 32 32; 360 32 32"/>
     </path>
   </g>
-`, Da = (e) => S`
+`, e_ = (e) => w`
   <defs>
     <linearGradient id="sunshineBlueGradient" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4fc3f7" />
@@ -7132,8 +7302,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   <g>
     <use href="#sunIcon" x="200" y="50" width="100" height="100" opacity="0.9"/>
   </g>
-  ${wa(e)}
-  `, Oa = (e) => S`
+  ${hg(e)}
+  `, t_ = (e) => w`
   <defs>
     <linearGradient id="partlyCloudyNightGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7153,8 +7323,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   <g>
     <use href="#moonIcon" x="200" y="50" width="100" height="100" opacity="0.9"/>
   </g>
-  ${wa(e)}
-  `, ka = (e) => S`
+  ${hg(e)}
+  `, n_ = (e) => w`
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#a3bdc9ff" />
@@ -7172,8 +7342,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   </defs>
   <!-- background -->
   <rect width="100%" height="80%" fill="url(#background)" />
-  ${wa(e)}
-  `, Aa = (e) => S`
+  ${hg(e)}
+  `, r_ = (e) => w`
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#a3bdc9ff" />
@@ -7201,8 +7371,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   </defs>
   <!-- background -->
   <rect width="100%" height="80%" fill="url(#background)" />
-  ${wa(e)}
-  `, ja = (e) => S`
+  ${hg(e)}
+  `, i_ = (e) => w`
   <defs>
     <linearGradient id="hailBackground" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#9eb7c6" />
@@ -7236,15 +7406,15 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   </defs>
   <rect width="100%" height="80%" fill="url(#hailBackground)" />
   ${Array.from({ length: Math.ceil(e / 100) }, (e, t) => t).map((e) => {
-	let t = Math.floor(X(e, 1) * 100), n = Math.floor(X(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(X(e, 3) * 25);
-	return S`
+	let t = Math.floor(Q(e, 1) * 100), n = Math.floor(Q(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(Q(e, 3) * 25);
+	return w`
   <g>
     <use href="#hailIcon" x="0" y="-10" width="80" height="40" transform="scale(2.2) translate(${e * 100 + n},${r})" opacity="0.9"/>
     <animateTransform attributeName="transform" type="translate" values="0,0;20,0;0,0" dur="18s" repeatCount="indefinite"/>
   </g>
   `;
 })}
-  `, Ma = (e) => S`
+  `, a_ = (e) => w`
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#3580a39c" />
@@ -7280,9 +7450,9 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   </defs>
   <!-- background -->
   <rect width="100%" height="80%" fill="url(#background)" />
-  ${wa(e)}
+  ${hg(e)}
 
-  `, Na = (e) => S`
+  `, o_ = (e) => w`
   <defs>
     <linearGradient id="extremeRainGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7307,8 +7477,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
 
   <!-- Rain drops -->
   ${Array.from({ length: Math.ceil(e / 20) }, (e, t) => t).map((e) => {
-	let t = Math.floor(X(e, 1) * 100), n = Math.floor(X(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(X(e, 3) * 25), i = e * 20 + n;
-	return S`
+	let t = Math.floor(Q(e, 1) * 100), n = Math.floor(Q(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(Q(e, 3) * 25), i = e * 20 + n;
+	return w`
     <line x1="${i}" y1="${r}" x2="${i}" y2="${r + 10}" stroke="url(#extremeRainDropGradient)" stroke-width="2" stroke-linecap="round">
       <animate attributeName="y1" values="${r}; ${r + 20}" dur="0.5s" repeatCount="indefinite"/>
       <animate attributeName="y2" values="${r + 10}; ${r + 30}" dur="0.5s" repeatCount="indefinite"/>
@@ -7316,7 +7486,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </line>
     `;
 })}
-  `, Pa = (e) => S`
+  `, s_ = (e) => w`
   <defs>
     <linearGradient id="sleetGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7336,8 +7506,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </g>
   </defs>
 
-  ${wa(e)}
-  `, Fa = (e) => S`
+  ${hg(e)}
+  `, c_ = (e) => w`
   <defs>
     <linearGradient id="snowGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7369,8 +7539,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
 
   </defs>
 
-  ${wa(e)}
-  `, Ia = () => S`
+  ${hg(e)}
+  `, l_ = () => w`
   <defs>
     <radialGradient id="lwStormFlashGradient" cx="50%" cy="20%" r="90%">
       <stop offset="0%" style="stop-color:#f5f8ff;stop-opacity:0.85" />
@@ -7410,7 +7580,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   </defs>
   <use href="#lwStormFlash"/>
   <use href="#lwThunderRumble"/>
-`, La = (e) => S`
+`, u_ = (e) => w`
   <defs>
     <linearGradient id="windGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7436,8 +7606,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
 
   <!-- Wind lines -->
   ${Array.from({ length: Math.ceil(e / 50) }, (e, t) => t).map((e) => {
-	let t = Math.floor(X(e, 1) * 100), n = Math.floor(X(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(X(e, 3) * 25), i = e * 50 + n;
-	return S`
+	let t = Math.floor(Q(e, 1) * 100), n = Math.floor(Q(e, 2) * 10), r = (t - 50) / 5 + e * Math.floor(Q(e, 3) * 25), i = e * 50 + n;
+	return w`
     <line x1="${i}" y1="${r}" x2="${i + 30}" y2="${r}" stroke="url(#windLineGradient)" stroke-width="4" stroke-linecap="round">
       <animate attributeName="x1" values="${i}; ${i + 10}; ${i}" dur="3s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="${i + 30}; ${i + 40}; ${i + 30}" dur="3s" repeatCount="indefinite"/>
@@ -7445,7 +7615,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </line>
     `;
 })}
-  `, Ra = (e) => S`
+  `, d_ = (e) => w`
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#2e414aff" />
@@ -7474,11 +7644,11 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   <!-- background -->
   <rect width="100%" height="100%" fill="url(#background)" />
 
-   ${wa(e)}
+   ${hg(e)}
 
   <!-- Lightning flash effect that illuminates the entire background (full-size overlay) -->
-  ${Ia()}
-  `, za = (e) => S`
+  ${l_()}
+  `, f_ = (e) => w`
   <defs>
     <linearGradient id="b" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7513,11 +7683,11 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </g>
   </defs>
 
-  ${wa(e)}
+  ${hg(e)}
 
   <!-- Lightning flash effect for rainy thunderstorms -->
-  ${Ia()}
-  `, Ba = (e) => S`
+  ${l_()}
+  `, p_ = (e) => w`
   <defs>
     <linearGradient id="hurricaneGradient" x1="22.56" x2="39.2" y1="21.96" y2="50.8" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f7fe"/>
@@ -7532,28 +7702,28 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     </g>
   </defs>
 
-  ${wa(e)}
-  `, Va = (e, t, n) => {
-	if (!e) return x``;
+  ${hg(e)}
+  `, m_ = (e, t, n) => {
+	if (!e) return C``;
 	let r = n || 400;
 	return {
-		"clear-night": () => Ta(r),
-		cloudy: () => ka(r),
-		fog: () => Aa(r),
-		hail: () => ja(r),
-		lightning: () => Ra(r),
-		"lightning-rainy": () => za(r),
-		partlycloudy: () => t ? Da(r) : Oa(r),
-		pouring: () => Na(r),
-		rainy: () => Ma(r),
-		snowy: () => Fa(r),
-		"snowy-rainy": () => Pa(r),
-		sunny: () => Ea(),
-		windy: () => La(r),
-		"windy-variant": () => La(r),
-		exceptional: () => Ba(r)
-	}[e]?.() ?? x``;
-}, Ha = `${R}-animated-background-card`, Ua = `${Ha}-editor`, Wa = [
+		"clear-night": () => gg(r),
+		cloudy: () => n_(r),
+		fog: () => r_(r),
+		hail: () => i_(r),
+		lightning: () => d_(r),
+		"lightning-rainy": () => f_(r),
+		partlycloudy: () => t ? e_(r) : t_(r),
+		pouring: () => o_(r),
+		rainy: () => a_(r),
+		snowy: () => c_(r),
+		"snowy-rainy": () => s_(r),
+		sunny: () => _g(),
+		windy: () => u_(r),
+		"windy-variant": () => u_(r),
+		exceptional: () => p_(r)
+	}[e]?.() ?? C``;
+}, h_ = `${B}-animated-background-card`, g_ = `${h_}-editor`, __ = [
 	{
 		name: "entity",
 		required: !0,
@@ -7629,7 +7799,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
 		selector: { boolean: {} },
 		description: "bg_card.config.descr.photo_mode"
 	}
-], Ga = o`
+], e1 = o`
   @keyframes bg-pan {
     0% {
       transform: scale(1.02) translate3d(0, 0, 0);
@@ -7861,7 +8031,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
       display: none !important;
     }
   }
-`, Ka = o`
+`, t1 = o`
   .condition,
   .forecast-temps,
   .sun-times,
@@ -7955,7 +8125,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
       grid-area: 4 / 1;
     }
   }
-`, qa = o`
+`, n1 = o`
   :host {
     display: block;
     position: relative;
@@ -8027,7 +8197,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     min-height: 0;
     box-shadow: var(--ha-card-box-shadow, 0 4px 20px var(--box-shadow-color, rgba(0, 0, 0, 0.1)));
   }
-`, Ja = o`
+`, r1 = o`
   .weather-particles {
     position: absolute;
     inset: 0;
@@ -8333,7 +8503,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     mix-blend-mode: soft-light;
     z-index: 8;
   }
-`, Ya = o`
+`, i1 = o`
   .photo-fog {
     background:
       radial-gradient(130% 62% at 18% 74%, rgba(235, 243, 250, 0.34), rgba(235, 243, 250, 0) 72%),
@@ -8441,7 +8611,7 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
   .photo-rain {
     display: none;
   }
-`, Xa = o`
+`, a1 = o`
   ${o`
   .img-photo {
     position: absolute;
@@ -8848,8 +9018,8 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     filter: blur(14px) saturate(0.8) brightness(0.84);
   }
 `}
-  ${Ya}
-`, Z = class extends w {
+  ${i1}
+`, $ = class extends E {
 	constructor(...e) {
 		super(...e), this.hourlyForecast = [], this.forecastLoading = !1, this.show_forecast = !0, this.config = {}, this.compact = !0, this.maxHours = 6, this.alignRight = !0;
 	}
@@ -8934,25 +9104,25 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
 		return new Date(e).toLocaleTimeString([], { hour: "2-digit" });
 	}
 	render() {
-		if (this.show_forecast === !1 || this.config.show_forecast === !1) return x``;
+		if (this.show_forecast === !1 || this.config.show_forecast === !1) return C``;
 		let e = (this.hourlyForecast || []).slice(0, Math.max(1, this.maxHours));
-		return x`
+		return C`
       <div class="wrapper ${this.alignRight ? "align-right" : ""}">
-        ${this.compact ? x`` : x`
+        ${this.compact ? C`` : C`
                 <div class="section-title">
                   <ha-icon icon="mdi:clock-outline"></ha-icon>
                   ${this._t("hourly_charts.forecast_hours", { hours: e.length })}
                 </div>
               `}
         <div class="grid">
-          ${e.map((e) => x`
+          ${e.map((e) => C`
               <div class="tile">
                 <div class="label">${this._fmtHour(e.datetime ?? e.time)}</div>
                 <div class="icon">
                   ${this.getWeatherIcon(e.condition, this.config.enable_animate_weather_icons ? "animated" : "mdi", this.compact ? "18px" : "24px", !0)}
                 </div>
                 <div class="temps">
-                  ${typeof e.temperature == "number" ? x`<span>${Math.round(e.temperature)}°</span>` : ""}
+                  ${typeof e.temperature == "number" ? C`<span>${Math.round(e.temperature)}°</span>` : ""}
                 </div>
               </div>
             `)}
@@ -8961,46 +9131,46 @@ ${Array.from({ length: Math.ceil(e / 10) }, (e, t) => t).map((e) => {
     `;
 	}
 };
-k([E({ type: Array }), O("design:type", Array)], Z.prototype, "hourlyForecast", void 0), k([E({ type: Boolean }), O("design:type", Object)], Z.prototype, "forecastLoading", void 0), k([E({ type: Boolean }), O("design:type", Object)], Z.prototype, "show_forecast", void 0), k([E({ type: Object }), O("design:type", Object)], Z.prototype, "config", void 0), k([E({ type: Function }), O("design:type", Function)], Z.prototype, "_t", void 0), k([E({ type: Function }), O("design:type", Function)], Z.prototype, "getWeatherIcon", void 0), k([E({ type: Boolean }), O("design:type", Boolean)], Z.prototype, "compact", void 0), k([E({ type: Number }), O("design:type", Number)], Z.prototype, "maxHours", void 0), k([E({ type: Boolean }), O("design:type", Boolean)], Z.prototype, "alignRight", void 0), Z = k([T("hourly-forecast-chart")], Z);
+j([O({ type: Array }), A("design:type", Array)], $.prototype, "hourlyForecast", void 0), j([O({ type: Boolean }), A("design:type", Object)], $.prototype, "forecastLoading", void 0), j([O({ type: Boolean }), A("design:type", Object)], $.prototype, "show_forecast", void 0), j([O({ type: Object }), A("design:type", Object)], $.prototype, "config", void 0), j([O({ type: Function }), A("design:type", Function)], $.prototype, "_t", void 0), j([O({ type: Function }), A("design:type", Function)], $.prototype, "getWeatherIcon", void 0), j([O({ type: Boolean }), A("design:type", Boolean)], $.prototype, "compact", void 0), j([O({ type: Number }), A("design:type", Number)], $.prototype, "maxHours", void 0), j([O({ type: Boolean }), A("design:type", Boolean)], $.prototype, "alignRight", void 0), $ = j([D("hourly-forecast-chart")], $);
 // src/cards/animated-background/effects/weather-particles.ts
-function Za(e, t, n = !1) {
+function o1(e, t, n = !1) {
 	return Array.from({ length: e }, (e, r) => {
 		let i = t ? 14 : 4, a = t ? 72 : 96, o = i + (r * 31 + 17) % 100 / 100 * a, s = (t ? .95 : .9 + r % 5 * .14).toFixed(2), c = (-1 * (r % 7 * .23)).toFixed(2), l = (t ? 15 : 14) + r % 4 * 5, u = (.46 + r % 4 * .11).toFixed(2), d = (r % 2 == 0 ? 5 : -5) + (r % 3 - 1) * 1.7, f = r % 3 == 0 ? 1.6 : 2.1, p = n ? `${(-8 + (r * 19 + 13) % 100).toFixed(1)}%` : "-14%";
-		return x`<span
+		return C`<span
       class="rain-drop"
       style="--x:${o.toFixed(2)}%; --start-y:${p}; --duration:${s}s; --delay:${c}s; --h:${l}px; --opacity:${u}; --drift:${d.toFixed(1)}px; --w:${f}px;"
     ></span>`;
 	});
 }
-function Qa(e, t) {
+function s1(e, t) {
 	return Array.from({ length: e }, (e, n) => {
 		let r = t ? 12 : 2, i = t ? 76 : 98, a = r + (n * 29 + 7) % 100 / 100 * i, o = (t ? 6.1 : 5.6 + n % 5 * 1.1).toFixed(2), s = (-1 * (n % 9 * .7)).toFixed(2), c = (t ? 2.8 : 2.4 + n % 4 * 1.1).toFixed(1), l = (.52 + n % 4 * .11).toFixed(2), u = (n % 2 == 0 ? 13 : -13) + (n % 3 - 1) * 2.6, d = -u * .7;
-		return x`<span
+		return C`<span
       class="snow-flake"
       style="--x:${a.toFixed(2)}%; --duration:${o}s; --delay:${s}s; --size:${c}px; --opacity:${l}; --drift:${u}px; --drift-back:${d.toFixed(1)}px;"
       ><i></i><b></b
     ></span>`;
 	});
 }
-function $a(e, t, n = !1) {
+function c1(e, t, n = !1) {
 	return Array.from({ length: e }, (e, r) => {
 		let i = t ? 12 : 2, a = t ? 76 : 98, o = i + (r * 17 + 11) % 100 / 100 * a, s = (t ? 1.25 : 1.3 + r % 4 * .14).toFixed(2), c = (-1 * (r % 8 * .17)).toFixed(2), l = (t ? 8 : 7) + r % 3 * 2, u = (.22 + r % 4 * .07).toFixed(2), d = (r % 2 == 0 ? 2.5 : -2.5) + (r % 3 - 1) * 1.1, f = r % 2 == 0 ? 1 : 1.2, p = n ? `${(-8 + (r * 23 + 5) % 100).toFixed(1)}%` : "-12%";
-		return x`<span
+		return C`<span
       class="rain-drizzle"
       style="--x:${o.toFixed(2)}%; --start-y:${p}; --duration:${s}s; --delay:${c}s; --h:${l}px; --opacity:${u}; --drift:${d.toFixed(1)}px; --w:${f}px;"
     ></span>`;
 	});
 }
-function eo(e, t) {
+function l1(e, t) {
 	return Array.from({ length: e }, (e, n) => {
 		let r = t ? 14 : 4, i = t ? 72 : 96, a = r + (n * 31 + 17) % 100 / 100 * i, o = (t ? .73 : .62 + n % 5 * .075).toFixed(2), s = (-1 * (n % 7 * .19)).toFixed(2), c = (.72 + n % 4 * .09).toFixed(2), l = (n % 2 == 0 ? 3.4 : -3.4) + (n % 3 - 1) * 1.3, u = n % 2 == 0 ? 4.3 : 5.1;
-		return x`<span
+		return C`<span
       class="hail-stone"
       style="--x:${a.toFixed(2)}%; --duration:${o}s; --delay:${s}s; --opacity:${c}; --drift:${l.toFixed(1)}px; --size:${u}px;"
     ></span>`;
 	});
 }
-function to() {
+function u1() {
 	return [{
 		x: 28,
 		y: 22,
@@ -9011,12 +9181,12 @@ function to() {
 		y: 26,
 		delay: "-11s",
 		duration: "18s"
-	}].map((e) => x`<div
+	}].map((e) => C`<div
         class="photo-layer photo-lightning"
         style="--flash-x:${e.x}%; --flash-y:${e.y}%; --delay:${e.delay}; --flash-duration:${e.duration};"
       ></div>`);
 }
-function no() {
+function d1() {
 	return [{
 		left: 27,
 		top: 7,
@@ -9033,16 +9203,16 @@ function no() {
 		rotate: "4deg",
 		delay: "-11s",
 		duration: "18s"
-	}].map((e) => x`<div
+	}].map((e) => C`<div
         class="photo-layer photo-lightning-bolt"
         style="--bolt-left:${e.left}%; --bolt-top:${e.top}%; --bolt-height:${e.height}%; --bolt-width:${e.width}px; --bolt-rotate:${e.rotate}; --delay:${e.delay}; --flash-duration:${e.duration};"
       ></div>`);
 }
 // src/cards/animated-background/swissweather-bg-card.ts
-M({ loader: (e) => j(e) });
-var ro = class extends w {
+P({ loader: (e) => N(e) });
+var f1 = class extends E {
 	constructor(...e) {
-		super(...e), this._forecast = [], this._hourly = [], this._forecastLoading = !1, this._hourlyLoading = !1, this._dailyRequestId = 0, this._hourlyRequestId = 0, this._prefersReducedMotion = !1, this._formatForecastDate = (e) => On(e, this.hass?.selectedLanguage || this.hass?.language || "en");
+		super(...e), this._forecast = [], this._hourly = [], this._forecastLoading = !1, this._hourlyLoading = !1, this._dailyRequestId = 0, this._hourlyRequestId = 0, this._prefersReducedMotion = !1, this._formatForecastDate = (e) => ns(e, this.hass?.selectedLanguage || this.hass?.language || "en");
 	}
 	connectedCallback() {
 		super.connectedCallback();
@@ -9056,11 +9226,11 @@ var ro = class extends w {
 	}
 	static {
 		this.styles = [
-			qa,
-			Xa,
-			Ja,
-			Ga,
-			Ka
+			n1,
+			a1,
+			r1,
+			e1,
+			t1
 		];
 	}
 	setConfig(e) {
@@ -9080,15 +9250,15 @@ var ro = class extends w {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${Ha}`,
+			type: `custom:${h_}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(Ua);
+		return document.createElement(g_);
 	}
 	static getConfigSchema() {
-		return Wa;
+		return __;
 	}
 	updated(e) {
 		if (super.updated(e), this._syncSvgAnimations(), this.hass && this.config?.entity) {
@@ -9101,21 +9271,21 @@ var ro = class extends w {
 		for (let e of this.renderRoot.querySelectorAll(".img-svg svg")) "setCurrentTime" in e && typeof e.setCurrentTime == "function" && "pauseAnimations" in e && typeof e.pauseAnimations == "function" && "unpauseAnimations" in e && typeof e.unpauseAnimations == "function" && (this._prefersReducedMotion ? (e.setCurrentTime(30), e.pauseAnimations()) : e.unpauseAnimations());
 	}
 	render() {
-		if (N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2)), !this.hass || !this.config) return x``;
+		if (F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2)), !this.hass || !this.config) return C``;
 		let e = this.config?.grid_options?.rows ?? 3;
 		this.style.setProperty("--card-grid-rows", e.toString()), this.style.setProperty("--bg-card-height", this.config.grid_options?.rows === void 0 ? "auto" : `${e * 64 - 8}px`);
-		let t = or(this.hass, this.config.entity), n = t.attributes.temperature, r = t.state, i = sr(this.hass, this.config), a = this.clientWidth || 300, o = e * 64 - 8, s = this.config?.temperature_font_size, c = typeof s == "number" && s > 0 ? `${s}px` : "36px";
+		let t = gc(this.hass, this.config.entity), n = t.attributes.temperature, r = t.state, i = _c(this.hass, this.config), a = this.clientWidth || 300, o = e * 64 - 8, s = this.config?.temperature_font_size, c = typeof s == "number" && s > 0 ? `${s}px` : "36px";
 		this.style.setProperty("--bg-temp-font-size", c), this.style.setProperty("--bg-temp-img-top", `calc(${c})`);
 		let l = this._forecast && this._forecast.length > 0 ? this._forecast[0] : t.attributes.forecast ? t.attributes.forecast[0] : null, u = this.config.sun_entity, d = u ? this.hass.states[u] : void 0, f = d?.attributes?.next_rising ? new Date(d.attributes.next_rising) : void 0, p = d?.attributes?.next_setting ? new Date(d.attributes.next_setting) : void 0, m = (this.hass.selectedLanguage || this.hass.language || "en").replace("_", "-"), h = (e) => e ? e.toLocaleTimeString(m, {
 			hour: "2-digit",
 			minute: "2-digit"
 		}) : "--:--";
-		return x`
+		return C`
       <div class="weather-content">
         <div class="temperature">
           ${typeof n == "number" && !isNaN(n) ? n : "--"}°
         </div>
-        ${r ? x`${this.config.photo_mode === !0 ? this._renderPhotoLikeBackground(r, i) : x`<div class="img-svg">
+        ${r ? C`${this.config.photo_mode === !0 ? this._renderPhotoLikeBackground(r, i) : C`<div class="img-svg">
                         <svg
                           viewBox="0 0 ${a} ${o}"
                           width="100%"
@@ -9123,13 +9293,13 @@ var ro = class extends w {
                           xmlns:xlink="http://www.w3.org/1999/xlink"
                           preserveAspectRatio="xMidYMid slice"
                         >
-                          ${a > 0 ? Va(r, i, a) : S``}
+                          ${a > 0 ? m_(r, i, a) : w``}
                         </svg>
                       </div>`}
                 <div class="weather-details">
-                  ${l && this.config.show_day_temps !== !1 ? x`
+                  ${l && this.config.show_day_temps !== !1 ? C`
                           <div class="forecast-temps">
-                            ${We(Math.round(l.temperature), Math.round(l.templow ?? l.temperature - 5), this.config.temperature_order).map((e) => x`<span class="temp-${e.kind}">
+                            ${an(Math.round(l.temperature), Math.round(l.templow ?? l.temperature - 5), this.config.temperature_order).map((e) => C`<span class="temp-${e.kind}">
                                   <ha-icon
                                     icon="mdi:arrow-${e.kind === "high" ? "up" : "down"}-bold"
                                   ></ha-icon>
@@ -9137,18 +9307,18 @@ var ro = class extends w {
                                 </span>`)}
                           </div>
                         ` : ""}
-                  ${u && this.config.show_sun_times !== !1 && r !== "clear-night" ? x`
+                  ${u && this.config.show_sun_times !== !1 && r !== "clear-night" ? C`
                           <div class="sun-times">
-                            <span title="${I("bg_card.sunrise")}">
+                            <span title="${R("bg_card.sunrise")}">
                               <ha-icon icon="mdi:weather-sunset-up"></ha-icon> ${h(f)}
                             </span>
-                            <span title="${I("bg_card.sunset")}">
+                            <span title="${R("bg_card.sunset")}">
                               <ha-icon icon="mdi:weather-sunset-down"></ha-icon> ${h(p)}
                             </span>
                           </div>
                         ` : ""}
                 </div>
-                ${(this.config.forecast_mode || "daily") === "daily" && this._forecast.length > 0 ? x`
+                ${(this.config.forecast_mode || "daily") === "daily" && this._forecast.length > 0 ? C`
                         <div class="forecast-mini">
                           <daily-forecast-chart
                             .forecast=${this._forecast}
@@ -9162,13 +9332,13 @@ var ro = class extends w {
                             .startTomorrow=${!0}
                             .maxDays=${5}
                             .alignRight=${!0}
-                            ._t=${I}
-                            .getWeatherIcon=${ar}
+                            ._t=${R}
+                            .getWeatherIcon=${hc}
                             .formatDate=${this._formatForecastDate}
                           ></daily-forecast-chart>
                         </div>
-                      ` : x``}
-                ${(this.config.forecast_mode || "daily") === "hourly" && this._hourly.length > 0 ? x`
+                      ` : C``}
+                ${(this.config.forecast_mode || "daily") === "hourly" && this._hourly.length > 0 ? C`
                         <div class="forecast-mini">
                           <hourly-forecast-chart
                             .hourlyForecast=${this._hourly}
@@ -9181,12 +9351,12 @@ var ro = class extends w {
                             .compact=${!0}
                             .maxHours=${5}
                             .alignRight=${!0}
-                            ._t=${I}
-                            .getWeatherIcon=${ar}
+                            ._t=${R}
+                            .getWeatherIcon=${hc}
                           ></hourly-forecast-chart>
                         </div>
-                      ` : x``}
-                <div class="condition">${I(r)}</div> ` : x``}
+                      ` : C``}
+                <div class="condition">${R(r)}</div> ` : C``}
       </div>
     `;
 	}
@@ -9209,14 +9379,14 @@ var ro = class extends w {
 	}
 	_renderPhotoLikeBackground(e, t) {
 		let n = this._resolvePhotoMood(e), r = e === "clear-night", i = e === "fog", a = e === "partlycloudy", o = r || !t, s = e === "windy" || e === "windy-variant", c = t && (e === "sunny" || e === "partlycloudy"), l = n === "rainy" || e === "snowy-rainy" || e === "rainy" || e === "pouring", u = e === "snowy" || e === "snowy-rainy", d = e === "hail", f = e === "lightning" || e === "lightning-rainy", p = e === "snowy-rainy";
-		return x`
+		return C`
       <div
         class="img-photo mood-${n} ${o ? "night" : "day"} ${r ? "clear-night" : ""} ${i ? "foggy" : ""} ${a ? "partly-cloudy" : ""} ${s ? "windy" : ""} ${c ? "sun-bloom" : ""}"
       >
         <div class="photo-layer photo-base"></div>
         <div class="photo-layer photo-circadian"></div>
         <div class="photo-layer photo-sun-rays"></div>
-        ${r ? x`<div class="photo-layer photo-night-stars"></div>` : x``}
+        ${r ? C`<div class="photo-layer photo-night-stars"></div>` : C``}
         <div class="photo-layer photo-clouds"></div>
         <div class="photo-layer photo-clouds-front"></div>
         <div class="photo-layer photo-clouds-depth"></div>
@@ -9224,25 +9394,25 @@ var ro = class extends w {
         <div class="photo-layer photo-fog"></div>
         <div class="photo-layer photo-wind-streaks"></div>
         <div class="photo-layer photo-cloud-shadow"></div>
-        ${l || u || d ? x`<div class="photo-layer weather-particles">
-                ${p ? x`${[
+        ${l || u || d ? C`<div class="photo-layer weather-particles">
+                ${p ? C`${[
 			"c1",
 			"c2",
 			"c3"
-		].map((e) => x`<div class="weather-cluster ${e}">
-                            ${l ? Za(6, !0) : x``}
-                            ${u ? Qa(10, !0) : x``}
-                          </div>`)}` : x`${e === "pouring" ? Za(68, !1, !0) : x``}
-                      ${e === "pouring" ? $a(28, !1, !0) : x``}
-                      ${e === "rainy" ? Za(66, !1, !0) : x``}
-                      ${e === "rainy" ? $a(22, !1, !0) : x``}
-                      ${e === "lightning-rainy" ? Za(54, !1) : x``}
-                      ${e === "lightning-rainy" ? $a(18, !1) : x``}
-                      ${l && e !== "pouring" && e !== "rainy" && e !== "lightning-rainy" ? Za(28, !1) : x``}
-                      ${u ? Qa(36, !1) : x``}
-                      ${d ? eo(58, !1) : x``}`}
-              </div>` : x``}
-        ${f ? x`${to()} ${no()}` : x``}
+		].map((e) => C`<div class="weather-cluster ${e}">
+                            ${l ? o1(6, !0) : C``}
+                            ${u ? s1(10, !0) : C``}
+                          </div>`)}` : C`${e === "pouring" ? o1(68, !1, !0) : C``}
+                      ${e === "pouring" ? c1(28, !1, !0) : C``}
+                      ${e === "rainy" ? o1(66, !1, !0) : C``}
+                      ${e === "rainy" ? c1(22, !1, !0) : C``}
+                      ${e === "lightning-rainy" ? o1(54, !1) : C``}
+                      ${e === "lightning-rainy" ? c1(18, !1) : C``}
+                      ${l && e !== "pouring" && e !== "rainy" && e !== "lightning-rainy" ? o1(28, !1) : C``}
+                      ${u ? s1(36, !1) : C``}
+                      ${d ? l1(58, !1) : C``}`}
+              </div>` : C``}
+        ${f ? C`${u1()} ${d1()}` : C``}
         <div class="photo-layer photo-vignette"></div>
         <div class="photo-layer photo-grain"></div>
       </div>
@@ -9255,7 +9425,7 @@ var ro = class extends w {
 		let t = ++this._dailyRequestId;
 		this._forecastLoading = !0;
 		try {
-			let n = await fa(this.hass, e, "daily");
+			let n = await rg(this.hass, e, "daily");
 			t === this._dailyRequestId && (this._forecast = n);
 		} catch (e) {
 			console.warn("⚠️ BG Daily forecast loading failed:", e), t === this._dailyRequestId && (this._forecast = []);
@@ -9270,7 +9440,7 @@ var ro = class extends w {
 		let t = ++this._hourlyRequestId;
 		this._hourlyLoading = !0;
 		try {
-			let n = await fa(this.hass, e, "hourly");
+			let n = await rg(this.hass, e, "hourly");
 			t === this._hourlyRequestId && (this._hourly = n);
 		} catch (e) {
 			console.warn("⚠️ BG Hourly forecast loading failed:", e), t === this._hourlyRequestId && (this._hourly = []);
@@ -9279,9 +9449,9 @@ var ro = class extends w {
 		}
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], ro.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], ro.prototype, "config", void 0), k([D(), O("design:type", Array)], ro.prototype, "_forecast", void 0), k([D(), O("design:type", Array)], ro.prototype, "_hourly", void 0), ro = k([T(Ha)], ro);
+j([O({ attribute: !1 }), A("design:type", Object)], f1.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], f1.prototype, "config", void 0), j([k(), A("design:type", Array)], f1.prototype, "_forecast", void 0), j([k(), A("design:type", Array)], f1.prototype, "_hourly", void 0), f1 = j([D(h_)], f1);
 // src/cards/animated-background/swissweather-bg-card-editor.styles.ts
-var io = o`
+var p1 = o`
   .card-config {
     padding: 16px;
   }
@@ -9414,19 +9584,19 @@ var io = o`
   }
 `;
 // src/cards/animated-background/swissweather-bg-card-editor.ts
-M({ loader: (e) => j(e) });
-var ao = class extends w {
+P({ loader: (e) => N(e) });
+var m1 = class extends E {
 	constructor() {
 		super(), this._computeLabel = (e) => ({
-			entity: P("bg_card.config.entity"),
-			sun_entity: P("bg_card.config.sun_entity"),
-			forecast_mode: P("bg_card.config.forecast_mode"),
-			show_day_temps: P("bg_card.config.show_day_temps"),
-			temperature_order: P("config.temperature_order"),
-			show_sun_times: P("bg_card.config.show_sun_times"),
-			temperature_font_size: P("bg_card.config.temperature_font_size"),
-			photo_mode: P("bg_card.config.photo_mode")
-		})[e.name] || e.name, this._computeHelper = (e) => e.description ? P(e.description) : "";
+			entity: I("bg_card.config.entity"),
+			sun_entity: I("bg_card.config.sun_entity"),
+			forecast_mode: I("bg_card.config.forecast_mode"),
+			show_day_temps: I("bg_card.config.show_day_temps"),
+			temperature_order: I("config.temperature_order"),
+			show_sun_times: I("bg_card.config.show_sun_times"),
+			temperature_font_size: I("bg_card.config.temperature_font_size"),
+			photo_mode: I("bg_card.config.photo_mode")
+		})[e.name] || e.name, this._computeHelper = (e) => e.description ? I(e.description) : "";
 	}
 	setConfig(e) {
 		let t = { ...e };
@@ -9434,11 +9604,11 @@ var ao = class extends w {
 		this._config = t, this.requestUpdate();
 	}
 	static {
-		this.styles = io;
+		this.styles = p1;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			sun_entity: typeof this._config?.sun_entity == "string" ? this._config.sun_entity : void 0,
@@ -9448,7 +9618,7 @@ var ao = class extends w {
 			show_day_temps: this._config?.show_day_temps ?? !0,
 			temperature_font_size: this._config?.temperature_font_size ?? 36,
 			photo_mode: this._config?.photo_mode ?? !1
-		}, t = Wa.find((e) => e.name === "forecast_mode"), n = t ? {
+		}, t = __.find((e) => e.name === "forecast_mode"), n = t ? {
 			...t,
 			selector: {
 				...t.selector,
@@ -9457,20 +9627,20 @@ var ao = class extends w {
 					options: [
 						{
 							value: "daily",
-							label: P("bg_card.forecast_mode.daily")
+							label: I("bg_card.forecast_mode.daily")
 						},
 						{
 							value: "hourly",
-							label: P("bg_card.forecast_mode.hourly")
+							label: I("bg_card.forecast_mode.hourly")
 						},
 						{
 							value: "none",
-							label: P("bg_card.forecast_mode.none")
+							label: I("bg_card.forecast_mode.none")
 						}
 					]
 				}
 			}
-		} : void 0, r = Wa.find((e) => e.name === "temperature_order"), i = r ? {
+		} : void 0, r = __.find((e) => e.name === "temperature_order"), i = r ? {
 			...r,
 			selector: {
 				...r.selector,
@@ -9478,12 +9648,12 @@ var ao = class extends w {
 					...r.selector.select,
 					options: r.selector.select?.options.map((e) => ({
 						...e,
-						label: P(e.label)
+						label: I(e.label)
 					})) ?? []
 				}
 			}
 		} : void 0;
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div>
@@ -9493,14 +9663,14 @@ var ao = class extends w {
 
         <!-- General -->
         <div class="group">
-          <div class="group-title">${P("bg_card.config.group_general") || "General"}</div>
+          <div class="group-title">${I("bg_card.config.group_general") || "General"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${e}
             .schema=${[
-			Wa.find((e) => e.name === "entity"),
-			Wa.find((e) => e.name === "sun_entity"),
-			Wa.find((e) => e.name === "temperature_font_size")
+			__.find((e) => e.name === "entity"),
+			__.find((e) => e.name === "sun_entity"),
+			__.find((e) => e.name === "temperature_font_size")
 		].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
@@ -9510,16 +9680,16 @@ var ao = class extends w {
 
         <!-- Display -->
         <div class="group">
-          <div class="group-title">${P("bg_card.config.group_display") || "Display"}</div>
+          <div class="group-title">${I("bg_card.config.group_display") || "Display"}</div>
           <swissweather-editor-form
             .hass=${this.hass}
             .data=${e}
             .schema=${[
 			n,
-			Wa.find((e) => e.name === "show_day_temps"),
+			__.find((e) => e.name === "show_day_temps"),
 			i,
-			Wa.find((e) => e.name === "show_sun_times"),
-			Wa.find((e) => e.name === "photo_mode")
+			__.find((e) => e.name === "show_sun_times"),
+			__.find((e) => e.name === "photo_mode")
 		].filter(Boolean)}
             .computeLabel=${this._computeLabel}
             .computeHelper=${this._computeHelper}
@@ -9528,7 +9698,7 @@ var ao = class extends w {
         </div>
 
         <!-- Configuration Preview -->
-        ${this._config?.entity ? x`
+        ${this._config?.entity ? C`
                 <div class="preview">
                   <div class="preview-title">📋 YAML-Config</div>
                   <div class="preview-config">${this._renderConfigPreview()}</div>
@@ -9539,30 +9709,30 @@ var ao = class extends w {
 	}
 	_renderConfigPreview() {
 		let e = { ...this._config };
-		return e.type ||= `custom:${Ha}`, Object.keys(e).forEach((t) => {
+		return e.type ||= `custom:${h_}`, Object.keys(e).forEach((t) => {
 			(e[t] === void 0 || e[t] === "") && delete e[t];
 		}), Object.entries(e).map(([e, t]) => typeof t == "string" ? `${e}: "${t}"` : `${e}: ${t}`).join("\n");
 	}
 	_valueChanged(e) {
 		if (this._config ||= {
-			type: `custom:${Ha}`,
+			type: `custom:${h_}`,
 			entity: ""
 		}, e.type === "value-changed") {
 			let t = {}, { ...n } = e.detail.value || {}, r = {
 				...this._config,
 				...n,
 				...t,
-				type: `custom:${Ha}`
+				type: `custom:${h_}`
 			};
 			delete r.show_forecast, Object.keys(r).forEach((e) => {
 				(r[e] === "" || r[e] === void 0) && delete r[e];
-			}), this._config = r, L(this, "config-changed", { config: this._config });
+			}), this._config = r, z(this, "config-changed", { config: this._config });
 		}
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], ao.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], ao.prototype, "lovelace", void 0), k([E({ attribute: !1 }), O("design:type", Object)], ao.prototype, "_config", void 0), ao = k([T(Ua), O("design:paramtypes", [])], ao);
+j([O({ attribute: !1 }), A("design:type", Object)], m1.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], m1.prototype, "lovelace", void 0), j([O({ attribute: !1 }), A("design:type", Object)], m1.prototype, "_config", void 0), m1 = j([D(g_), A("design:paramtypes", [])], m1);
 // src/cards/hourly-charts/const.ts
-var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-card`, lo = `${co}-editor`, uo = `${R}-sunshine-card`, fo = `${uo}-editor`, po = `${R}-wind-card`, mo = `${po}-editor`, ho = [{
+var h1 = `${B}-temperature-card`, g1 = `${h1}-editor`, _1 = `${B}-precipitation-card`, e0 = `${_1}-editor`, t0 = `${B}-sunshine-card`, n0 = `${t0}-editor`, r0 = `${B}-wind-card`, i0 = `${r0}-editor`, a0 = [{
 	name: "entity",
 	required: !0,
 	selector: { entity: { domain: "weather" } },
@@ -9577,7 +9747,7 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 		mode: "box"
 	} },
 	description: "hourly_charts.config.descr.forecast_hours"
-}], go = [{
+}], o0 = [{
 	name: "entity",
 	required: !0,
 	selector: { entity: { domain: "weather" } },
@@ -9592,7 +9762,7 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 		mode: "box"
 	} },
 	description: "hourly_charts.config.descr.forecast_hours"
-}], _o = [
+}], s0 = [
 	{
 		name: "entity",
 		required: !0,
@@ -9622,9 +9792,9 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 		selector: { entity: { domain: "sensor" } },
 		description: "hourly_charts.config.descr.sunshine_entity"
 	}
-], Q = class extends w {
+], c0 = class extends E {
 	constructor(...e) {
-		super(...e), this._hourlyForecast = [], this._forecastLoading = !1, this._forecastLoaded = !1, this._forecastError = !1, this._forecastRequestId = 0, this._chartTranslate = (e, t) => P(e, t);
+		super(...e), this._hourlyForecast = [], this._forecastLoading = !1, this._forecastLoaded = !1, this._forecastError = !1, this._forecastRequestId = 0, this._chartTranslate = (e, t) => I(e, t);
 	}
 	_retryForecast() {
 		!this._forecastLoading && this.config?.entity && this._loadForecast(this.config.entity);
@@ -9632,18 +9802,18 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 	async _loadForecast(e) {
 		if (!this.hass || !e) return;
 		let t = ++this._forecastRequestId;
-		this._forecastLoading = !0, this._forecastLoaded = !1, this._forecastError = !1, da("card loading", {
+		this._forecastLoading = !0, this._forecastLoaded = !1, this._forecastError = !1, ng("card loading", {
 			card: this.localName,
 			entityId: e,
 			requestId: t
 		});
 		try {
-			let n = await fa(this.hass, e, "hourly");
+			let n = await rg(this.hass, e, "hourly");
 			t === this._forecastRequestId && (this._hourlyForecast = n);
 		} catch (n) {
 			console.error(`[SwissWeather] Forecast load failed for ${e}:`, n), t === this._forecastRequestId && (this._forecastError = !0, this._hourlyForecast = []);
 		} finally {
-			t === this._forecastRequestId && (this._forecastLoading = !1, this._forecastLoaded = !0, da("card settled", {
+			t === this._forecastRequestId && (this._forecastLoading = !1, this._forecastLoaded = !0, ng("card settled", {
 				card: this.localName,
 				entityId: e,
 				requestId: t,
@@ -9655,13 +9825,13 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 	updated(e) {
 		if (super.updated(e), this.hass) {
 			let e = this.hass.selectedLanguage || this.hass.language || "en";
-			e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => {
-				this._loadedLang === e && (this._chartTranslate = (e, t) => P(e, t), this.requestUpdate());
+			e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => {
+				this._loadedLang === e && (this._chartTranslate = (e, t) => I(e, t), this.requestUpdate());
 			}).catch((t) => {
 				console.error(`[SwissWeather] Failed to load language ${e}:`, t);
 			}));
 		}
-		(e.has("_hourlyForecast") || e.has("_forecastLoaded")) && da("card rendered", {
+		(e.has("_hourlyForecast") || e.has("_forecastLoaded")) && ng("card rendered", {
 			card: this.localName,
 			entityId: this.config?.entity,
 			count: this._hourlyForecast.length,
@@ -9673,10 +9843,10 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 		this.config = e, this._requestedEntityId !== e.entity && (this._requestedEntityId = void 0, this._hourlyForecast = [], this._forecastLoaded = !1);
 	}
 	_renderForecastStatus() {
-		return x`<div class="card-content">
-      ${this._forecastLoading || !this._forecastLoaded ? P("hourly_charts.forecast_loading") : this._forecastError ? P("hourly_charts.forecast_request_failed") : P("hourly_charts.no_forecast_data")}
-      ${this._forecastLoaded && !this._forecastLoading ? x`<button type="button" @click=${this._retryForecast}>
-              ${P("hourly_charts.retry_forecast")}
+		return C`<div class="card-content">
+      ${this._forecastLoading || !this._forecastLoaded ? I("hourly_charts.forecast_loading") : this._forecastError ? I("hourly_charts.forecast_request_failed") : I("hourly_charts.no_forecast_data")}
+      ${this._forecastLoaded && !this._forecastLoading ? C`<button type="button" @click=${this._retryForecast}>
+              ${I("hourly_charts.retry_forecast")}
             </button>` : ""}
     </div>`;
 	}
@@ -9689,8 +9859,8 @@ var oo = `${R}-temperature-card`, so = `${oo}-editor`, co = `${R}-precipitation-
 	}
 };
 // src/cards/hourly-charts/temperature-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], Q.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Q.prototype, "config", void 0), k([D(), O("design:type", Array)], Q.prototype, "_hourlyForecast", void 0), k([D(), O("design:type", Object)], Q.prototype, "_forecastLoading", void 0), k([D(), O("design:type", Object)], Q.prototype, "_forecastLoaded", void 0), k([D(), O("design:type", Object)], Q.prototype, "_forecastError", void 0), M({ loader: (e) => j(e) });
-var vo = class extends Q {
+j([O({ attribute: !1 }), A("design:type", Object)], c0.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], c0.prototype, "config", void 0), j([k(), A("design:type", Array)], c0.prototype, "_hourlyForecast", void 0), j([k(), A("design:type", Object)], c0.prototype, "_forecastLoading", void 0), j([k(), A("design:type", Object)], c0.prototype, "_forecastLoaded", void 0), j([k(), A("design:type", Object)], c0.prototype, "_forecastError", void 0), P({ loader: (e) => N(e) });
+var l0 = class extends c0 {
 	static get styles() {
 		return o`
       :host {
@@ -9734,15 +9904,15 @@ var vo = class extends Q {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${oo}`,
+			type: `custom:${h1}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(so);
+		return document.createElement(g1);
 	}
 	static getConfigSchema() {
-		return ho;
+		return a0;
 	}
 	getCardSize() {
 		return this.config?.grid_options?.rows ?? 3;
@@ -9761,11 +9931,11 @@ var vo = class extends Q {
 		return 3;
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
-		if (this.setCardGridRows(), !or(this.hass, this.config.entity)) return x`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
+		if (!this.hass || !this.config) return C``;
+		if (this.setCardGridRows(), !gc(this.hass, this.config.entity)) return C`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
 		if (this._hourlyForecast.length === 0) return this._renderForecastStatus();
 		let e = this.config.forecast_hours ?? 12;
-		return x`
+		return C`
       <div class="card-content">
         <forecast-temperature-chart
           .hourlyForecast=${this._hourlyForecast}
@@ -9778,8 +9948,8 @@ var vo = class extends Q {
 	}
 };
 // src/cards/hourly-charts/temperature-card-editor.ts
-vo = k([T(oo)], vo), M({ loader: (e) => j(e) });
-var yo = class extends w {
+l0 = j([D(h1)], l0), P({ loader: (e) => N(e) });
+var u0 = class extends E {
 	setConfig(e) {
 		let t = { ...e };
 		t.entity === "" && delete t.entity, this._config = t, this.requestUpdate();
@@ -9805,13 +9975,13 @@ var yo = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			forecast_hours: this._config?.forecast_hours ?? 12
 		};
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">🌡️ SwissWeather Temperature Card</div>
@@ -9819,10 +9989,10 @@ var yo = class extends w {
         <swissweather-editor-form
           .hass=${this.hass}
           .data=${e}
-          .schema=${ho}
+          .schema=${a0}
           .computeLabel=${(e) => ({
-			entity: P("hourly_charts.config.entity"),
-			forecast_hours: P("hourly_charts.config.forecast_hours") ?? "Forecast hours"
+			entity: I("hourly_charts.config.entity"),
+			forecast_hours: I("hourly_charts.config.forecast_hours") ?? "Forecast hours"
 		})[e.name] ?? e.name}
           @value-changed=${this._valueChanged}
         ></swissweather-editor-form>
@@ -9831,19 +10001,19 @@ var yo = class extends w {
 	}
 	_valueChanged(e) {
 		this._config ||= {
-			type: `custom:${oo}`,
+			type: `custom:${h1}`,
 			entity: ""
 		};
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		L(this, "config-changed", { config: t });
+		z(this, "config-changed", { config: t });
 	}
 };
 // src/cards/hourly-charts/precipitation-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], yo.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], yo.prototype, "_config", void 0), yo = k([T(so)], yo), M({ loader: (e) => j(e) });
-var bo = class extends Q {
+j([O({ attribute: !1 }), A("design:type", Object)], u0.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], u0.prototype, "_config", void 0), u0 = j([D(g1)], u0), P({ loader: (e) => N(e) });
+var d0 = class extends c0 {
 	static get styles() {
 		return o`
       :host {
@@ -9887,15 +10057,15 @@ var bo = class extends Q {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${co}`,
+			type: `custom:${_1}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(lo);
+		return document.createElement(e0);
 	}
 	static getConfigSchema() {
-		return ho;
+		return a0;
 	}
 	getCardSize() {
 		return this.config?.grid_options?.rows ?? 3;
@@ -9914,11 +10084,11 @@ var bo = class extends Q {
 		return 3;
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
-		if (this.setCardGridRows(), !or(this.hass, this.config.entity)) return x`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
+		if (!this.hass || !this.config) return C``;
+		if (this.setCardGridRows(), !gc(this.hass, this.config.entity)) return C`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
 		if (this._hourlyForecast.length === 0) return this._renderForecastStatus();
 		let e = this.config.forecast_hours ?? 12;
-		return x`
+		return C`
       <div class="card-content">
         <precipitation-chart
           .hourlyForecast=${this._hourlyForecast}
@@ -9931,8 +10101,8 @@ var bo = class extends Q {
 	}
 };
 // src/cards/hourly-charts/precipitation-card-editor.ts
-bo = k([T(co)], bo), M({ loader: (e) => j(e) });
-var xo = class extends w {
+d0 = j([D(_1)], d0), P({ loader: (e) => N(e) });
+var f0 = class extends E {
 	setConfig(e) {
 		let t = { ...e };
 		t.entity === "" && delete t.entity, this._config = t, this.requestUpdate();
@@ -9958,13 +10128,13 @@ var xo = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			forecast_hours: this._config?.forecast_hours ?? 12
 		};
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">🌧️ SwissWeather Precipitation Card</div>
@@ -9972,10 +10142,10 @@ var xo = class extends w {
         <swissweather-editor-form
           .hass=${this.hass}
           .data=${e}
-          .schema=${ho}
+          .schema=${a0}
           .computeLabel=${(e) => ({
-			entity: P("hourly_charts.config.entity"),
-			forecast_hours: P("hourly_charts.config.forecast_hours") ?? "Forecast hours"
+			entity: I("hourly_charts.config.entity"),
+			forecast_hours: I("hourly_charts.config.forecast_hours") ?? "Forecast hours"
 		})[e.name] ?? e.name}
           @value-changed=${this._valueChanged}
         ></swissweather-editor-form>
@@ -9984,19 +10154,19 @@ var xo = class extends w {
 	}
 	_valueChanged(e) {
 		this._config ||= {
-			type: `custom:${co}`,
+			type: `custom:${_1}`,
 			entity: ""
 		};
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		L(this, "config-changed", { config: t });
+		z(this, "config-changed", { config: t });
 	}
 };
 // src/cards/hourly-charts/sunshine-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], xo.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], xo.prototype, "_config", void 0), xo = k([T(lo)], xo), M({ loader: (e) => j(e) });
-var So = class extends Q {
+j([O({ attribute: !1 }), A("design:type", Object)], f0.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], f0.prototype, "_config", void 0), f0 = j([D(e0)], f0), P({ loader: (e) => N(e) });
+var p0 = class extends c0 {
 	static get styles() {
 		return o`
       :host {
@@ -10040,15 +10210,15 @@ var So = class extends Q {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${uo}`,
+			type: `custom:${t0}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(fo);
+		return document.createElement(n0);
 	}
 	static getConfigSchema() {
-		return _o;
+		return s0;
 	}
 	getCardSize() {
 		return this.config?.grid_options?.rows ?? 3;
@@ -10064,13 +10234,13 @@ var So = class extends Q {
 		};
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
+		if (!this.hass || !this.config) return C``;
 		this.setCardGridRows();
-		let e = or(this.hass, this.config.entity);
-		if (!e) return x`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
+		let e = gc(this.hass, this.config.entity);
+		if (!e) return C`<div class="card-content">Entity not found: ${this.config.entity}</div>`;
 		if (this._hourlyForecast.length === 0) return this._renderForecastStatus();
-		let t = this.config.forecast_hours ?? 12, n = this.config.sun_entity ? or(this.hass, this.config.sun_entity) : null;
-		return x`
+		let t = this.config.forecast_hours ?? 12, n = this.config.sun_entity ? gc(this.hass, this.config.sun_entity) : null;
+		return C`
       <div class="card-content">
         <sunshine-chart
           .hourlyForecast=${this._hourlyForecast}
@@ -10085,8 +10255,8 @@ var So = class extends Q {
 	}
 };
 // src/cards/hourly-charts/sunshine-card-editor.ts
-So = k([T(uo)], So), M({ loader: (e) => j(e) });
-var Co = class extends w {
+p0 = j([D(t0)], p0), P({ loader: (e) => N(e) });
+var m0 = class extends E {
 	setConfig(e) {
 		let t = { ...e };
 		t.entity === "" && delete t.entity, t.sun_entity === "" && delete t.sun_entity, t.sunshine_entity === "" && delete t.sunshine_entity, this._config = t, this.requestUpdate();
@@ -10112,15 +10282,15 @@ var Co = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			forecast_hours: this._config?.forecast_hours ?? 12,
 			sun_entity: typeof this._config?.sun_entity == "string" ? this._config.sun_entity : void 0,
 			sunshine_entity: typeof this._config?.sunshine_entity == "string" ? this._config.sunshine_entity : void 0
 		};
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">☀️ SwissWeather Sunshine Card</div>
@@ -10128,12 +10298,12 @@ var Co = class extends w {
         <swissweather-editor-form
           .hass=${this.hass}
           .data=${e}
-          .schema=${_o}
+          .schema=${s0}
           .computeLabel=${(e) => ({
-			entity: P("hourly_charts.config.entity"),
-			forecast_hours: P("hourly_charts.config.forecast_hours") ?? "Forecast hours",
-			sun_entity: P("hourly_charts.config.sun_entity") ?? "Sun entity (sunrise/sunset markers)",
-			sunshine_entity: P("hourly_charts.config.sunshine_entity") ?? "Sunshine duration sensor (optional)"
+			entity: I("hourly_charts.config.entity"),
+			forecast_hours: I("hourly_charts.config.forecast_hours") ?? "Forecast hours",
+			sun_entity: I("hourly_charts.config.sun_entity") ?? "Sun entity (sunrise/sunset markers)",
+			sunshine_entity: I("hourly_charts.config.sunshine_entity") ?? "Sunshine duration sensor (optional)"
 		})[e.name] ?? e.name}
           @value-changed=${this._valueChanged}
         ></swissweather-editor-form>
@@ -10142,19 +10312,19 @@ var Co = class extends w {
 	}
 	_valueChanged(e) {
 		this._config ||= {
-			type: `custom:${uo}`,
+			type: `custom:${t0}`,
 			entity: ""
 		};
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		L(this, "config-changed", { config: t });
+		z(this, "config-changed", { config: t });
 	}
 };
 // src/cards/hourly-charts/wind-card.ts
-k([E({ attribute: !1 }), O("design:type", Object)], Co.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Co.prototype, "_config", void 0), Co = k([T(fo)], Co), M({ loader: (e) => j(e) });
-var wo = class extends Q {
+j([O({ attribute: !1 }), A("design:type", Object)], m0.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], m0.prototype, "_config", void 0), m0 = j([D(n0)], m0), P({ loader: (e) => N(e) });
+var h0 = class extends c0 {
 	static get styles() {
 		return o`
       :host {
@@ -10198,15 +10368,15 @@ var wo = class extends Q {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${po}`,
+			type: `custom:${r0}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(mo);
+		return document.createElement(i0);
 	}
 	static getConfigSchema() {
-		return go;
+		return o0;
 	}
 	getCardSize() {
 		return this.config?.grid_options?.rows ?? 3;
@@ -10225,9 +10395,9 @@ var wo = class extends Q {
 		return 3;
 	}
 	render() {
-		if (this.setCardGridRows(), !this.hass || !this.config) return x``;
+		if (this.setCardGridRows(), !this.hass || !this.config) return C``;
 		let e = this.config.forecast_hours ?? 12;
-		return this._hourlyForecast.length === 0 ? this._renderForecastStatus() : x`
+		return this._hourlyForecast.length === 0 ? this._renderForecastStatus() : C`
       <div class="card-content">
         <wind-chart
           .hourlyForecast=${this._hourlyForecast}
@@ -10240,8 +10410,8 @@ var wo = class extends Q {
 	}
 };
 // src/cards/hourly-charts/wind-card-editor.ts
-wo = k([T(po)], wo), M({ loader: (e) => j(e) });
-var To = class extends w {
+h0 = j([D(r0)], h0), P({ loader: (e) => N(e) });
+var g0 = class extends E {
 	setConfig(e) {
 		let t = { ...e };
 		t.entity === "" && delete t.entity, this._config = t, this.requestUpdate();
@@ -10267,13 +10437,13 @@ var To = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			entity: typeof this._config?.entity == "string" ? this._config.entity : void 0,
 			forecast_hours: this._config?.forecast_hours ?? 12
 		};
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">💨 SwissWeather Wind Card</div>
@@ -10281,10 +10451,10 @@ var To = class extends w {
         <swissweather-editor-form
           .hass=${this.hass}
           .data=${e}
-          .schema=${go}
+          .schema=${o0}
           .computeLabel=${(e) => ({
-			entity: P("hourly_charts.config.entity"),
-			forecast_hours: P("hourly_charts.config.forecast_hours") ?? "Forecast hours"
+			entity: I("hourly_charts.config.entity"),
+			forecast_hours: I("hourly_charts.config.forecast_hours") ?? "Forecast hours"
 		})[e.name] ?? e.name}
           @value-changed=${this._valueChanged}
         ></swissweather-editor-form>
@@ -10293,19 +10463,19 @@ var To = class extends w {
 	}
 	_valueChanged(e) {
 		this._config ||= {
-			type: `custom:${po}`,
+			type: `custom:${r0}`,
 			entity: ""
 		};
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		L(this, "config-changed", { config: t });
+		z(this, "config-changed", { config: t });
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], To.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], To.prototype, "_config", void 0), To = k([T(mo)], To);
+j([O({ attribute: !1 }), A("design:type", Object)], g0.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], g0.prototype, "_config", void 0), g0 = j([D(i0)], g0);
 // src/cards/warnings/const.ts
-var Eo = `${R}-warning-card`, Do = `${Eo}-editor`, Oo = [
+var _0 = `${B}-warning-card`, ev = `${_0}-editor`, tv = [
 	{
 		name: "primary_warning_entity",
 		required: !1,
@@ -10332,8 +10502,8 @@ var Eo = `${R}-warning-card`, Do = `${Eo}-editor`, Oo = [
 	}
 ];
 // src/cards/warnings/warning-card.ts
-M({ loader: (e) => j(e) });
-var ko = class extends w {
+P({ loader: (e) => N(e) });
+var nv = class extends E {
 	constructor(...e) {
 		super(...e), this._openWarnings = {}, this._toggle = (e) => {
 			this._openWarnings = {
@@ -10368,7 +10538,7 @@ var ko = class extends w {
         margin-bottom: 8px;
       }
 
-      ${En}
+      ${es}
 
       .no-warnings {
         opacity: 0.6;
@@ -10386,32 +10556,32 @@ var ko = class extends w {
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${Eo}`,
+			type: `custom:${_0}`,
 			primary_warning_entity: "",
 			secondary_warning_entity: "",
 			tertiary_warning_entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(Do);
+		return document.createElement(ev);
 	}
 	static getConfigSchema() {
-		return Oo;
+		return tv;
 	}
 	_getEntityState(e) {
 		return this.hass?.states[e];
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
+		if (!this.hass || !this.config) return C``;
 		let e = (this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2);
-		e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => this.requestUpdate()));
+		e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => this.requestUpdate()));
 		let t = this.config.primary_warning_entity ? this._getEntityState(this.config.primary_warning_entity) : null, n = this.config.secondary_warning_entity ? this._getEntityState(this.config.secondary_warning_entity) : null, r = this.config.tertiary_warning_entity ? this._getEntityState(this.config.tertiary_warning_entity) : null, i = this.config.warning_entity ? this._getEntityState(this.config.warning_entity) : null;
-		return t && t.attributes?.has_warning !== void 0 && !t.attributes.has_warning ? x`<div class="no-warnings">${P("warning.warnings_none")}</div>` : la(i, t, n, r, this._openWarnings, this._toggle, this.hass) || x`<div class="no-warnings">${P("warning.warnings_none")}</div>`;
+		return t && t.attributes?.has_warning !== void 0 && !t.attributes.has_warning ? C`<div class="no-warnings">${I("warning.warnings_none")}</div>` : eg(i, t, n, r, this._openWarnings, this._toggle, this.hass) || C`<div class="no-warnings">${I("warning.warnings_none")}</div>`;
 	}
 };
 // src/cards/warnings/warning-card-editor.ts
-k([E({ attribute: !1 }), O("design:type", Object)], ko.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], ko.prototype, "config", void 0), k([D(), O("design:type", typeof Record > "u" ? Object : Record)], ko.prototype, "_openWarnings", void 0), ko = k([T(Eo)], ko), M({ loader: (e) => j(e) });
-var Ao = class extends w {
+j([O({ attribute: !1 }), A("design:type", Object)], nv.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], nv.prototype, "config", void 0), j([k(), A("design:type", typeof Record > "u" ? Object : Record)], nv.prototype, "_openWarnings", void 0), nv = j([D(_0)], nv), P({ loader: (e) => N(e) });
+var rv = class extends E {
 	setConfig(e) {
 		this._config = { ...e }, this.requestUpdate();
 	}
@@ -10444,15 +10614,15 @@ var Ao = class extends w {
     `;
 	}
 	render() {
-		if (!this.hass) return x`<div>Loading...</div>`;
-		N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
+		if (!this.hass) return C`<div>Loading...</div>`;
+		F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2));
 		let e = {
 			primary_warning_entity: this._config?.primary_warning_entity,
 			secondary_warning_entity: this._config?.secondary_warning_entity,
 			tertiary_warning_entity: this._config?.tertiary_warning_entity,
 			warning_entity: this._config?.warning_entity
 		};
-		return x`
+		return C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">⚠️ SwissWeather Warning Card</div>
@@ -10460,18 +10630,18 @@ var Ao = class extends w {
         <swissweather-editor-form
           .hass=${this.hass}
           .data=${e}
-          .schema=${Oo}
+          .schema=${tv}
           .computeLabel=${(e) => ({
-			primary_warning_entity: P("warning.config.primary_warning_entity"),
-			secondary_warning_entity: P("warning.config.secondary_warning_entity"),
-			tertiary_warning_entity: P("warning.config.tertiary_warning_entity"),
-			warning_entity: P("warning.config.warning_entity")
+			primary_warning_entity: I("warning.config.primary_warning_entity"),
+			secondary_warning_entity: I("warning.config.secondary_warning_entity"),
+			tertiary_warning_entity: I("warning.config.tertiary_warning_entity"),
+			warning_entity: I("warning.config.warning_entity")
 		})[e.name] ?? e.name}
           .computeHelper=${(e) => ({
-			primary_warning_entity: P("warning.config.descr.primary_warning_entity"),
-			secondary_warning_entity: P("warning.config.descr.secondary_warning_entity"),
-			tertiary_warning_entity: P("warning.config.descr.tertiary_warning_entity"),
-			warning_entity: P("warning.config.descr.warning_entity")
+			primary_warning_entity: I("warning.config.descr.primary_warning_entity"),
+			secondary_warning_entity: I("warning.config.descr.secondary_warning_entity"),
+			tertiary_warning_entity: I("warning.config.descr.tertiary_warning_entity"),
+			warning_entity: I("warning.config.descr.warning_entity")
 		})[e.name] ?? ""}
           @value-changed=${this._valueChanged}
         ></swissweather-editor-form>
@@ -10480,19 +10650,19 @@ var Ao = class extends w {
 	}
 	_valueChanged(e) {
 		this._config ||= {
-			type: `custom:${Eo}`,
+			type: `custom:${_0}`,
 			entity: ""
 		};
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		L(this, "config-changed", { config: t });
+		z(this, "config-changed", { config: t });
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], Ao.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Ao.prototype, "_config", void 0), Ao = k([T(Do)], Ao);
+j([O({ attribute: !1 }), A("design:type", Object)], rv.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], rv.prototype, "_config", void 0), rv = j([D(ev)], rv);
 // src/cards/pollen/const.ts
-var jo = `${R}-pollen-card`, Mo = `${jo}-editor`, No = [
+var iv = `${B}-pollen-card`, av = `${iv}-editor`, ov = [
 	"birch",
 	"grasses",
 	"alder",
@@ -10500,7 +10670,7 @@ var jo = `${R}-pollen-card`, Mo = `${jo}-editor`, No = [
 	"beech",
 	"ash",
 	"oak"
-], Po = [
+], sv = [
 	"NONE",
 	"LOW",
 	"MEDIUM",
@@ -10508,22 +10678,22 @@ var jo = `${R}-pollen-card`, Mo = `${jo}-editor`, No = [
 	"VERY_STRONG"
 ];
 // src/cards/pollen/pollen-card.ts
-M({ loader: (e) => j(e) });
-var Fo = {
+P({ loader: (e) => N(e) });
+var cv = {
 	NONE: "var(--pollen-none-color, #9e9e9e)",
 	LOW: "var(--pollen-low-color, #4caf50)",
 	MEDIUM: "var(--pollen-medium-color, #ff9800)",
 	STRONG: "var(--pollen-strong-color, #f44336)",
 	VERY_STRONG: "var(--pollen-very-strong-color, #9c27b0)"
 };
-function Io(e) {
+function lv(e) {
 	let t = e.toUpperCase().replace(/ /g, "_");
-	return Po.includes(t) ? t : "NONE";
+	return sv.includes(t) ? t : "NONE";
 }
-function Lo(e) {
-	return e.length === 0 ? "NONE" : e.reduce((e, t) => Po.indexOf(t) > Po.indexOf(e) ? t : e);
+function uv(e) {
+	return e.length === 0 ? "NONE" : e.reduce((e, t) => sv.indexOf(t) > sv.indexOf(e) ? t : e);
 }
-var Ro = class extends w {
+var dv = class extends E {
 	constructor(...e) {
 		super(...e), this._expanded = !1, this._toggle = () => {
 			this._expanded = !this._expanded, this.requestUpdate();
@@ -10652,10 +10822,10 @@ var Ro = class extends w {
 		return 2;
 	}
 	static getStubConfig() {
-		return { type: `custom:${jo}` };
+		return { type: `custom:${iv}` };
 	}
 	static getConfigElement() {
-		return document.createElement(Mo);
+		return document.createElement(av);
 	}
 	static getConfigSchema() {
 		return [];
@@ -10664,15 +10834,15 @@ var Ro = class extends w {
 		if (e) return this.hass?.states[e];
 	}
 	render() {
-		if (!this.hass || !this.config) return x``;
+		if (!this.hass || !this.config) return C``;
 		let e = (this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2);
-		e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => this.requestUpdate()));
-		let t = [], n = No.some((e) => !!this.config[`${e}_entity`]);
-		for (let e of No) {
+		e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => this.requestUpdate()));
+		let t = [], n = ov.some((e) => !!this.config[`${e}_entity`]);
+		for (let e of ov) {
 			if (this.config[`${e}_enabled`] === !1) continue;
 			let n = this.config[`${e}_entity`], r = this._getEntityState(n);
 			if (!r) continue;
-			let i = Io(r.state), a = this._getEntityState(this.config[`${e}_raw_entity`]);
+			let i = lv(r.state), a = this._getEntityState(this.config[`${e}_raw_entity`]);
 			t.push({
 				type: e,
 				level: i,
@@ -10680,32 +10850,32 @@ var Ro = class extends w {
 				unit: a?.attributes?.unit_of_measurement
 			});
 		}
-		if (t.length === 0) return x`<div class="no-data">${P(n ? "pollen.no_data" : "pollen.not_configured")}</div>`;
-		let r = Lo(t.map((e) => e.level)), i = Fo[r];
-		return x`
+		if (t.length === 0) return C`<div class="no-data">${I(n ? "pollen.no_data" : "pollen.not_configured")}</div>`;
+		let r = uv(t.map((e) => e.level)), i = cv[r];
+		return C`
       <button class="header" @click=${this._toggle} aria-expanded=${this._expanded}>
         <div class="header-left">
-          <span class="title">🌿 ${P("pollen.title")}</span>
+          <span class="title">🌿 ${I("pollen.title")}</span>
           <span class="overall-badge" style="background: ${i};">
-            ${P(`pollen.levels.${r.toLowerCase()}`)}
+            ${I(`pollen.levels.${r.toLowerCase()}`)}
           </span>
         </div>
         <span class="chevron ${this._expanded ? "open" : ""}">⌄</span>
       </button>
 
-      ${this._expanded ? x`
+      ${this._expanded ? C`
               <div class="pollen-grid">
-                ${t.map(({ type: e, level: t, raw: n, unit: r }) => x`
+                ${t.map(({ type: e, level: t, raw: n, unit: r }) => C`
                     <div class="pollen-item">
-                      <div class="pollen-name">${P(`pollen.types.${e}`)}</div>
+                      <div class="pollen-name">${I(`pollen.types.${e}`)}</div>
                       <div
                         class="pollen-level-dot"
-                        style="background: ${Fo[t]};"
+                        style="background: ${cv[t]};"
                       ></div>
-                      <div class="pollen-level-label" style="color: ${Fo[t]};">
-                        ${P(`pollen.levels.${t.toLowerCase()}`)}
+                      <div class="pollen-level-label" style="color: ${cv[t]};">
+                        ${I(`pollen.levels.${t.toLowerCase()}`)}
                       </div>
-                      ${n === void 0 ? "" : x`<div class="pollen-raw">${n}${r ? "\xA0" + r : ""}</div>`}
+                      ${n === void 0 ? "" : C`<div class="pollen-raw">${n}${r ? "\xA0" + r : ""}</div>`}
                     </div>
                   `)}
               </div>
@@ -10714,8 +10884,8 @@ var Ro = class extends w {
 	}
 };
 // src/cards/pollen/pollen-card-editor.ts
-k([E({ attribute: !1 }), O("design:type", Object)], Ro.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Ro.prototype, "config", void 0), k([D(), O("design:type", Object)], Ro.prototype, "_expanded", void 0), Ro = k([T(jo)], Ro), M({ loader: (e) => j(e) });
-var zo = class extends w {
+j([O({ attribute: !1 }), A("design:type", Object)], dv.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], dv.prototype, "config", void 0), j([k(), A("design:type", Object)], dv.prototype, "_expanded", void 0), dv = j([D(iv)], dv), P({ loader: (e) => N(e) });
+var fv = class extends E {
 	setConfig(e) {
 		this._config = { ...e }, this.requestUpdate();
 	}
@@ -10779,33 +10949,33 @@ var zo = class extends w {
     `;
 	}
 	render() {
-		return this.hass ? (N((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2)), x`
+		return this.hass ? (F((this.hass.selectedLanguage || this.hass.language || "en").substring(0, 2)), C`
       <div class="card-config">
         <div class="header">
           <div class="header-title">🌿 SwissWeather Pollen Card</div>
         </div>
-        ${No.map((e) => this._renderTypeBlock(e))}
+        ${ov.map((e) => this._renderTypeBlock(e))}
       </div>
-    `) : x`<div>Loading...</div>`;
+    `) : C`<div>Loading...</div>`;
 	}
 	_renderTypeBlock(e) {
 		let t = this._config?.[`${e}_enabled`] !== !1, n = `${e}_entity`, r = `${e}_raw_entity`, i = this._config?.[n] ?? void 0, a = this._config?.[r] ?? void 0;
-		return x`
+		return C`
       <div class="pollen-type-block">
         <div class="pollen-type-header">
           <button class="pollen-type-toggle" @click=${() => this._toggleType(e, !t)}>
-            <span class="pollen-type-name">${P(`pollen.types.${e}`)}</span>
+            <span class="pollen-type-name">${I(`pollen.types.${e}`)}</span>
           </button>
           <input
             type="checkbox"
-            aria-label=${P(`pollen.types.${e}`)}
+            aria-label=${I(`pollen.types.${e}`)}
             .checked=${t}
             @change=${(t) => this._toggleType(e, t.target.checked)}
           />
         </div>
-        ${t ? x`
+        ${t ? C`
                 <div class="pollen-type-fields">
-                  <div class="field-label">${P("pollen.config.level_sensor")}</div>
+                  <div class="field-label">${I("pollen.config.level_sensor")}</div>
                   <swissweather-editor-form
                     .hass=${this.hass}
                     .data=${{ [n]: i }}
@@ -10814,11 +10984,11 @@ var zo = class extends w {
 			required: !1,
 			selector: { entity: { domain: "sensor" } }
 		}]}
-                    .computeLabel=${() => P("pollen.config.level_sensor")}
-                    .computeHelper=${() => P("pollen.config.level_sensor_hint")}
+                    .computeLabel=${() => I("pollen.config.level_sensor")}
+                    .computeHelper=${() => I("pollen.config.level_sensor_hint")}
                     @value-changed=${this._valueChanged}
                   ></swissweather-editor-form>
-                  <div class="field-label">${P("pollen.config.raw_sensor")}</div>
+                  <div class="field-label">${I("pollen.config.raw_sensor")}</div>
                   <swissweather-editor-form
                     .hass=${this.hass}
                     .data=${{ [r]: a }}
@@ -10827,8 +10997,8 @@ var zo = class extends w {
 			required: !1,
 			selector: { entity: { domain: "sensor" } }
 		}]}
-                    .computeLabel=${() => P("pollen.config.raw_sensor")}
-                    .computeHelper=${() => P("pollen.config.raw_sensor_hint")}
+                    .computeLabel=${() => I("pollen.config.raw_sensor")}
+                    .computeHelper=${() => I("pollen.config.raw_sensor_hint")}
                     @value-changed=${this._valueChanged}
                   ></swissweather-editor-form>
                 </div>
@@ -10841,26 +11011,26 @@ var zo = class extends w {
 			...this._config,
 			[`${e}_enabled`]: t
 		};
-		this._config = n, L(this, "config-changed", { config: n }), this.requestUpdate();
+		this._config = n, z(this, "config-changed", { config: n }), this.requestUpdate();
 	}
 	_valueChanged(e) {
-		this._config ||= { type: `custom:${jo}` };
+		this._config ||= { type: `custom:${iv}` };
 		let t = {
 			...this._config,
 			...e.detail.value
 		};
-		this._config = t, L(this, "config-changed", { config: t });
+		this._config = t, z(this, "config-changed", { config: t });
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], zo.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], zo.prototype, "_config", void 0), zo = k([T(Mo)], zo);
+j([O({ attribute: !1 }), A("design:type", Object)], fv.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], fv.prototype, "_config", void 0), fv = j([D(av)], fv);
 // node_modules/@kipk/load-ha-components/dist/load-ha-components.js
-var Bo = 1e4, Vo = class extends Error {
+var pv = 1e4, mv = class extends Error {
 	result;
 	cause;
 	constructor(e, t) {
-		super(e.missing.length > 0 ? `Unable to load Home Assistant components: ${e.missing.join(", ")}` : "Unable to load Home Assistant components"), this.name = "HaComponentsLoadError", this.result = qo(e), this.cause = t;
+		super(e.missing.length > 0 ? `Unable to load Home Assistant components: ${e.missing.join(", ")}` : "Unable to load Home Assistant components"), this.name = "HaComponentsLoadError", this.result = ny(e), this.cause = t;
 	}
-}, Ho = [
+}, hv = [
 	"ha-form",
 	"ha-icon",
 	"ha-icon-button",
@@ -10873,7 +11043,7 @@ var Bo = 1e4, Vo = class extends Error {
 	"ha-svg-icon",
 	"ha-alert",
 	"ha-button"
-], Uo = {
+], gv = {
 	"ha-target-picker": ["history"],
 	"ha-date-range-picker": ["history"],
 	"ha-time-input": ["history"],
@@ -10893,14 +11063,14 @@ var Bo = 1e4, Vo = class extends Error {
 	"ha-media-manage-button": ["media-browser"],
 	"ha-browse-media-manual": ["media-browser"],
 	"ha-browse-media-tts": ["media-browser"]
-}, Wo = [
+}, _v = [
 	"config-automation",
 	"history",
 	"config-general",
 	"config-labels",
 	"media-browser"
-], Go = /* @__PURE__ */ new Map(), Ko;
-function qo(e) {
+], ey = /* @__PURE__ */ new Map(), ty;
+function ny(e) {
 	return {
 		requested: [...e.requested],
 		alreadyDefined: [...e.alreadyDefined],
@@ -10909,63 +11079,57 @@ function qo(e) {
 		attemptedStrategies: [...e.attemptedStrategies]
 	};
 }
-function Jo(e) {
-	let t = e ?? Ho, n = /* @__PURE__ */ new Set();
+function ry(e) {
+	let t = e ?? hv, n = /* @__PURE__ */ new Set();
 	for (let e of t) {
 		let t = e.trim();
 		t && n.add(t);
 	}
 	return [...n];
 }
-function Yo(e) {
-	return typeof e == "number" && Number.isFinite(e) && e > 0 ? e : Bo;
-}
-function Xo(e) {
-	return e === "card" ? "card" : "targeted";
-}
-function Zo(e, t) {
+function iy(e, t) {
 	let n = Error(e);
 	return t !== void 0 && (n.cause = t), n;
 }
-function Qo(e, t, n) {
+function ay(e, t, n) {
 	let r, i = Promise.resolve(e).catch((e) => {
-		throw Zo(`Failed while ${n}`, e);
+		throw iy(`Failed while ${n}`, e);
 	}), a = new Promise((e, i) => {
 		r = setTimeout(() => {
-			i(Zo(`Timed out while ${n}`));
+			i(iy(`Timed out while ${n}`));
 		}, t);
 	});
 	return Promise.race([i, a]).finally(() => {
 		r !== void 0 && clearTimeout(r);
 	});
 }
-function $o() {
-	return typeof window < "u" && typeof document < "u" && es();
+function oy() {
+	return typeof window < "u" && typeof document < "u" && sy();
 }
-function es() {
+function sy() {
 	return typeof customElements < "u" && customElements !== null && typeof customElements.get == "function" && typeof customElements.whenDefined == "function";
 }
-function ts(e) {
+function cy(e) {
 	return customElements.get(e) !== void 0;
 }
-function ns(e) {
-	return Uo[e] ?? ["config-automation"];
+function ly(e) {
+	return gv[e] ?? ["config-automation"];
 }
-function rs(e) {
+function uy(e) {
 	let t = /* @__PURE__ */ new Set();
-	for (let n of e) for (let e of ns(n)) t.add(e);
+	for (let n of e) for (let e of ly(n)) t.add(e);
 	return [...t];
 }
-function is(e, t, n) {
+function dy(e, t, n) {
 	let r = e?.routes?.[t]?.load;
-	if (typeof r != "function") throw Zo(`No load() route for ${t} in ${n}`);
+	if (typeof r != "function") throw iy(`No load() route for ${t} in ${n}`);
 	return r;
 }
-async function as(e, t, n) {
-	if (!$o()) throw Zo("A DOM environment is required to load Home Assistant components");
-	await Qo(customElements.whenDefined("partial-panel-resolver"), n, "waiting for partial-panel-resolver");
+async function fy(e, t, n) {
+	if (!oy()) throw iy("A DOM environment is required to load Home Assistant components");
+	await ay(customElements.whenDefined("partial-panel-resolver"), n, "waiting for partial-panel-resolver");
 	let r = document.createElement("partial-panel-resolver");
-	if (!r) throw Zo("Failed to create partial-panel-resolver");
+	if (!r) throw iy("Failed to create partial-panel-resolver");
 	let i = { [t]: {
 		url_path: t,
 		component_name: e
@@ -10975,49 +11139,47 @@ async function as(e, t, n) {
 		r.hass = { panels: i };
 		let e = r._updateRoutes();
 		typeof e == "object" && e && "then" in e && typeof e.then == "function" && Promise.resolve(e).catch(() => void 0), a = r.routerOptions;
-	} else throw Zo("partial-panel-resolver exposes neither _getRoutes() nor _updateRoutes()");
-	await Qo(is(a, t, "partial-panel-resolver").call(a?.routes?.[t]), n, `loading ${e} panel`);
+	} else throw iy("partial-panel-resolver exposes neither _getRoutes() nor _updateRoutes()");
+	await ay(dy(a, t, "partial-panel-resolver").call(a?.routes?.[t]), n, `loading ${e} panel`);
 }
-function os(e) {
-	if (Ko) return Ko;
+function py(e) {
+	if (ty) return ty;
 	let t;
-	return t = (async () => {
-		await as("config", "tmp", e), await Qo(customElements.whenDefined("ha-panel-config"), e, "waiting for ha-panel-config");
+	return ty = t = (async () => {
+		await fy("config", "tmp", e), await ay(customElements.whenDefined("ha-panel-config"), e, "waiting for ha-panel-config");
 		let t = document.createElement("ha-panel-config");
-		if (!t) throw Zo("Failed to create ha-panel-config");
-		if (!t.routerOptions?.routes) throw Zo("ha-panel-config exposes no routes");
+		if (!t) throw iy("Failed to create ha-panel-config");
+		if (!t.routerOptions?.routes) throw iy("ha-panel-config exposes no routes");
 		return t.routerOptions;
 	})().catch((e) => {
-		throw Ko === t && (Ko = void 0), e;
-	}), Ko = t, t;
+		throw ty === t && (ty = void 0), e;
+	}), t;
 }
-async function ss(e, t) {
-	let n = await os(t);
-	await Qo(is(n, e, "ha-panel-config").call(n.routes?.[e]), t, `loading ${e} route`);
+async function my(e, t) {
+	let n = await py(t);
+	await ay(dy(n, e, "ha-panel-config").call(n.routes?.[e]), t, `loading ${e} route`);
 }
-function cs(e) {
-	return as("history", "history", e);
-}
-function ls(e) {
-	return as("media-browser", "media-browser", e);
-}
-var us = {
-	"config-automation": (e) => ss("automation", e),
-	history: cs,
-	"config-general": (e) => ss("general", e),
-	"config-labels": (e) => ss("labels", e),
-	"media-browser": ls
+var hy = {
+	"config-automation": (e) => my("automation", e),
+	history: function(e) {
+		return fy("history", "history", e);
+	},
+	"config-general": (e) => my("general", e),
+	"config-labels": (e) => my("labels", e),
+	"media-browser": function(e) {
+		return fy("media-browser", "media-browser", e);
+	}
 };
-function ds(e, t) {
-	let n = Go.get(e);
+function gy(e, t) {
+	let n = ey.get(e);
 	if (n) return n;
 	let r;
-	return r = us[e](t).catch((t) => {
-		throw Go.get(e) === r && Go.delete(e), t;
-	}), Go.set(e, r), r;
+	return r = hy[e](t).catch((t) => {
+		throw ey.get(e) === r && ey.delete(e), t;
+	}), ey.set(e, r), r;
 }
-function fs(e, t, n) {
-	let r = e.filter((e) => !ts(e)), i = new Set(t);
+function _y(e, t, n) {
+	let r = e.filter((e) => !cy(e)), i = new Set(t);
 	return {
 		requested: [...e],
 		alreadyDefined: [...t],
@@ -11026,46 +11188,46 @@ function fs(e, t, n) {
 		attemptedStrategies: [...n]
 	};
 }
-function ps(e, t, n) {
-	for (let [r, i] of t) (n === "card" || e.some((e) => ns(e).includes(r))) && Go.get(r) === i && Go.delete(r);
-}
-async function ms(e, t) {
-	let n = Jo(e), r = [], i = es() ? n.filter(ts) : [];
-	if (i.length === n.length) return fs(n, i, r);
-	if (!$o()) {
-		let e = new Set(i);
-		throw new Vo({
-			requested: [...n],
-			alreadyDefined: [...i],
+async function e2(e, t) {
+	var n;
+	let r = ry(e), i = [], a = sy() ? r.filter(cy) : [];
+	if (a.length === r.length) return _y(r, a, i);
+	if (!oy()) {
+		let e = new Set(a);
+		throw new mv({
+			requested: [...r],
+			alreadyDefined: [...a],
 			loaded: [],
-			missing: n.filter((t) => !e.has(t)),
-			attemptedStrategies: r
-		}, Zo("A DOM environment is required to load Home Assistant components"));
+			missing: r.filter((t) => !e.has(t)),
+			attemptedStrategies: i
+		}, iy("A DOM environment is required to load Home Assistant components"));
 	}
-	let a = Yo(t?.timeoutMs), o = Xo(t?.discovery), s = /* @__PURE__ */ new Map(), c;
+	let o = typeof (n = t?.timeoutMs) == "number" && Number.isFinite(n) && n > 0 ? n : pv, s = t?.discovery === "card" ? "card" : "targeted", c = /* @__PURE__ */ new Map(), l;
 	try {
-		for (let e of rs(n.filter((e) => !i.includes(e)))) {
-			if (!n.filter((e) => !ts(e)).some((t) => ns(t).includes(e))) continue;
-			r.push(e);
-			let t = ds(e, a);
-			s.set(e, t), await t;
+		for (let e of uy(r.filter((e) => !a.includes(e)))) {
+			if (!r.filter((e) => !cy(e)).some((t) => ly(t).includes(e))) continue;
+			i.push(e);
+			let t = gy(e, o);
+			c.set(e, t), await t;
 		}
-		if (o === "card") for (let e of Wo) {
-			if (s.has(e)) continue;
-			if (n.every(ts)) break;
-			r.push(e);
-			let t = ds(e, a);
-			s.set(e, t), await t;
+		if (s === "card") for (let e of _v) {
+			if (c.has(e)) continue;
+			if (r.every(cy)) break;
+			i.push(e);
+			let t = gy(e, o);
+			c.set(e, t), await t;
 		}
 	} catch (e) {
-		c = e;
+		l = e;
 	}
-	let l = fs(n, i, r);
-	if (c !== void 0 || l.missing.length > 0) throw ps(l.missing, s, o), new Vo(l, c);
-	return l;
+	let u = _y(r, a, i);
+	if (l !== void 0 || u.missing.length > 0) throw function(e, t, n) {
+		for (let [r, i] of t) (n === "card" || e.some((e) => ly(e).includes(r))) && ey.get(r) === i && ey.delete(r);
+	}(u.missing, c, s), new mv(u, l);
+	return u;
 }
 // src/components/entity-options.ts
-function hs(e) {
+function t2(e) {
 	return Object.entries({
 		uv: ["uv", "ultraviolet"],
 		wind: [
@@ -11097,44 +11259,44 @@ function hs(e) {
 		oak: ["oak", "eiche"]
 	}).find(([t]) => e.split("_").includes(t))?.[1] || [];
 }
-function gs(e, t) {
+function n2(e, t) {
 	if (!t.length) return e;
 	let n = [], r = [];
-	for (let i of e) (_s(i, t) ? n : r).push(i);
+	for (let i of e) (r2(i, t) ? n : r).push(i);
 	return [...n, ...r];
 }
-function _s(e, t) {
+function r2(e, t) {
 	let n = `${e.value} ${e.label}`.toLowerCase();
 	return t.some((e) => n.includes(e.toLowerCase()));
 }
-var vs, ys = [], bs = /* @__PURE__ */ new Map();
-function xs(e, t) {
-	if (e !== vs) {
-		vs = e;
+var i2, a2 = [], o2 = /* @__PURE__ */ new Map();
+function s2(e, t) {
+	if (e !== i2) {
+		i2 = e;
 		let t = Object.keys(e);
-		(t.length !== ys.length || ys.some((t) => !e[t.value] || t.label !== `${e[t.value].attributes.friendly_name || t.value} (${t.value})`)) && (ys = t.sort().map((t) => ({
+		(t.length !== a2.length || a2.some((t) => !e[t.value] || t.label !== `${e[t.value].attributes.friendly_name || t.value} (${t.value})`)) && (a2 = t.sort().map((t) => ({
 			value: t,
 			label: `${e[t].attributes.friendly_name || t} (${t})`
-		})), bs.clear());
+		})), o2.clear());
 	}
 	let n = typeof t == "string" ? [t] : t;
-	if (!n) return ys;
-	let r = JSON.stringify([...n].sort()), i = bs.get(r);
-	return i || (i = ys.filter((e) => n.includes(e.value.split(".")[0])), bs.set(r, i)), i;
+	if (!n) return a2;
+	let r = JSON.stringify([...n].sort()), i = o2.get(r);
+	return i || (i = a2.filter((e) => n.includes(e.value.split(".")[0])), o2.set(r, i)), i;
 }
 // src/components/editor-form.ts
-var $ = class extends w {
+var c2 = class extends E {
 	constructor(...e) {
 		super(...e), this.data = {}, this.schema = [], this.computeLabel = (e) => e.name, this.computeHelper = (e) => "", this._selectorStatus = "idle", this._selectionError = !1, this._openSuggestions = /* @__PURE__ */ new Set(), this._selectors = /* @__PURE__ */ new Map(), this._entityTemplates = /* @__PURE__ */ new Map();
 	}
 	_entityOptions(e, t, n = !1) {
 		if (!this.hass) return [];
-		let r = xs(this.hass.states, e.selector.entity?.domain), i = e.suggested || hs(e.name), a = JSON.stringify(i), o = `${e.name}:${n}`, s = this._entityTemplates.get(o);
+		let r = s2(this.hass.states, e.selector.entity?.domain), i = e.suggested || t2(e.name), a = JSON.stringify(i), o = `${e.name}:${n}`, s = this._entityTemplates.get(o);
 		if (s?.options === r && s.value === t && s.suggestions === a) return s.templates;
 		let c = !n && typeof t == "string" && t && !r.some((e) => e.value === t) ? [...r, {
 			value: t,
 			label: `${t} (${t})`
-		}].sort((e, t) => e.value.localeCompare(t.value)) : r, l = (n ? c.filter((e) => _s(e, i)) : gs(c, i)).map((e) => x`<option value=${e.value} .selected=${t === e.value}>
+		}].sort((e, t) => e.value.localeCompare(t.value)) : r, l = (n ? c.filter((e) => r2(e, i)) : n2(c, i)).map((e) => C`<option value=${e.value} .selected=${t === e.value}>
           ${e.label}
         </option>`);
 		return this._entityTemplates.set(o, {
@@ -11150,7 +11312,7 @@ var $ = class extends w {
 	async _loadEntitySelector() {
 		this._selectorStatus = "loading";
 		try {
-			await ms(["ha-selector"]), this._selectorStatus = "ready";
+			await e2(["ha-selector"]), this._selectorStatus = "ready";
 		} catch (e) {
 			console.error("[SwissWeather] Unable to load the Home Assistant entity selector", e), this._selectorStatus = "error";
 		}
@@ -11185,7 +11347,7 @@ var $ = class extends w {
 		n.hasAttribute("open") ? r.add(e.name) : r.delete(e.name), this._openSuggestions = r;
 	}
 	_text(e) {
-		return j(this.hass?.selectedLanguage || this.hass?.language).config[e];
+		return N(this.hass?.selectedLanguage || this.hass?.language).config[e];
 	}
 	static {
 		this.styles = o`
@@ -11257,7 +11419,7 @@ var $ = class extends w {
 	}
 	_field(e) {
 		let { name: t, selector: n, required: r } = e, i = this.data[t], a = this.computeHelper(e), o = (t) => this._change(e, t), s;
-		if (n.boolean) s = x`<input
+		if (n.boolean) s = C`<input
         id=${t}
         type="checkbox"
         aria-describedby=${a ? `${t}-help` : ""}
@@ -11265,8 +11427,8 @@ var $ = class extends w {
         @change=${o}
       />`;
 		else if (n.entity && this._selectorStatus === "ready") {
-			let c = e.suggested || hs(t), l = !!this.hass && c.length > 0 && xs(this.hass.states, n.entity.domain).some((e) => _s(e, c));
-			s = x`
+			let c = e.suggested || t2(t), l = !!this.hass && c.length > 0 && s2(this.hass.states, n.entity.domain).some((e) => r2(e, c));
+			s = C`
         <ha-selector
           .hass=${this.hass}
           .selector=${this._entitySelector(e)}
@@ -11276,9 +11438,9 @@ var $ = class extends w {
           .required=${r ?? !1}
           @value-changed=${(t) => this._entityChanged(e, t)}
         ></ha-selector>
-        ${l ? x`<details @toggle=${(t) => this._toggleSuggestions(e, t)}>
+        ${l ? C`<details @toggle=${(t) => this._toggleSuggestions(e, t)}>
                 <summary>${this._text("entity_suggestions")}</summary>
-                ${this._openSuggestions.has(t) ? x`<select
+                ${this._openSuggestions.has(t) ? C`<select
                         aria-label=${`${this.computeLabel(e)}: ${this._text("entity_suggestions")}`}
                         ?required=${r}
                         @change=${o}
@@ -11288,7 +11450,7 @@ var $ = class extends w {
                       </select>` : ""}
               </details>` : ""}
       `;
-		} else if (n.entity && this._selectorStatus !== "error") s = x`<input
+		} else if (n.entity && this._selectorStatus !== "error") s = C`<input
         id=${t}
         .value=${typeof i == "string" ? i : ""}
         aria-describedby=${a ? `${t}-help` : ""}
@@ -11299,22 +11461,22 @@ var $ = class extends w {
 				value: e,
 				label: e
 			} : e) || [];
-			s = x`<select
+			s = C`<select
         id=${t}
         ?required=${r}
         ?multiple=${n.select?.multiple}
         aria-describedby=${a ? `${t}-help` : ""}
         @change=${o}
       >
-        ${n.select?.multiple ? "" : x`<option value="" .selected=${!i}>—</option>`}
-        ${n.entity ? this._entityOptions(e, i) : c.map((e) => x`<option
+        ${n.select?.multiple ? "" : C`<option value="" .selected=${!i}>—</option>`}
+        ${n.entity ? this._entityOptions(e, i) : c.map((e) => C`<option
                     value=${e.value}
                     .selected=${Array.isArray(i) ? i.includes(e.value) : i === e.value}
                   >
                     ${e.label}
                   </option>`)}
       </select>`;
-		} else if (n.number || n.text) s = x`<input
+		} else if (n.number || n.text) s = C`<input
         id=${t}
         type=${n.number ? "number" : "text"}
         .value=${i === void 0 ? "" : String(i)}
@@ -11327,29 +11489,29 @@ var $ = class extends w {
       />`;
 		else throw Error(`Unsupported editor selector: ${t}`);
 		let c = n.entity && this._selectorStatus === "ready";
-		return x`<div class="field ${n.boolean ? "boolean" : ""}">
-      ${c ? "" : x`<label for=${t}>${this.computeLabel(e)}</label>`}${s}
-      ${a && !c ? x`<div class="helper" id=${`${t}-help`}>${a}</div>` : ""}
+		return C`<div class="field ${n.boolean ? "boolean" : ""}">
+      ${c ? "" : C`<label for=${t}>${this.computeLabel(e)}</label>`}${s}
+      ${a && !c ? C`<div class="helper" id=${`${t}-help`}>${a}</div>` : ""}
     </div>`;
 	}
 	render() {
 		let e = this.schema.some((e) => e?.selector.entity);
-		return x`
-      ${e && (this._selectorStatus === "idle" || this._selectorStatus === "loading") ? x`<div role="status">${this._text("entity_selector_loading")}</div>` : ""}
-      ${e && this._selectorStatus === "error" ? x`<div role="alert">
+		return C`
+      ${e && (this._selectorStatus === "idle" || this._selectorStatus === "loading") ? C`<div role="status">${this._text("entity_selector_loading")}</div>` : ""}
+      ${e && this._selectorStatus === "error" ? C`<div role="alert">
               ${this._text("entity_selector_error")}
               <button @click=${this._loadEntitySelector}>
                 ${this._text("entity_selector_retry")}
               </button>
             </div>` : ""}
-      ${this._selectionError ? x`<div role="alert">${this._text("entity_selection_error")}</div>` : ""}
+      ${this._selectionError ? C`<div role="alert">${this._text("entity_selection_error")}</div>` : ""}
       ${this.schema.filter((e) => !!e).map((e) => this._field(e))}
     `;
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], $.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", typeof Record > "u" ? Object : Record)], $.prototype, "data", void 0), k([E({ attribute: !1 }), O("design:type", typeof Array > "u" ? Object : Array)], $.prototype, "schema", void 0), k([E({ attribute: !1 }), O("design:type", Object)], $.prototype, "computeLabel", void 0), k([E({ attribute: !1 }), O("design:type", Object)], $.prototype, "computeHelper", void 0), k([D(), O("design:type", String)], $.prototype, "_selectorStatus", void 0), k([D(), O("design:type", Object)], $.prototype, "_selectionError", void 0), k([D(), O("design:type", Object)], $.prototype, "_openSuggestions", void 0), $ = k([T("swissweather-editor-form")], $);
+j([O({ attribute: !1 }), A("design:type", Object)], c2.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", typeof Record > "u" ? Object : Record)], c2.prototype, "data", void 0), j([O({ attribute: !1 }), A("design:type", typeof Array > "u" ? Object : Array)], c2.prototype, "schema", void 0), j([O({ attribute: !1 }), A("design:type", Object)], c2.prototype, "computeLabel", void 0), j([O({ attribute: !1 }), A("design:type", Object)], c2.prototype, "computeHelper", void 0), j([k(), A("design:type", String)], c2.prototype, "_selectorStatus", void 0), j([k(), A("design:type", Object)], c2.prototype, "_selectionError", void 0), j([k(), A("design:type", Object)], c2.prototype, "_openSuggestions", void 0), c2 = j([D("swissweather-editor-form")], c2);
 // src/cards/uv-index/const.ts
-var Ss = `${R}-uv-index-card`, Cs = `${Ss}-editor`, ws = [
+var l2 = `${B}-uv-index-card`, u2 = `${l2}-editor`, d2 = [
 	{
 		name: "entity",
 		suggested: ["uv", "ultraviolet"],
@@ -11374,7 +11536,7 @@ var Ss = `${R}-uv-index-card`, Cs = `${Ss}-editor`, ws = [
 			label: "uv.daily_max"
 		}] } }
 	}
-], Ts = class extends w {
+], f2 = class extends E {
 	static {
 		this.styles = o`
     :host {
@@ -11404,15 +11566,15 @@ var Ss = `${R}-uv-index-card`, Cs = `${Ss}-editor`, ws = [
 	}
 	static getStubConfig() {
 		return {
-			type: `custom:${Ss}`,
+			type: `custom:${l2}`,
 			entity: ""
 		};
 	}
 	static getConfigElement() {
-		return document.createElement(Cs);
+		return document.createElement(u2);
 	}
 	render() {
-		return !this.hass || !this.config ? x`` : x`<ha-card
+		return !this.hass || !this.config ? C`` : C`<ha-card
       ><swissweather-uv-index
         .hass=${this.hass}
         .entity=${this.config.entity}
@@ -11422,9 +11584,9 @@ var Ss = `${R}-uv-index-card`, Cs = `${Ss}-editor`, ws = [
     ></ha-card>`;
 	}
 };
-k([E({ attribute: !1 }), O("design:type", Object)], Ts.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Ts.prototype, "config", void 0), Ts = k([T(Ss)], Ts);
+j([O({ attribute: !1 }), A("design:type", Object)], f2.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], f2.prototype, "config", void 0), f2 = j([D(l2)], f2);
 // src/cards/uv-index/uv-index-card-editor.ts
-var Es = class extends w {
+var p2 = class extends E {
 	static {
 		this.styles = o`
     :host {
@@ -11437,33 +11599,33 @@ var Es = class extends w {
 		this._config = { ...e };
 	}
 	render() {
-		if (!this.hass) return x``;
+		if (!this.hass) return C``;
 		let e = this.hass.selectedLanguage || this.hass.language || "en";
-		return e !== this._loadedLang && (this._loadedLang = e, N(e).then(() => this.requestUpdate())), x`<h3>${P("uv.title")}</h3>
+		return e !== this._loadedLang && (this._loadedLang = e, F(e).then(() => this.requestUpdate())), C`<h3>${I("uv.title")}</h3>
       <swissweather-editor-form
         .hass=${this.hass}
         .data=${{
 			...this._config,
 			reading_type: this._config?.reading_type || "current"
 		}}
-        .schema=${ws.map((e) => e.name === "reading_type" ? {
+        .schema=${d2.map((e) => e.name === "reading_type" ? {
 			...e,
 			selector: { select: { options: [{
 				value: "current",
-				label: P("uv.current")
+				label: I("uv.current")
 			}, {
 				value: "daily_max",
-				label: P("uv.daily_max")
+				label: I("uv.daily_max")
 			}] } }
 		} : e)}
-        .computeLabel=${(e) => P(`uv.config.${e.name}`)}
-        .computeHelper=${(e) => e.description ? P(e.description) : ""}
+        .computeLabel=${(e) => I(`uv.config.${e.name}`)}
+        .computeHelper=${(e) => e.description ? I(e.description) : ""}
         @value-changed=${(e) => {
 			this._config = {
 				entity: "",
 				...this._config,
 				...e.detail.value,
-				type: `custom:${Ss}`
+				type: `custom:${l2}`
 			}, this.dispatchEvent(new CustomEvent("config-changed", {
 				detail: { config: this._config },
 				bubbles: !0,
@@ -11474,71 +11636,73 @@ var Es = class extends w {
 	}
 };
 // src/index.ts
-k([E({ attribute: !1 }), O("design:type", Object)], Es.prototype, "hass", void 0), k([E({ attribute: !1 }), O("design:type", Object)], Es.prototype, "_config", void 0), Es = k([T(Cs)], Es), M({ empty: ot });
-var Ds = (e) => (t, n) => n.split(".")[0] === "weather" ? { config: {
+j([O({ attribute: !1 }), A("design:type", Object)], p2.prototype, "hass", void 0), j([O({ attribute: !1 }), A("design:type", Object)], p2.prototype, "_config", void 0), p2 = j([D(u2)], p2), P({ empty: function(e) {
+	let t = tr;
+	for (let n of e.split(".")) t = typeof t == "object" && t ? Reflect.get(t, n) : void 0;
+	return typeof t == "string" && t.length > 0 ? t : (console.warn(`[SwissWeather] Missing English translation: ${e}`), `[${e}]`);
+} });
+var m2 = (e) => (t, n) => n.split(".")[0] === "weather" ? { config: {
 	type: `custom:${e}`,
 	entity: n
 } } : null;
-H({
-	type: Ss,
+W({
+	type: l2,
 	name: "SwissWeather UV Index Card",
 	description: "Current UV index and optional daily maximum from numeric sensors",
 	getEntitySuggestion: (e, t) => !t.startsWith("sensor.") || !/uv.*index|uv_index/i.test(t) ? null : { config: {
-		type: `custom:${Ss}`,
+		type: `custom:${l2}`,
 		entity: t,
 		reading_type: /max.*uv|uv.*max/i.test(t) ? "daily_max" : "current"
 	} }
-}), H({
-	type: Cn,
+}), W({
+	type: ho,
 	name: "SwissWeather Diagram Card",
 	description: "A comprehensive weather card for Home Assistant with Swiss weather warnings and forecasts",
-	getEntitySuggestion: Ds(Cn)
-}), H({
-	type: ya,
+	getEntitySuggestion: m2(ho)
+}), W({
+	type: ug,
 	name: "SwissWeather Daily Forecast Diagram Card",
 	description: "A card to show daily weather forecast as diagram",
-	getEntitySuggestion: Ds(ya)
-}), H({
-	type: Ha,
+	getEntitySuggestion: m2(ug)
+}), W({
+	type: h_,
 	name: "SwissWeather Animated Background Card (Experimental) Editor",
 	description: "the SwissWeather Animated Background Card (Experimental)",
-	getEntitySuggestion: Ds(Ha)
-}), H({
-	type: oo,
+	getEntitySuggestion: m2(h_)
+}), W({
+	type: h1,
 	name: "SwissWeather Temperature Chart Card",
 	description: "Hourly temperature forecast chart as standalone card",
-	getEntitySuggestion: Ds(oo)
-}), H({
-	type: co,
+	getEntitySuggestion: m2(h1)
+}), W({
+	type: _1,
 	name: "SwissWeather Precipitation Chart Card",
 	description: "Hourly precipitation forecast chart as standalone card",
-	getEntitySuggestion: Ds(co)
-}), H({
-	type: uo,
+	getEntitySuggestion: m2(_1)
+}), W({
+	type: t0,
 	name: "SwissWeather Sunshine Chart Card",
 	description: "Hourly sunshine duration chart as standalone card",
-	getEntitySuggestion: Ds(uo)
-}), H({
-	type: po,
+	getEntitySuggestion: m2(t0)
+}), W({
+	type: r0,
 	name: "SwissWeather Wind Chart Card",
 	description: "Hourly wind speed & direction chart as standalone card",
-	getEntitySuggestion: Ds(po)
-}), H({
-	type: Eo,
+	getEntitySuggestion: m2(r0)
+}), W({
+	type: _0,
 	name: "SwissWeather Warning Card",
 	description: "Standalone weather warning card supporting ranked and legacy warning models",
 	getEntitySuggestion: (e, t) => {
 		if (t.split(".")[0] !== "sensor") return null;
-		let n = t.toLowerCase();
-		if (!n.includes("warning")) return null;
-		let r;
-		return r = n.includes("primary") ? "primary_warning_entity" : n.includes("secondary") ? "secondary_warning_entity" : n.includes("tertiary") ? "tertiary_warning_entity" : "warning_entity", { config: {
-			type: `custom:${Eo}`,
+		let n = t.toLowerCase(), r;
+		return n.includes("warning") ? (r = n.includes("primary") ? "primary_warning_entity" : n.includes("secondary") ? "secondary_warning_entity" : n.includes("tertiary") ? "tertiary_warning_entity" : "warning_entity", { config: {
+			type: `custom:${_0}`,
 			[r]: t
-		} };
+		} }) : null;
 	}
-}), H({
-	type: jo,
+}), W({
+	type: iv,
 	name: "SwissWeather Pollen Card",
 	description: "Displays current pollen levels for up to 7 pollen types from SwissWeather integration",
 	getEntitySuggestion: (e, t) => {
@@ -11555,11 +11719,11 @@ H({
 			"oak"
 		].find((e) => n.includes(e));
 		return r ? { config: {
-			type: `custom:${jo}`,
+			type: `custom:${iv}`,
 			[`${r}_entity`]: t
 		} } : null;
 	}
 });
-export { A as DailyForecastChart, st as DailyForecastDiagram, Ca as ForecastDiagramCard, Sa as ForecastDiagramCardEditor, Ye as ForecastTemperatureChart, Ro as PollenCard, zo as PollenCardEditor, bo as PrecipitationCard, xo as PrecipitationCardEditor, Qe as PrecipitationChart, So as SunshineCard, Co as SunshineCardEditor, $e as SunshineChart, ro as SwissWeatherBGCard, ao as SwissWeatherBGCardEditor, Y as SwissWeatherCard, Tn as SwissWeatherCardEditor, vo as TemperatureCard, yo as TemperatureCardEditor, Ts as UVIndexCard, Es as UVIndexCardEditor, ko as WarningCard, Ao as WarningCardEditor, wo as WindCard, To as WindCardEditor, et as WindChart };
+export { M as DailyForecastChart, rr as DailyForecastDiagram, mg as ForecastDiagramCard, pg as ForecastDiagramCardEditor, un as ForecastTemperatureChart, dv as PollenCard, fv as PollenCardEditor, d0 as PrecipitationCard, f0 as PrecipitationCardEditor, pn as PrecipitationChart, p0 as SunshineCard, m0 as SunshineCardEditor, mn as SunshineChart, f1 as SwissWeatherBGCard, m1 as SwissWeatherBGCardEditor, Z as SwissWeatherCard, _o as SwissWeatherCardEditor, l0 as TemperatureCard, u0 as TemperatureCardEditor, f2 as UVIndexCard, p2 as UVIndexCardEditor, nv as WarningCard, rv as WarningCardEditor, h0 as WindCard, g0 as WindCardEditor, hn as WindChart };
 
 //# sourceMappingURL=swissweather-card.js.map
